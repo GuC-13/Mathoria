@@ -1,4 +1,4 @@
-const CACHE_NAME = "mathoria-cache-v18";
+const CACHE_NAME = "mathoria-cache-v19";
 const ASSETS = ["./", "./index.html", "./lib/jsQR.js"];  // Rest (Figuren, Animationen) wird beim ersten Laden zwischengespeichert
 
 self.addEventListener("install", e => {

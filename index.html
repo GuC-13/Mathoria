@@ -391,7 +391,7 @@ h3{font-size:15px;margin:12px 0 8px;color:#cfd6ff}
 <div id="biblio" class="gm hidden"></div>
 <div id="teach" class="rep hidden"></div>
 <div id="scan" class="hidden"><div class="bx"><video id="scanV" playsinline muted></video><div id="scanMsg"></div><button class="btn" id="scanX">Fertig</button></div></div>
-<div id="ver">Prototyp <span id="appVersionLabel">v2026-12-24.5</span> · Figuren &amp; Natur: Quaternius, Ausrüstung: KayKit (CC0)</div>
+<div id="ver">Prototyp <span id="appVersionLabel">v2026-12-24.6</span> · Figuren &amp; Natur: Quaternius, Ausrüstung: KayKit (CC0)</div>
 
 <script type="module">
 import * as THREE from 'three';
@@ -439,7 +439,7 @@ const HAIR_COLORS = [ { c:'#1f1915', lv:1 }, { c:'#3e2617', lv:1 }, { c:'#6e4526
 // Kleidung als Baukasten. geo: Teile der Quaternius-Figuren (Farbvarianten = Texturen), sonst aus der Körperform erzeugt (freie Farbe)
 const OUTFIT_COLORS = [ { k:1, name:'Grundfarbe', lv:1 }, { k:2, name:'Dunkel', lv:2 }, { k:3, name:'Variante', lv:5 } ];
 const WEAR = {
-  top:{ name:'Oberteil', shot:'top', items:[ { id:'shirt', name:'T-Shirt', lv:1 }, { id:'streifen', name:'Streifenshirt', lv:1 }, { id:'tank', name:'Trägershirt', lv:1 }, { id:'pulli', name:'Pullover', lv:1 },
+  top:{ name:'Oberteil', shot:'top', items:[ { id:'shirt', name:'T-Shirt', lv:1 }, { id:'streifen', name:'Streifenshirt', lv:1 }, { id:'tank', name:'Ärmelloses Shirt', lv:1 }, { id:'pulli', name:'Pullover', lv:1 },
     { id:'weste', name:'Hemd mit Weste', lv:1, geo:'Peasant' }, { id:'hoodie', name:'Kapuzenpulli', lv:2 }, { id:'wams', name:'Waldläufer-Wams', lv:3, geo:'Ranger' }, { id:'ringel', name:'Ringelpulli', lv:4 } ] },
   hose:{ name:'Hose & Rock', shot:'hose', items:[ { id:'jeans', name:'Lange Hose', lv:1 }, { id:'shorts', name:'Kurze Hose', lv:1 }, { id:'rock', name:'Rock', lv:1 }, { id:'stoff', name:'Kniebundhose', lv:1, geo:'Peasant' },
     { id:'jogger', name:'Trainerhose', lv:2 }, { id:'leder', name:'Waldläufer-Hose', lv:3, geo:'Ranger' } ] },
@@ -759,7 +759,7 @@ const DETAIL = {
       if(uFace.x > .5 && uFace.x < 1.5) diffuseColor.rgb = mix(basis, gegen, smoothstep(.40, .44, abs(fract(lauf*24.) - .5)*1.35));
       else if(uFace.x > 1.5 && uFace.x < 2.5) diffuseColor.rgb = mix(basis, gegen, smoothstep(.24, .26, abs(fract(lauf*8.) - .5)));
       else if(uFace.x > 2.5 && uFace.x < 3.5) diffuseColor.rgb = mix(basis, vec3(.80), max(1. - smoothstep(.022, .025, vRest.y), smoothstep(.100, .104, vRest.z)));
-      else if(uFace.x > 3.5) diffuseColor.rgb = mix(basis, gegen, (1. - smoothstep(.010, .0112, abs(vRest.z + .042)))*step(.128, abs(vRest.x))*step(vRest.y, 1.02));
+      else if(uFace.x > 3.5) diffuseColor.rgb = mix(basis, gegen, (1. - smoothstep(.013, .0142, abs(vRest.z + .042)))*step(.128, abs(vRest.x))*step(vRest.y, 1.02));
       diffuseColor.rgb *= .9 + .16*dNoise(vRest*26.);`,
     nor:`{ float f = dFade(uFace.y > .5 ? 170. : 330.), h; vec3 an = abs(vRestN); vec2 q = (an.z > an.x && an.z > an.y ? vRest.xy : an.x > an.y ? vRest.zy : vRest.xz); if(abs(vRest.x) > .24) q = vec2(q.y, vRest.x);
         if(uFace.y > .5){ vec2 k = q*170.; h = abs(sin((k.x + abs(fract(k.y) - .5)*.8)*3.1416)); normal = dBump(normal, -vViewPosition, h*.0010*f); diffuseColor.rgb *= mix(1., .80 + .28*h, f); }
@@ -883,16 +883,16 @@ function meshNormals(pos, tri){ const N = new Float32Array(pos.length);
     const x = uy*vz - uz*vy, y = uz*vx - ux*vz, z = ux*vy - uy*vx; for(const i of [a, b, c]){ N[i] += x; N[i + 1] += y; N[i + 2] += z; } }
   for(let i=0;i<N.length;i+=3){ const l = Math.hypot(N[i], N[i + 1], N[i + 2]) || 1; N[i] /= l; N[i + 1] /= l; N[i + 2] /= l; } return N; }
 // Schnittmuster: f(x, y, z) > 0 = Stoff (Abstand zum Rand in Metern), off = Abstand zur Haut, glatt = Glättung (Muskeln verschwinden)
-function pattern(id, sx, tuck){
-  const J = bodyShape(sx).J, nY = J.neck_01.y, sX = J.upperarm_l.x, sY = J.upperarm_l.y, eX = J.lowerarm_l.x, hX = J.hand_l.x, kY = J.calf_l.y, wY = J.spine_01.y;
+function pattern(id, sx, tuck, low){
+  const J = bodyShape(sx).J, nY = J.neck_01.y, sX = J.upperarm_l.x, sY = J.upperarm_l.y, eX = J.lowerarm_l.x, hX = J.hand_l.x, kY = J.calf_l.y, wY = low ? low + 0.015 : J.spine_01.y;   // low: Bund tiefer, wenn ein Modell-Oberteil darüber liegt
   const neck = d => (x, y, z) => nY - d - 0.42*z + 5*x*x - y, hemY = tuck ? wY - 0.05 : J.pelvis.y + 0.012;   // runder Ausschnitt; im Rock steckt das Oberteil im Bund
-  const top = (d, sleeve) => { const nk = neck(d); return (x, y, z) => Math.min(nk(x, y, z), y - hemY, sleeve - Math.abs(x)); };
+  const top = (d, sleeve) => { const nk = neck(d); return (x, y, z) => Math.min(nk(x, y, z), y - hemY, y > sY - 0.2 ? sleeve - Math.abs(x) : 1); };
   const hip = y => 0.015*(1 - sstep(wY - 0.02, wY + 0.14, y)) + 0.020*Math.exp(-(((y - J.spine_02.y)/0.11)**2));   // am Bund weiter, damit das Oberteil über der Hose liegt
   const cuff = (f, d) => f < 0.045 ? -d*sstep(0.045, 0.036, f) : 0;
-  const bund = y => 0.008 - 0.005*sstep(wY - 0.08, wY - 0.03, y);
+  const bund = y => low > 1 ? 0.008 + 0.014*sstep(wY - 0.12, wY - 0.05, y) : 0.008 - 0.005*sstep(wY - 0.08, wY - 0.03, y);
   switch(id){
     case 'shirt': case 'streifen': return { f:top(0.036, lerp(sX, eX, 0.58)), off:(x, y) => 0.011 + hip(y) + 0.007*sstep(sX, eX, Math.abs(x)), glatt:26 };
-    case 'tank': { const nk = neck(0.056), ar = sX*0.53 - 0.025; return { f:(x, y, z) => { const a = Math.abs(x); return Math.min(nk(x, y, z), y - hemY, a > sX + 0.01 && y > sY - 0.12 ? -0.05 : Math.hypot(a - sX - 0.015, (y - sY)*0.9) - ar); }, off:(x, y) => 0.009 + hip(y), glatt:26 }; }
+    case 'tank': return { f:top(0.036, sX + 0.004), off:(x, y) => 0.011 + hip(y) + 0.008*sstep(sX*0.6, sX*0.9, Math.abs(x))*sstep(sY - 0.15, sY - 0.05, y), glatt:26 };
     case 'pulli': case 'ringel': case 'hoodie': { const F = top(0.026, hX - 0.012); return { f:F, off:(x, y, z) => 0.018 + hip(y)*0.9 + cuff(F(x, y, z), 0.009), glatt:32 }; }
     case 'jeans': { const lo = tuck || 0.085; return { f:(x, y) => Math.min(wY - 0.015 - y, y - lo), off:(x, y) => bund(y) + (tuck ? 0 : 0.016*sstep(kY + 0.1, 0.12, y)), glatt:14 }; }
     case 'jogger': { const lo = tuck || 0.10, F = (x, y) => Math.min(wY - 0.015 - y, y - lo); return { f:F, off:(x, y) => bund(y) + (tuck ? 0 : 0.002 + 0.014*sstep(wY - 0.12, kY, y) + (y < 0.3 ? cuff(F(x, y), 0.013) : 0)), glatt:22 }; }
@@ -900,25 +900,28 @@ function pattern(id, sx, tuck){
     case 'glove': return { f:(x, y) => y > 1.2 ? Math.abs(x) - hX + 0.045 : -1, off:() => 0.0035, glatt:0 };
   }
 }
-function wearGeo(id, sx, tuck=0){
-  const key = id + sx + tuck; if(wearCache[key]) return wearCache[key];
-  const S = bodyShape(sx), W = pattern(id, sx, tuck), n = S.n; let q = S.pos.slice();
-  for(let k=0;k<W.glatt;k++){ const r = q.slice(); for(let i=0;i<n;i++){ const nb = S.nb[i]; if(!nb.length) continue; let x = 0, y = 0, z = 0; for(const j of nb){ x += q[j*3]; y += q[j*3 + 1]; z += q[j*3 + 2]; } const l = nb.length; r[i*3] = (q[i*3] + x/l)/2; r[i*3 + 1] = (q[i*3 + 1] + y/l)/2; r[i*3 + 2] = (q[i*3 + 2] + z/l)/2; } q = r; }
-  const N = W.glatt ? meshNormals(q, S.tri) : S.nor, F = new Float32Array(n);
-  for(let i=0;i<n;i++){ const a = i*3, x = S.pos[a], y = S.pos[a + 1], z = S.pos[a + 2]; F[i] = W.f(x, y, z);
-    if(F[i] < -0.08) continue; const d = (q[a] - x)*N[a] + (q[a + 1] - y)*N[a + 1] + (q[a + 2] - z)*N[a + 2], p = Math.max(0, W.off(x, y, z) - d); q[a] += N[a]*p; q[a + 1] += N[a + 1]*p; q[a + 2] += N[a + 2]*p; F[i] = W.f(q[a], q[a + 1], q[a + 2]); }   // Rand am fertigen Stoff messen: gerader Saum
+function mixSkin(A, a, b, t){   // Knochengewichte zweier Ecken mischen (sonst zackt der Saum, sobald sich die Figur bewegt)
+  const m = {}; for(const [i, f] of [[a, 1 - t], [b, t]]) for(let k=0;k<4;k++){ const w = A.skinWeight.getComponent(i, k)*f; if(w){ const j = A.skinIndex.getComponent(i, k); m[j] = (m[j] || 0) + w; } }
+  const e = Object.entries(m).sort((x, y) => y[1] - x[1]).slice(0, 4), sum = e.reduce((x, y) => x + y[1], 0) || 1; while(e.length < 4) e.push([0, 0]); return [e.map(x => +x[0]), e.map(x => x[1]/sum)]; }
+function wearGeo(id, sx, tuck=0, low=0){
+  const key = id + sx + tuck + '_' + low; if(wearCache[key]) return wearCache[key];
+  const S = bodyShape(sx), W = pattern(id, sx, tuck, low), n = S.n; let q = S.pos.slice();
+  const smooth = c => { for(let k=0;k<c;k++){ const r = q.slice(); for(let i=0;i<n;i++){ const nb = S.nb[i]; if(!nb.length) continue; let x = 0, y = 0, z = 0; for(const j of nb){ x += q[j*3]; y += q[j*3 + 1]; z += q[j*3 + 2]; } const l = nb.length; r[i*3] = (q[i*3] + x/l)/2; r[i*3 + 1] = (q[i*3 + 1] + y/l)/2; r[i*3 + 2] = (q[i*3 + 2] + z/l)/2; } q = r; } };
+  let N = S.nor; const push = m => { for(let i=0;i<n;i++){ const a = i*3, x = S.pos[a], y = S.pos[a + 1], z = S.pos[a + 2]; const f = W.f(x, y, z); if(f < -0.09) continue; const k = Math.abs(x) > S.J.upperarm_l.x*0.92 && y > S.J.upperarm_l.y - 0.15 ? 1 : lerp(1, m, sstep(0.02, 0.07, f)), d = (q[a] - x)*N[a] + (q[a + 1] - y)*N[a + 1] + (q[a + 2] - z)*N[a + 2], p = Math.max(0, W.off(x, y, z)*k - d); q[a] += N[a]*p; q[a + 1] += N[a + 1]*p; q[a + 2] += N[a + 2]*p; } };
+  if(W.glatt){ smooth(W.glatt); N = meshNormals(q, S.tri); push(1); smooth(12); push(0.55); smooth(2); } else push(1);   // zweimal: Stoff spannt über Vertiefungen statt jeden Muskel nachzuzeichnen
+  const F = new Float32Array(n); for(let i=0;i<n;i++) F[i] = W.f(q[i*3], q[i*3 + 1], q[i*3 + 2]);
   // Dreiecke am Rand sauber abschneiden, Saum nach innen umlegen
-  const G = S.m.geometry.attributes, pos = [], ref = [], out = [], own = {}, cut = {}, rim = [];
+  const G = S.m.geometry.attributes, pos = [], ref = [], out = [], own = {}, cut = {}, rim = [], blend = {};
   const vert = i => own[i] ?? (pos.push(q[i*3], q[i*3 + 1], q[i*3 + 2]), ref.push(i), own[i] = ref.length - 1);
-  const edge = (i, o) => { const k = i + '_' + o; if(k in cut) return cut[k]; const t = clamp(F[i]/(F[i] - F[o]), 0.02, 0.98); for(let c=0;c<3;c++) pos.push(lerp(q[i*3 + c], q[o*3 + c], t)); ref.push(i); return (cut[k] = ref.length - 1); };
+  const edge = (i, o) => { const k = i + '_' + o; if(k in cut) return cut[k]; const t = clamp(F[i]/(F[i] - F[o]), 0.02, 0.98); for(let c=0;c<3;c++) pos.push(lerp(q[i*3 + c], q[o*3 + c], t)); ref.push(i); blend[ref.length - 1] = [i, o, t]; return (cut[k] = ref.length - 1); };
   for(let t=0;t<S.tri.length;t+=3){ const v = [S.tri[t], S.tri[t + 1], S.tri[t + 2]], inn = v.map(i => F[i] > 0), c = inn.filter(Boolean).length; if(!c) continue;
     if(c === 3){ out.push(...v.map(vert)); continue; }
     const k = c === 1 ? inn.indexOf(true) : (inn.indexOf(false) + 1)%3, a = v[k], b = v[(k + 1)%3], d = v[(k + 2)%3];
     if(c === 1){ const e1 = edge(a, b), e2 = edge(a, d); out.push(vert(a), e1, e2); rim.push([e1, e2]); }
     else { const e1 = edge(b, d), e2 = edge(a, d); out.push(vert(a), vert(b), e1, vert(a), e1, e2); rim.push([e1, e2]); } }
-  const inner = {}, inn = i => { if(i in inner) return inner[i]; const s = ref[i]; for(let c=0;c<3;c++) pos.push(pos[i*3 + c] - N[s*3 + c]*Math.max(0.006, W.off(S.pos[s*3], S.pos[s*3 + 1], S.pos[s*3 + 2])*0.8)); ref.push(s); return (inner[i] = ref.length - 1); };
+  const inner = {}, inn = i => { if(i in inner) return inner[i]; const s = ref[i]; for(let c=0;c<3;c++) pos.push(pos[i*3 + c] - N[s*3 + c]*Math.max(0.006, W.off(S.pos[s*3], S.pos[s*3 + 1], S.pos[s*3 + 2])*0.8)); ref.push(s); blend[ref.length - 1] = blend[i]; return (inner[i] = ref.length - 1); };
   for(const [a, b] of rim){ const a0 = a, b0 = b, a2 = inn(a), b2 = inn(b); out.push(b0, a0, a2, b0, a2, b2); }
-  const g = new THREE.BufferGeometry(), si = [], sw = []; for(const r of ref){ const s = S.src[r]; for(let k=0;k<4;k++){ si.push(G.skinIndex.getComponent(s, k)); sw.push(G.skinWeight.getComponent(s, k)); } }
+  const g = new THREE.BufferGeometry(), si = [], sw = []; for(let v=0;v<ref.length;v++){ const s = S.src[ref[v]], b = blend[v]; if(b){ const [I, w] = mixSkin(G, S.src[b[0]], S.src[b[1]], b[2]); si.push(...I); sw.push(...w); } else for(let k=0;k<4;k++){ si.push(G.skinIndex.getComponent(s, k)); sw.push(G.skinWeight.getComponent(s, k)); } }
   g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('skinIndex', new THREE.Uint16BufferAttribute(si, 4)); g.setAttribute('skinWeight', new THREE.Float32BufferAttribute(sw, 4)); g.setIndex(out); g.computeVertexNormals();
   return (wearCache[key] = g);
 }
@@ -927,23 +930,25 @@ function skirtGeo(sx){   // Rock: glockiger Ring, oben am Becken, unten halb an 
   const ring = y => { let x = 0, a = -9, b = 9; for(let i=0;i<S.n;i++) if(Math.abs(S.pos[i*3 + 1] - y) < 0.02 && Math.abs(S.pos[i*3]) < 0.3){ x = Math.max(x, Math.abs(S.pos[i*3])); a = Math.max(a, S.pos[i*3 + 2]); b = Math.min(b, S.pos[i*3 + 2]); } return [x, a, b]; };
   let mx = 0, mf = -9, mb = 9;
   for(let h=0;h<=H;h++){ const t = h/H, y = lerp(y0, y1, t), r = ring(y); mx = Math.max(mx, r[0]); mf = Math.max(mf, r[1]); mb = Math.min(mb, r[2]);
-    for(let k=0;k<=A;k++){ const w = k/A*Math.PI*2, fold = 1 + Math.sin(w*12)*0.045*t, o = 0.030 + 0.075*t, x = Math.sin(w)*(mx + o)*fold, z = (mf + mb)/2 + Math.cos(w)*((mf - mb)/2 + o)*fold; pos.push(x, y, z);
-      const th = 0.85*sstep(0.1, 0.65, t), l = sstep(-0.09, 0.09, x); si.push(P, L, R, 0); sw.push(1 - th, th*l, th*(1 - l), 0);
+    for(let k=0;k<=A;k++){ const w = k/A*Math.PI*2, fold = 1 + Math.sin(w*12)*0.045*t, o = 0.040 + 0.068*t, x = Math.sin(w)*(mx + o)*fold, z = (mf + mb)/2 + Math.cos(w)*((mf - mb)/2 + o)*fold; pos.push(x, y, z);
+      const th = 0.95*sstep(0.1, 0.6, t), l = sstep(-0.09, 0.09, x); si.push(P, L, R, 0); sw.push(1 - th, th*l, th*(1 - l), 0);
       if(h < H && k < A){ const i = h*(A + 1) + k; idx.push(i, i + A + 1, i + 1, i + 1, i + A + 1, i + A + 2); } } }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('skinIndex', new THREE.Uint16BufferAttribute(si, 4)); g.setAttribute('skinWeight', new THREE.Float32BufferAttribute(sw, 4)); g.setIndex(idx); g.computeVertexNormals(); return (wearCache['rock' + sx] = g);
 }
 function clipGeo(key, src, f){   // Teil einer Modellgeometrie, am Rand f = 0 sauber geschnitten
-  if(wearCache[key]) return wearCache[key]; const A = src.attributes, idx = src.index.array, out = [], n = A.position.count, names = ['position', 'normal', 'uv', 'skinIndex', 'skinWeight'].filter(k => A[k]), D = Object.fromEntries(names.map(k => [k, []])), F = [];
+  if(wearCache[key]) return wearCache[key]; const A = src.attributes, idx = src.index.array, out = [], n = A.position.count, names = Object.keys(A), D = Object.fromEntries(names.map(k => [k, []])), F = [];
   for(let i=0;i<n;i++){ for(const k of names) for(let c=0;c<A[k].itemSize;c++) D[k].push(A[k].getComponent(i, c)); F.push(f(A.position.getX(i), A.position.getY(i), A.position.getZ(i))); }
-  let m = n; const edge = (a, b) => { const t = clamp(F[a]/(F[a] - F[b]), 0, 1); for(const k of names) for(let c=0;c<A[k].itemSize;c++){ const u = A[k].getComponent(a, c); D[k].push(/skin/.test(k) ? u : lerp(u, A[k].getComponent(b, c), t)); } return m++; };
+  let m = n; const edge = (a, b) => { const t = clamp(F[a]/(F[a] - F[b]), 0, 1); const [I, w] = mixSkin(A, a, b, t); D.skinIndex.push(...I); D.skinWeight.push(...w); for(const k of names) if(!/skin/.test(k)) for(let c=0;c<A[k].itemSize;c++) D[k].push(lerp(A[k].getComponent(a, c), A[k].getComponent(b, c), t)); return m++; };
   for(let t=0;t<idx.length;t+=3){ const v = [idx[t], idx[t + 1], idx[t + 2]], inn = v.map(i => F[i] > 0), c = inn.filter(Boolean).length; if(!c) continue; if(c === 3){ out.push(...v); continue; }
     const k = c === 1 ? inn.indexOf(true) : (inn.indexOf(false) + 1)%3, a = v[k], b = v[(k + 1)%3], d = v[(k + 2)%3]; if(c === 1) out.push(a, edge(a, b), edge(a, d)); else { const e1 = edge(b, d), e2 = edge(a, d); out.push(a, b, e1, a, e1, e2); } }
   const g = new THREE.BufferGeometry(); for(const k of names) g.setAttribute(k, k === 'skinIndex' ? new THREE.Uint16BufferAttribute(D[k], 4) : new THREE.Float32BufferAttribute(D[k], A[k].itemSize)); g.setIndex(out); return (wearCache[key] = g); }
 // Rüstungsteile etwas aufweiten, damit sie über Pullover und Hose passen
-function wideGeo(key, src, sx, kind){
+function wideGeo(key, src, sx, kind, d){
   if(wearCache[key]) return wearCache[key]; const g = src.clone(), p = g.attributes.position = src.attributes.position.clone(), J = bodyShape(sx).J;
   for(let i=0;i<p.count;i++){ let x = p.getX(i), y = p.getY(i), z = p.getZ(i); const s = Math.sign(x) || 1;
-    if(kind === 'belts'){ x *= 1.2; z = 0.01 + (z - 0.01)*1.24; } if(kind === 'knee'){ x = s*(J.calf_l.x + (Math.abs(x) - J.calf_l.x)*1.16); z = J.calf_l.z + (z - J.calf_l.z)*1.2; } if(kind === 'bracer'){ y = J.lowerarm_l.y + (y - J.lowerarm_l.y)*1.22; z = J.lowerarm_l.z + (z - J.lowerarm_l.z)*1.22; } if(kind === 'pauldron') y += 0.016;
+    const weg = (a, b, k) => { const l = Math.hypot(a, b) || 1; return [a*(1 + k/l), b*(1 + k/l)]; }; let q;
+    if(kind === 'belts'){ q = weg(x, z - 0.01, d); x = q[0]; z = q[1] + 0.01; } if(kind === 'knee'){ q = weg(Math.abs(x) - J.calf_l.x, z - J.calf_l.z, d); x = s*(J.calf_l.x + q[0]); z = J.calf_l.z + q[1]; }
+    if(kind === 'bracer'){ q = weg(y - J.lowerarm_l.y, z - J.lowerarm_l.z, d); y = J.lowerarm_l.y + q[0]; z = J.lowerarm_l.z + q[1]; } if(kind === 'pauldron') y += d;
     p.setXYZ(i, x, y, z); } return (wearCache[key] = g); }
 function frontZ(sx, x, y){   // Brusthöhe (z) an der Stelle x, y, weich gemittelt
   const S = bodyShape(sx); let a = 0, b = 0; for(let i=0;i<S.n;i++){ if(S.nor[i*3 + 2] < 0.15) continue; const dx = S.pos[i*3] - x, dy = S.pos[i*3 + 1] - y, d = dx*dx + dy*dy; if(d > 0.0036) continue; const w = Math.exp(-d/0.0005); a += w*S.pos[i*3 + 2]; b += w; } return b > 1e-6 ? a/b : 0.02; }
@@ -951,8 +956,8 @@ function frontZ(sx, x, y){   // Brusthöhe (z) an der Stelle x, y, weich gemitte
 function flatHair(key, g0, sx, kopf){
   if(wearCache[key]) return wearCache[key]; const g = g0.clone(), p = g.attributes.position = g0.attributes.position.clone(), H = bodyBox(sx), band = kopf === 'stirnband', yb = H.top - (band ? 0.072 : 0.086), rx = H.x + 0.018, rz = H.z + 0.018, h = kopf === 'muetze' ? 0.12 : 0.094;
   for(let i=0;i<p.count;i++){ const x = p.getX(i), y = p.getY(i), z = p.getZ(i) - H.cz, q = Math.hypot(x/rx, z/rz); let k = 1, ny = y;
-    if(band){ const w = 1 - sstep(0.012, 0.034, Math.abs(y - yb)); if(q > 0.955) k = lerp(1, 0.955/q, w); }
-    else { const v = Math.max(0, (y - yb)/h), e = Math.hypot(q, v), w = sstep(yb - 0.035, yb - 0.008, y); if(e > 0.95){ k = lerp(1, 0.95/e, w); if(v) ny = yb + (y - yb)*0.95/e; } }
+    if(band){ const w = 1 - sstep(0.012, 0.034, Math.abs(y - yb)); if(q > 0.90) k = lerp(1, 0.90/q, w); }
+    else { const v = Math.max(0, (y - yb)/h), e = Math.hypot(q, v), w = sstep(yb - 0.035, yb - 0.008, y); if(e > 0.90){ k = lerp(1, 0.90/e, w); if(v) ny = yb + (y - yb)*0.90/e; } }
     p.setXYZ(i, x*k, ny, H.cz + z*k); } g.computeVertexNormals(); return (wearCache[key] = g); }
 // Haut nur dort zeigen, wo kein Stoff liegt
 function skinGeo(sx, w){
@@ -961,7 +966,7 @@ function skinGeo(sx, w){
   const ft = T.geo ? null : pattern(T.id, sx, 0).f, fh = H.geo || H.id === 'rock' ? null : pattern(H.id, sx, 0).f, m = 0.014, hide = new Uint8Array(p.count);
   for(let i=0;i<p.count;i++){ const x = p.getX(i), y = p.getY(i), z = p.getZ(i); let best = 0, b = 0; for(let k=0;k<4;k++){ const q = sw.getComponent(i, k); if(q > best){ best = q; b = si.getComponent(i, k); } } const n = names[b];
     const leg = /thigh|calf|foot|ball/.test(n), arm = /upperarm|lowerarm/.test(n), torso = /spine|clavicle|pelvis/.test(n);
-    hide[i] = ((torso && y > S.J.pelvis.y + 0.03 || arm) && (T.geo ? !(T.geo === 'Peasant' && /lowerarm/.test(n)) : ft(x, y, z) > m)) || ((leg || n === 'pelvis') && (H.geo ? y > (sx === 'Male' ? 0.45 : 0.47) : H.id === 'rock' ? y > S.J.calf_l.y + 0.17 : fh(x, y, z) > m)) || (Sh.geo ? leg && y < 0.41 : Sh.id === 'sneaker' && leg && y < 0.095); }
+    hide[i] = (Sh.geo && H.geo && leg) || ((torso && y > S.J.pelvis.y + 0.03 || arm) && (T.geo ? !(T.geo === 'Peasant' && /lowerarm/.test(n)) : ft(x, y, z) > (T.id === 'tank' ? 0.003 : m))) || ((leg || n === 'pelvis') && (H.geo ? y > (sx === 'Male' ? 0.45 : 0.47) : H.id === 'rock' ? y > S.J.calf_l.y + 0.17 : fh(x, y, z) > m)) || (Sh.geo ? leg && y < 0.41 : Sh.id === 'sneaker' && leg && y < 0.095); }
   for(let t=0;t<idx.length;t+=3) if(!(hide[idx[t]] && hide[idx[t + 1]] && hide[idx[t + 2]])) out.push(idx[t], idx[t + 1], idx[t + 2]);
   g.setIndex(out); return (trimCache[key] = g);
 }
@@ -971,13 +976,16 @@ const GOLD = new THREE.MeshStandardMaterial({ color:0xe8b23a, metalness:0.9, rou
 function capeMesh(kind, col, sx){
   const J = bodyShape(sx).J, sw = J.upperarm_l.x*0.95 + 0.02, y0 = J.neck_01.y - 0.015, len = kind === 'kurz' ? 0.52 : kind === 'koenig' ? 1.24 : 1.08, C = 20, R = 14, g = new THREE.PlaneGeometry(1, 1, C, R), p = g.attributes.position, grp = new THREE.Group();
   const mesh = new THREE.Mesh(g, clothMat(col, 0, 0, true)); mesh.castShadow = mesh.receiveShadow = true; mesh.frustumCulled = false; grp.add(mesh); let t = Math.random()*9, a = 0.05, lean = 0; const dn = new THREE.Vector3(), wq = new THREE.Quaternion();
+  const S = bodyShape(sx), lim = new Float32Array((C + 1)*(R + 1)).fill(9);   // Rücken: dahinter bleiben
+  for(let r=0;r<=R;r++) for(let c=0;c<=C;c++){ const v = r/R, u = c/C*2 - 1, x = u*(lerp(0.085, sw, Math.sqrt(sstep(0, 0.16, v))) + 0.10*v), y = y0 - sstep(0, 0.16, v)*0.045*Math.abs(u) - v*len; if(y < J.pelvis.y - 0.1) continue;
+    let m = 9; for(let i=0;i<S.n;i++) if(Math.abs(S.pos[i*3] - x) < 0.035 && Math.abs(S.pos[i*3 + 1] - y) < 0.04) m = Math.min(m, S.pos[i*3 + 2]); lim[r*(C + 1) + c] = m - 0.045; }
   const lay = () => { for(let r=0;r<=R;r++){ const v = r/R; for(let c=0;c<=C;c++){ const u = c/C*2 - 1, i = r*(C + 1) + c, s = v*len, shoulder = sstep(0, 0.16, v);
       const w = lerp(0.085, sw, Math.sqrt(shoulder)) + 0.10*v, fold = Math.cos(u*Math.PI*4.5)*0.014*(0.2 + v) + Math.sin(t*3.1 + v*5 + u*2)*(0.006 + a*0.035)*v;
       const drop = shoulder*0.045*Math.abs(u) + s, wrap = u*u*(0.10 - 0.04*v), ang = Math.max(-0.06, a + lean)*(0.35 + 0.65*v);
-      p.setXYZ(i, u*w, y0 - drop*Math.cos(ang), -0.105 - 0.055*sstep(0, 0.12, v) + wrap - drop*Math.sin(ang) + fold); } } p.needsUpdate = true; g.computeVertexNormals(); };
+      p.setXYZ(i, u*w, y0 - drop*Math.cos(ang), Math.min(-0.105 - 0.055*sstep(0, 0.12, v) + wrap + fold, lim[i]) - drop*Math.sin(ang)); } } p.needsUpdate = true; g.computeVertexNormals(); };
   lay();
   const clasp = new THREE.Mesh(new THREE.TorusGeometry(0.098, 0.011, 8, 28, Math.PI*1.12), GOLD); clasp.rotation.set(Math.PI/2 - 0.42, 0, -Math.PI*0.06); clasp.position.set(0, y0 - 0.025, -0.02); clasp.scale.set(1, 1.05, 1); grp.add(clasp);
-  if(kind === 'koenig'){ const fur = new THREE.Mesh(new THREE.TorusGeometry(0.112, 0.032, 10, 32), clothMat('#f1ede2', 0, 1)); fur.rotation.x = Math.PI/2 - 0.35; fur.position.set(0, y0 - 0.02, -0.035); fur.scale.set(1.12, 0.95, 1); fur.castShadow = true; grp.add(fur); }
+  if(kind === 'koenig'){ const fur = new THREE.Mesh(new THREE.TorusGeometry(0.112, 0.032, 10, 32), clothMat('#f1ede2', 0, 1)); fur.rotation.x = Math.PI/2 - 0.35; fur.position.set(0, y0 - 0.02, sx === 'Male' ? -0.035 : -0.045); fur.scale.set(1.12, 0.95, 1); if(sx === 'Female') fur.scale.multiplyScalar(0.84); fur.castShadow = true; grp.add(fur); }
   return { obj:grp, tick(dt, ch){ if(!(dt > 0)) return; t += dt; const k = ch.curKey, to = k === 'sprint' ? 0.75 : k === 'run' ? 0.6 : k === 'walk' ? 0.3 : /^j|dodge/.test(k) ? 0.5 : 0.05; a = lerp(a, to + Math.sin(t*2.3)*0.03, damp(5, dt)); if(grp.parent){ grp.getWorldQuaternion(wq); dn.set(0, -1, 0).applyQuaternion(wq.invert()); lean = lerp(lean, clamp(Math.atan2(-dn.z, -dn.y), -0.9, 0.9), damp(12, dt)); } lay(); } };
 }
 const lathe = (pts, mat, n=36) => new THREE.Mesh(new THREE.LatheGeometry(pts.map(q => new THREE.Vector2(q[0], q[1])), n), mat);
@@ -1010,7 +1018,7 @@ function neckGear(id, col, sx){
   const g = new THREE.Group(), J = bodyShape(sx).J, y = J.neck_01.y - 0.005, z = -0.03, k = sx === 'Male' ? 1 : 0.9, m = clothMat(col, id === 'schal' ? 2 : 0, id === 'schal' ? 1 : 0, true);
   const hang = (w, h, y0, x0, spitz, gap) => { const q = new THREE.PlaneGeometry(1, 1, 12, 16), p = q.attributes.position; for(let i=0;i<p.count;i++){ const u = p.getX(i)*2, v = 0.5 - p.getY(i), x = x0 + u*w*(spitz ? 1 - v*0.98 : 0.8 + 0.3*v), yy = y0 - v*h; p.setXYZ(i, x, yy, frontZ(sx, x, yy) + gap + (1 - v)*0.012); } q.computeVertexNormals(); g.add(new THREE.Mesh(q, m)); };
   if(id === 'schal'){ for(const [r, dy, d, t] of [[0.086, -0.018, 0.025, 0.34], [0.077, 0.014, 0.021, 0.16]]){ const o = new THREE.Mesh(new THREE.TorusGeometry(r*k, d, 12, 36), m); o.rotation.x = Math.PI/2 + t; o.scale.set(1.12, 1.08, 1); o.position.set(0, y + dy, z + 0.006); g.add(o); } hang(0.038, 0.30, y - 0.04, 0.045, false, 0.040); }
-  if(id === 'tuch'){ const o = new THREE.Mesh(new THREE.TorusGeometry(0.079*k, 0.015, 10, 36), m); o.rotation.x = Math.PI/2 + 0.42; o.scale.set(1.12, 1.1, 1); o.position.set(0, y - 0.012, z + 0.006); g.add(o); hang(0.082*k, 0.135, y - 0.035, 0, true, 0.036); }
+  if(id === 'tuch'){ const o = new THREE.Mesh(new THREE.TorusGeometry(0.079*k, 0.015, 10, 36), m); o.rotation.x = Math.PI/2 + 0.42; o.scale.set(1.12, 1.1, 1); o.position.set(0, y - 0.012, z + 0.006); g.add(o); hang(0.078*k, 0.150, y - 0.026, 0, true, 0.036); }
   if(id === 'kette'){ const pts = [new THREE.Vector3(-0.06, y + 0.03, -0.09)], n = 20; for(let i=0;i<=n;i++){ const w = i/n*2 - 1, x = w*0.088*k, yy = y - 0.165 + Math.abs(w)**1.5*0.165; pts.push(new THREE.Vector3(x, yy, Math.max(-0.03, frontZ(sx, x, yy)) + 0.034)); } pts.push(new THREE.Vector3(0.06, y + 0.03, -0.09)); g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 70, 0.0032, 6), GOLD));
     const zf = frontZ(sx, 0, y - 0.18) + 0.042, d = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.024, 0.007, 28), GOLD); d.rotation.x = Math.PI/2 - 0.1; d.position.set(0, y - 0.183, zf); g.add(d); const e = new THREE.Mesh(new THREE.OctahedronGeometry(0.012), GEM); e.position.set(0, y - 0.183, zf + 0.005); e.scale.z = 0.6; g.add(e); }
   return g;
@@ -1023,7 +1031,7 @@ function backpack(col, sx){
   // Träger folgen Brust und Schulter
   const S = bodyShape(sx), x0 = J.upperarm_l.x*0.62;
   let yTop = 0; for(let i=0;i<S.n;i++) if(Math.abs(Math.abs(S.pos[i*3]) - x0) < 0.02) yTop = Math.max(yTop, Math.min(S.pos[i*3 + 1], J.neck_01.y + 0.05));
-  for(const s of [-1, 1]){ const pts = [new THREE.Vector3(s*x0*0.9, y + 0.12, z + 0.06), new THREE.Vector3(s*x0, yTop + 0.024, -0.06), ...[0.05, 0.11, 0.18, 0.25].map(d => new THREE.Vector3(s*x0, yTop - d, frontZ(sx, s*x0, yTop - d) + 0.034)), new THREE.Vector3(s*(J.upperarm_l.x*0.9 + 0.022), yTop - 0.31, 0.0), new THREE.Vector3(s*(x0 + 0.05), y - 0.12, z + 0.06)];
+  for(const s of [-1, 1]){ const pts = [new THREE.Vector3(s*x0*0.9, y + 0.12, z + 0.06), new THREE.Vector3(s*x0, yTop + 0.024, -0.06), ...[0.05, 0.11, 0.18, 0.25].map(d => new THREE.Vector3(s*x0, yTop - d, frontZ(sx, s*x0, yTop - d) + (sx === 'Male' ? 0.036 : 0.050))), new THREE.Vector3(s*(J.upperarm_l.x*0.9 + 0.022), yTop - 0.31, 0.0), new THREE.Vector3(s*(x0 + 0.05), y - 0.12, z + 0.06)];
     const c = new THREE.CatmullRomCurve3(pts), n = 40, a = [], ix = []; for(let i=0;i<=n;i++){ const p = c.getPoint(i/n); a.push(p.x - 0.019, p.y, p.z, p.x + 0.019, p.y, p.z); if(i < n) ix.push(i*2, i*2 + 1, i*2 + 2, i*2 + 1, i*2 + 3, i*2 + 2); } const q = new THREE.BufferGeometry(); q.setAttribute('position', new THREE.Float32BufferAttribute(a, 3)); q.setIndex(ix); q.computeVertexNormals(); const lm = LEATHER.clone(); lm.side = THREE.DoubleSide; g.add(new THREE.Mesh(q, lm)); }
   return g;
 }
@@ -1072,7 +1080,7 @@ function buildCharacter(look){
       else if(slotOf[f] === 'schuh' && Sh.id === 'sneaker'){ o.geometry = clipGeo('sneaker' + sx, src(o).geometry, (x, y, z) => 0.118 + 0.12*Math.max(0, -z - 0.08) - y); o.material = clothMat(wear.col.schuh, 3, 0, true); }
       else if(slotOf[f] && wear.vari[slotOf[f]] > 1){ const it = wearItem(slotOf[f], wear[slotOf[f]]); o.material = o.material.clone(); o.material.map = outfitTex[it.geo + wear.vari[slotOf[f]]]; refineMat(o.material, 'stoff'); }
       else o.material = fineOf(o.material, 'stoff');
-      const ex = EXTRAS.find(e => e.m && (e.m === f || e.f === f)); if(ex && (ex.id === 'knee' ? !Ho.geo : !T.geo)) o.geometry = wideGeo('weit' + f, src(o).geometry, sx, ex.id);
+      const ex = EXTRAS.find(e => e.m && (e.m === f || e.f === f)); if(ex && (ex.id === 'knee' ? !Ho.geo : !T.geo)){ const lang = /pulli|ringel|hoodie/.test(T.id), d = { belts:0.036, knee:0.012, bracer:lang ? 0.022 : 0, pauldron:0.016 }[ex.id]; o.geometry = wideGeo('weit' + f + d, src(o).geometry, sx, ex.id, d); }
       if(T.geo && Ho.id === 'rock' && f.endsWith(T.geo + '_Body')) o.geometry = clipGeo('imRock' + f, src(o).geometry, (x, y) => y - bodyShape(sx).J.spine_01.y + 0.06);
       // Ranger-Ärmel: eigene Hände ausblenden, damit die Hände im Hautton des Körpers bleiben
       if(f.endsWith('_Ranger_Arms')) o.geometry = trimGeometry(f, o, new RegExp('^(?!(' + FINGERS + ')).*'));
@@ -1084,8 +1092,8 @@ function buildCharacter(look){
   const pin = (bone, obj) => { const i = skel.bones.indexOf(boneByName[bone]), h = new THREE.Group(); h.matrixAutoUpdate = false; h.matrix.copy(skel.boneInverses[i]); h.add(obj); obj.traverse(o => { if(o.isMesh){ o.castShadow = true; o.receiveShadow = true; } }); skel.bones[i].add(h); return obj; };
   if(!T.geo) sew(wearGeo(T.id === 'streifen' ? 'shirt' : T.id === 'ringel' || T.id === 'hoodie' ? 'pulli' : T.id, sx, Ho.id === 'rock' ? 1 : 0), clothMat(wear.col.top, T.id === 'streifen' ? 1 : T.id === 'ringel' ? 2 : 0, T.id === 'pulli' || T.id === 'ringel' ? 1 : 0, true));
   if(T.id === 'hoodie') pin('spine_03', hoodDown(wear.col.top, sx));
-  if(Ho.id === 'rock') sew(skirtGeo(sx), clothMat(wear.col.hose, 0, 0, true));
-  else if(!Ho.geo) sew(wearGeo(Ho.id, sx, Sh.geo && Ho.id !== 'shorts' ? 0.40 : 0), clothMat(wear.col.hose, Ho.id === 'jogger' ? 4 : 0, 0, true));
+  if(Ho.id === 'rock'){ const m = clothMat(wear.col.hose, 0, 0, true); sew(skirtGeo(sx), m); sew(wearGeo('shorts', sx, 0, 0.965), m); }   // Shorts darunter, damit bei grossen Schritten nichts durchscheint
+  else if(!Ho.geo) sew(wearGeo(Ho.id, sx, Sh.geo && Ho.id !== 'shorts' ? 0.40 : 0, T.geo ? (T.geo === 'Peasant' && sx === 'Female' ? 1.035 : 0.965) : 0), clothMat(wear.col.hose, Ho.id === 'jogger' ? 4 : 0, 0, true));
   if(X.glove) sew(wearGeo('glove', sx), clothMat('#4a2e1a', 0, 0, true));
   if(!['none', 'kapuze'].includes(wear.kopf)) pin('Head', headGear(wear.kopf, wear.col.kopf, sx));
   if(wear.brille !== 'none') pin('Head', glasses(wear.brille, wear.col.brille, sx));
