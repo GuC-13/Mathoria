@@ -303,11 +303,11 @@ kbd{font:700 12px system-ui;background:#f4efe2;color:#1b1d28;border-radius:5px;p
 #gegend .gN{font:700 min(10vw,92px)/1.05 var(--serif);text-shadow:0 3px 26px #000d,0 2px 4px #000}#gegend .gS{font-size:22px;font-weight:700;text-shadow:0 2px 8px #000}#gegend .gB{margin-top:10px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.gB span,.mB span{background:rgba(16,17,26,.72);border-radius:9px;padding:4px 10px;font-size:14px;font-weight:700}.gB .voll,.mB .voll{color:#8dff9a}
 .mB{display:flex;gap:5px;flex-wrap:wrap;margin:2px 0 8px}.mB span{font-size:12px;padding:3px 7px}
 #flyHud{position:fixed;z-index:11;right:14px;top:50%;transform:translateY(-50%);padding:12px;display:flex;flex-direction:column;gap:8px;text-align:center;font-weight:700}#flyHud.hidden{display:none}#flyHud button{padding:10px 12px;border:0;border-radius:10px;background:var(--gold);color:var(--ink);font-weight:800;font-size:15px;cursor:pointer;touch-action:none}#flyM{font-size:19px}
-#keys{position:absolute;left:12px;bottom:12px;font-size:12.5px;font-weight:600;opacity:.82;text-shadow:0 1px 4px #000;line-height:2}#keys kbd:not(:first-child){margin-left:8px}
+#keys{position:absolute;left:12px;bottom:12px;font-size:12.5px;font-weight:600;opacity:.82;text-shadow:0 1px 4px #000;line-height:2}#keys kbd:not(:first-child){margin-left:8px}#keys.fly{visibility:hidden}#flyT{display:block;font-size:12.5px;line-height:1.9;text-align:left}#flyT kbd{margin-right:3px}#tfly.zu{opacity:.45}
 .row2 small{display:block;font-size:11px;opacity:.7;font-weight:600}.row2.ziel{outline:1.5px solid var(--gold);border-radius:8px}
 .tbtn.sm{width:58px;height:58px;font-size:24px}.tbtn.on{background:rgba(233,207,148,.75)}#tdown{display:none;right:30px;bottom:130px}#touch.fly #tdown{display:block;bottom:40px}#touch.fly #tjump{bottom:130px}#trun{right:122px;bottom:36px}#tfly{right:36px;bottom:222px}#trev{right:36px;bottom:290px}#touch:not(.fly) #tfly{bottom:134px}#touch:not(.fly) #trev{bottom:202px}#tact{right:190px;bottom:34px}#touch.kampf .tbtn{display:none}
 #dPow,#dWarn,#dLearn,#dBtns{display:none}#battle.duel #dPow{display:block;position:absolute;left:16px;top:60px;width:190px;height:16px;border-radius:9px;background:#0009;border:1px solid #fff4;overflow:hidden}#dPow i{display:block;height:100%;width:0;background:linear-gradient(90deg,#3c7bd6,#9fd8ff);transition:width .3s}#dPow span{position:absolute;inset:0;font-size:11px;font-weight:800;line-height:15px;text-align:center;text-shadow:0 1px 2px #000}#dPow.full{box-shadow:0 0 16px #7fc8ff}
-#battle.duel #dWarn.y,#battle.duel #dWarn.r{display:block;position:absolute;left:50%;top:22%;transform:translateX(-50%);font-size:24px;font-weight:900;padding:6px 18px;border-radius:12px;background:#000a}#dWarn.y{color:#ffd23a}#dWarn.r{color:#ff6b5e}
+#battle.duel #dWarn.y,#battle.duel #dWarn.r{display:block;position:absolute;left:50%;top:22%;transform:translateX(-50%);font-size:24px;font-weight:900;padding:6px 18px;border-radius:12px;background:#000a}#resList .nochmal{background:#ffffff14;border-radius:10px;padding:8px 12px;margin:4px 0}#dWarn small{display:block;font-size:14px;color:#fff;text-align:center}#dWarn.y{color:#ffd23a}#dWarn.r{color:#ff6b5e}
 #battle.duel #dLearn:not(.hidden){display:block;position:absolute;left:16px;top:88px;font-size:12.5px;line-height:2.05;text-shadow:0 1px 4px #000;opacity:.9}#dLearn i{display:inline-block;width:11px;height:11px;border-radius:50%;vertical-align:-1px}#dLearn i.y{background:#ffd23a}#dLearn i.r{background:#ff3b30}
 #qbox.duel{width:min(600px,64vw);padding:10px 14px;background:rgba(17,18,26,.8)}#qbox.duel #qtext{font-size:clamp(19px,2.7vw,30px);margin-bottom:8px}#qbox.duel #qtext.long{font-size:clamp(16px,2vw,20px)}#qbox.duel #qans{font-size:clamp(22px,2.6vw,30px);padding:4px 16px}#qbox.duel #qopts button{padding:10px 6px;font-size:clamp(17px,2.2vw,25px)}
 .tc #battle.duel #dBtns{display:block}#dBtns .tbtn{pointer-events:auto}#dRoll{right:18px;bottom:24px}#dShield{right:18px;bottom:112px}#dRun{right:28px;bottom:200px}#dUlt{right:18px;bottom:268px;opacity:.45}#dUlt.full{opacity:1;box-shadow:0 0 20px #7fc8ff}.tc #qbox.duel{width:min(600px,calc(100vw - 370px))}.tc #qbox.duel.pad{grid-template-columns:1fr minmax(210px,250px)}.tc #qbox.duel #qpad button{padding:9px 0;font-size:21px}
@@ -333,7 +333,7 @@ kbd{font:700 12px system-ui;background:#f4efe2;color:#1b1d28;border-radius:5px;p
   <div id="keys"><kbd id="kLook">W A S D</kbd> umsehen <kbd>V</kbd> Ansicht <kbd>Mausrad</kbd> Zoom <kbd>M</kbd> Karte <kbd>T</kbd> Atlas<br><kbd id="kLauf">← ↑ ↓ →</kbd> laufen <kbd>Shift</kbd> rennen <kbd>Leertaste</kbd> springen <kbd>F</kbd> Besen <kbd>R</kbd> Enthüllen <kbd>E</kbd> Aktion</div>
 </div>
 <div id="gegend"></div>
-<div id="flyHud" class="panel hidden"><b>🧹 Fliegen</b><button data-f="1">▲ höher <kbd id="fkU">W</kbd></button><div id="flyM"></div><button data-f="-1">▼ tiefer <kbd id="fkD">S</kbd></button><button data-f="0">Absteigen <kbd>F</kbd></button></div>
+<div id="flyHud" class="panel hidden"><b>🧹 Fliegen</b><span id="flyT"></span><button data-f="1">▲ höher <kbd id="fkU">W</kbd></button><div id="flyM"></div><button data-f="-1">▼ tiefer <kbd id="fkD">S</kbd></button><button data-f="0">Landen <kbd>F</kbd></button></div>
 <div id="toast"></div>
 
 <div id="touch" class="hidden">
@@ -432,7 +432,7 @@ kbd{font:700 12px system-ui;background:#f4efe2;color:#1b1d28;border-radius:5px;p
 <div id="biblio" class="gm hidden"></div>
 <div id="teach" class="rep hidden"></div>
 <div id="scan" class="hidden"><div class="bx"><video id="scanV" playsinline muted></video><div id="scanMsg"></div><button class="btn" id="scanX">Fertig</button></div></div>
-<div id="ver">Prototyp <span id="appVersionLabel">v2026-12-29.4</span> · Figuren &amp; Natur: Quaternius, Ausrüstung: KayKit (CC0)</div>
+<div id="ver">Prototyp <span id="appVersionLabel">v2026-12-29.5</span> · Figuren &amp; Natur: Quaternius, Ausrüstung: KayKit (CC0)</div>
 
 <script type="module">
 import * as THREE from 'three';
@@ -541,7 +541,7 @@ const HILFEN = [
   { id:'tipp', name:'Tipp', ic:'💡', price:15, max:5, txt:'zeigt im Kampf den Weg an einer ähnlichen Aufgabe, die Zeit steht still' },
   { id:'herz', name:'Zusatzherz', ic:'❤️', price:30, max:3, txt:'ein Herz mehr, einmal pro Kampf' } ];
 const BESEN = [
-  { id:'besen_holz', name:'Holzbesen', lv:1, price:0, v:1, txt:'normal schnell', st:0x6b4527, bo:0xb08a4a },
+  { id:'besen_holz', name:'Holzbesen', lv:1, price:60, v:1, txt:'normal schnell', st:0x6b4527, bo:0xb08a4a },
   { id:'besen_falke', name:'Falkenbesen', lv:1, price:150, v:1.3, txt:'30 % schneller', st:0x2d4a7a, bo:0xc9d6e8 },
   { id:'besen_sturm', name:'Sturmbesen', lv:1, price:300, v:1.6, txt:'60 % schneller', st:0x2a2038, bo:0xff9a3c } ];
 const TIERE = [
@@ -549,7 +549,7 @@ const TIERE = [
   { id:'tier_fuchs', name:'Fuchs', lv:1, price:160, txt:'riecht Truhen', was:'Truhe', ic:'🦊' },
   { id:'tier_eule', name:'Eule', lv:1, price:160, txt:'sieht Wunder und Körper', was:'Wunder', ic:'🦉' },
   { id:'tier_drache', name:'Kristalldrache', lv:1, price:350, txt:'findet Truhen, Wunder und geheime Orte', was:'Fund', ic:'🐉' } ];
-const besenOf = () => BESEN.find(b => b.id === save?.look?.besen) || BESEN[0], tierOf = L => TIERE.find(t => t.id === L?.tier) || TIERE[0];
+const hatBesen = () => BESEN.some(owns), besenOf = () => BESEN.find(b => b.id === save?.look?.besen && owns(b)) || [...BESEN].reverse().find(owns) || BESEN[0], tierOf = L => TIERE.find(t => t.id === L?.tier) || TIERE[0];
 const LEVEL_TITLES = [ { lv:1, t:'Neuling' }, { lv:5, t:'Entdecker:in' }, { lv:10, t:'Abenteurer:in' }, { lv:20, t:'Burgstürmer:in' },
   { lv:35, t:'Zahlenmagier:in' }, { lv:50, t:'Held:in von Mathoria' }, { lv:75, t:'Legende' }, { lv:100, t:'Meister:in aller Burgen' } ];
 
@@ -691,7 +691,8 @@ function floatText(scene, pos3, text, color='#fff', size=34){
   el.style.left = ((p.x + 1)/2*innerWidth) + 'px'; el.style.top = ((1 - p.y)/2*innerHeight) + 'px'; el.style.color = color; el.style.fontSize = size + 'px';
   document.body.appendChild(el); setTimeout(() => el.remove(), 1100);
 }
-function toast(big, small=''){
+let toastT = -9;
+function toast(big, small=''){ toastT = performance.now(); $('#gegend')?.classList.remove('an');   // nie zwei grosse Titel übereinander
   const t = $('#toast'); t.innerHTML = `<div class="big">${big}</div><div class="small">${small}</div>`;
   t.classList.remove('toastIn'); void t.offsetWidth; t.classList.add('toastIn');
 }
@@ -1273,6 +1274,7 @@ const COL = { grass:new THREE.Color('#6d8440'), grass2:new THREE.Color('#4c6a31'
 
 const colliders = [];       // {x,z,r}
 const platforms = [];       // {mesh, x,z,y, hw,hd, move, base}
+const HAENDLER = { x:0, z:0 };
 const interactables = [];   // {x,z,r, label, action, enabled()}
 
 function groundColor(x, z, h, c){
@@ -1467,7 +1469,7 @@ function buildVillage(){
   for(let i=0;i<3;i++) addMesh(g, new THREE.BoxGeometry(0.5, 0.4, 0.5), M({ color:[0xffcf5a, 0x8f7cff, 0x4ade80][i], roughness:0.4 }), mx - 1 + i, my + 1.2, mz - 0.6);
   colliders.push({ x:mx, z:mz, r:2 });
   merchant = { x:mx, z:mz + 1.8, y:my };
-  interactables.push({ x:mx, z:mz + 2, r:3.2, label:'Händler: Hilfen, Besen, Haustiere', action:() => openEditor(true), enabled:() => true });
+  HAENDLER.x = mx; HAENDLER.z = mz + 2; interactables.push({ x:mx, z:mz + 2, r:3.2, label:'Händler: Hilfen, Besen, Haustiere', action:() => openEditor(true), enabled:() => true });
   const ml = makeLabel('Händler', '🪙 Hilfen · Besen · Tiere', { scale:3 }); ml.position.set(mx, my + 4.2, mz); g.add(ml);
   // Wegweiser
   const sign = (dx, dz, txt, target) => {
@@ -1988,7 +1990,7 @@ function beute(id){   // Was gibt es hier zu holen?
   return [['⚔️', 'Level', lv.filter(l => lvlState(l).stars > 0).length, lv.length], ['✨', 'Wunder', W.filter(wSeen).length, W.length], ['🔷', 'Körper', K.filter(wSeen).length, K.length], ['🎁', 'Truhen', Q.filter(t => save.truhen?.includes(t.n)).length, Q.length]].filter(b => b[3]); }
 const beuteTxt = id => beute(id).map(b => `<span class="${b[2] === b[3] ? 'voll' : ''}">${b[0]} ${b[2]}/${b[3]} ${b[1]}</span>`).join('');
 function updateGegend(dt){
-  gegT -= dt; if(gegT <= 0){ gegT = 0.4; const n = gegendAt(player.x, player.z); if(n !== gegend){ gegend = n; if(n in CASTLES) coach('go'); const G = GEGEND[n], el = $('#gegend'); if(T - (G.t ?? -99) < 40) return; G.t = T; el.innerHTML = `<div class="gN" style="color:${G.col}">${G.name}</div><div class="gS">${G.sub}</div><div class="gB">${beuteTxt(n)}</div>`; el.classList.remove('an'); void el.offsetWidth; el.classList.add('an'); } }
+  gegT -= dt; if(gegT <= 0){ gegT = 0.4; const n = gegendAt(player.x, player.z); if(n !== gegend && performance.now() - toastT > 2700){ gegend = n; if(n in CASTLES) coach('go'); const G = GEGEND[n], el = $('#gegend'); if(T - (G.t ?? -99) < 40) return; G.t = T; el.innerHTML = `<div class="gN" style="color:${G.col}">${G.name}</div><div class="gS">${G.sub}</div><div class="gB">${beuteTxt(n)}</div>`; el.classList.remove('an'); void el.offsetWidth; el.classList.add('an'); } }
   const G = GEGEND[gegend], hoch = clamp((player.y - 14)/25, 0, 1), k = damp(0.8, dt); world.fog.color.lerp(_hor.set(G.fog).lerp(_h0, hoch*0.8), k); world.fog.far = lerp(world.fog.far, lerp(G.far, 600, hoch), k); }
 const _h0 = new THREE.Color(HORIZON);
 const _lp = new THREE.Vector3();
@@ -7572,11 +7574,12 @@ const SPAWN = { x:SITE.village.x - 4, z:SITE.village.z - 5 };
 const player = { ch:null, x:SPAWN.x, y:3, z:SPAWN.z, vx:0, vz:0, vy:0, grounded:true, yaw:0, onPlat:null, airT:0, jumpQueued:false };
 let camYaw = 0.9, camPitch = 0.2, camDist = 8, lookT = -9;   // lookT: wann zuletzt selber umgesehen (danach dreht die Kamera eine Weile nicht von allein)
 const VIEWS = [['Nah', 4.5, 0.12], ['Normal', 8, 0.2], ['Weit', 14, 0.36], ['Von oben', 14, 1.2]];
+const camDistNutzer = () => camDist;
 function cycleView(){ if(state !== 'world') return; const i = (VIEWS.reduce((b, v, k) => Math.abs(v[1] - camDist) + Math.abs(v[2] - camPitch)*8 < Math.abs(VIEWS[b][1] - camDist) + Math.abs(VIEWS[b][2] - camPitch)*8 ? k : b, 0) + 1) % 4, v = VIEWS[i]; camDist = v[1]; camPitch = v[2]; save.settings.cam = camDist; lookT = T; persist(); sfx.click(); toast('', '🎥 Ansicht: ' + v[0]); coach('view'); }
 const zoomCam = d => { camDist = clamp(camDist + d, 3.5, 22); if(save) save.settings.cam = Math.round(camDist); };
 const arrowsLook = () => save?.settings?.pfeil === 'wasd';   // Standard: Pfeiltasten laufen, WASD schauen
 const axes = ar => ar ? [(keys.arrowright ? 1 : 0) - (keys.arrowleft ? 1 : 0), (keys.arrowup ? 1 : 0) - (keys.arrowdown ? 1 : 0)] : [(keys.d ? 1 : 0) - (keys.a ? 1 : 0), (keys.w ? 1 : 0) - (keys.s ? 1 : 0)];
-function keyLook(dt){ let [x, y] = axes(arrowsLook()); if(player.fly) y = 0; if(!x && !y) return; camYaw -= x*2.3*dt; camPitch = clamp(camPitch - y*1.2*dt, -0.35, 1.35); lookT = T; coach('look'); }
+function keyLook(dt){ if(player.fly) return; let [x, y] = axes(arrowsLook()); if(!x && !y) return; camYaw -= x*2.3*dt; camPitch = clamp(camPitch - y*1.2*dt, -0.35, 1.35); lookT = T; coach('look'); }
 const camPos = new THREE.Vector3(), camTarget = new THREE.Vector3(), camLook = new THREE.Vector3();
 const keys = {};
 const stick = { active:false, id:null, x:0, y:0, cx:0, cy:0 };
@@ -7767,10 +7770,12 @@ function updatePlayer(dt){
 }
 const camRay = new THREE.Raycaster(), camBlockers = [];
 let camDistNow = 8, camWant = 8, camTick = 0;
-function updateWorldCamera(dt){
+let flugK = 0;
+function updateWorldCamera(dt){ const camDistU = camDistNutzer();
   camTarget.set(player.x, player.y + 1.6, player.z);
-  const shX = Math.cos(camYaw)*0.55, shZ = -Math.sin(camYaw)*0.55, fast = Math.hypot(player.vx, player.vz), fov = 54 + clamp((fast - 6)*(player.fly ? 0.75 : 1.1), 0, 12); if(Math.abs(camera.fov - fov) > 0.05){ camera.fov = lerp(camera.fov, fov, damp(3, dt)); camera.updateProjectionMatrix(); }
-  camLook.set(player.x + shX, player.y + 1.55 + camDistNow*0.10, player.z + shZ);   // Figur etwas tiefer im Bild: mehr Burg und Himmel, weniger Boden
+  flugK = lerp(flugK, player.fly ? 1 : 0, damp(2.5, dt)); const camDist = lerp(camDistU, Math.max(camDistU, 9.5), flugK), vor = flugK*clamp((player.fs || 0)*0.22, 0, 4.5);
+  const shX = Math.cos(camYaw)*0.55*(1 - flugK), shZ = -Math.sin(camYaw)*0.55*(1 - flugK), fast = Math.hypot(player.vx, player.vz), fov = 54 + clamp((fast - 6)*(player.fly ? 0.75 : 1.1), 0, 12); if(Math.abs(camera.fov - fov) > 0.05){ camera.fov = lerp(camera.fov, fov, damp(3, dt)); camera.updateProjectionMatrix(); }
+  camLook.set(player.x + shX - Math.sin(camYaw)*vor, player.y + 1.55 + camDistNow*0.10, player.z + shZ - Math.cos(camYaw)*vor);   // Figur etwas tiefer im Bild: mehr Burg und Himmel, weniger Boden
   // Sichtprüfung: steht ein Bauwerk zwischen Figur und Kamera, rückt die Kamera näher
   const dir = new THREE.Vector3(Math.sin(camYaw)*Math.cos(camPitch), Math.sin(camPitch), Math.cos(camYaw)*Math.cos(camPitch));
   camRay.set(camTarget, dir); camRay.far = camDist; camRay.camera = camera;
@@ -7820,24 +7825,25 @@ function updateInteraction(){
 }
 function interact(){ if(nearIt && nearIt.enabled()){ audio(); if(player.fly) dismount(); sfx.click(); nearIt.action(); } }
 $('#prompt').addEventListener('pointerdown', e => { e.preventDefault(); interact(); });   // auch der Text selbst lässt sich antippen
-$('#quest').addEventListener('click', () => { if(state !== 'world') return; const g = currentGoal(), o = g.o; if(!o) return save.ziel ? toast('🧭', 'Folge dem Pfeil bis zum Wunder.') : 0; const far = Math.hypot(g.x - player.x, g.z - player.z) > 26; if(far){ coach('go'); if(o.spot && !isFound(o)) toast(o.icon + ' ' + o.name, o.hint); else travelTo(isFound(o) ? o.id : o.castle); } else toast('', 'Du bist fast da: Folge dem Pfeil zur Lichtsäule.'); });
+$('#quest').addEventListener('click', () => { if(state !== 'world') return; const g = currentGoal(), o = g.o; if(g.haendler){ coach('go'); return Math.hypot(g.x - player.x, g.z - player.z) > 26 ? travelTo('dorf') : toast('', 'Der Händler steht am rot-weissen Stand.'); } if(!o) return save.ziel ? toast('🧭', 'Folge dem Pfeil bis zum Wunder.') : 0; const far = Math.hypot(g.x - player.x, g.z - player.z) > 26; if(far){ coach('go'); if(o.spot && !isFound(o)) toast(o.icon + ' ' + o.name, o.hint); else if(isFound(o)) travelTo(o.id); else OP[o.id] && !o.spot ? travelTo(o.id, 14) : travelTo(o.castle); } else toast('', 'Du bist fast da: Folge dem Pfeil zur Lichtsäule.'); });
 // Erste Schritte: drei kurze Hinweise, jeder verschwindet, sobald man es gemacht hat
 const COACH = [['move', IS_TOUCH ? '👆 Tippe auf den Boden, um dorthin zu laufen (oder nimm den Kreis unten links)' : '⌨️ Lauf mit W A S D'], ['look', IS_TOUCH ? '👆 Wische übers Bild, um dich umzusehen' : '🎥 Sieh dich um: Pfeiltasten oder mit der Maus ziehen'], ['go', '⭐ Oben steht dein Ziel. Tippe darauf, um näher hinzureisen'],
   ['run', IS_TOUCH ? '🏃 Tippe auf 🏃, um zu rennen' : '🏃 Halte Shift gedrückt, um zu rennen'], ['reveal', IS_TOUCH ? '✨ Tippe auf ✨: So findest du Verborgenes und Schatztruhen' : '✨ Drücke R: So findest du Verborgenes und Schatztruhen'], ['fly', IS_TOUCH ? '🧹 Tippe auf 🧹, um auf dem Besen zu fliegen' : '🧹 Drücke F für den Besen. Beim Fliegen: W = höher, S = tiefer'],
   ['view', IS_TOUCH ? '🎥 Etwas im Weg? Tippe auf 🎥 für eine andere Ansicht. Mit zwei Fingern zoomst du' : '🎥 Etwas im Weg? Drücke V für eine andere Ansicht. Mausrad = Zoom'], ['atlas', IS_TOUCH ? '🌌 Tippe auf 🌌: der Atlas der Mathematik zeigt dir alle Wunder der Insel' : '🌌 Drücke T: der Atlas der Mathematik zeigt dir alle Wunder der Insel']];
-function tastenTxt(){ const w = arrowsLook(); $('#kLook').textContent = w ? '← ↑ ↓ →' : 'W A S D'; $('#kLauf').textContent = w ? 'W A S D' : '← ↑ ↓ →'; $('#fkU').textContent = w ? '↑' : 'W'; $('#fkD').textContent = w ? '↓' : 'S'; if(!IS_TOUCH){ COACH[0][1] = `⌨️ Lauf mit ${w ? 'W A S D' : 'den Pfeiltasten'}`; COACH[1][1] = `🎥 Sieh dich um: ${w ? 'Pfeiltasten' : 'W A S D'} oder mit der Maus ziehen`; } }
+function tastenTxt(){ const w = arrowsLook(); $('#kLook').textContent = w ? '← ↑ ↓ →' : 'W A S D'; $('#kLauf').textContent = w ? 'W A S D' : '← ↑ ↓ →'; $('#fkU').textContent = w ? '↑' : 'W'; $('#fkD').textContent = w ? '↓' : 'S'; const [a, b, c, d] = w ? ['A', 'D', 'W', 'S'] : ['←', '→', '↑', '↓']; $('#flyT').innerHTML = `<kbd>${a}</kbd><kbd>${d === 'S' ? 'D' : b}</kbd> lenken<br><kbd>${c}</kbd> los <kbd>${d}</kbd> bremsen<br><kbd>Shift</kbd> schneller`; if(!IS_TOUCH){ COACH[0][1] = `⌨️ Lauf mit ${w ? 'W A S D' : 'den Pfeiltasten'}`; COACH[1][1] = `🎥 Sieh dich um: ${w ? 'Pfeiltasten' : 'W A S D'} oder mit der Maus ziehen`; } }
 let coachMove = 0;
 const tutPos = () => save?.tut ?? (save?.level > 2 ? 3 : 0);   // alte Spielstände: keine Einstiegshinweise
 function coach(done){ const i = tutPos(); if(!save || i >= COACH.length){ $('#coach').classList.add('hidden'); return; }
   if((done === 'go' && i < 3) || done === COACH[i][0]){ save.tut = done === 'go' ? 3 : i + 1; persist(); if(done !== 'go') sfx.coin(); }
   const n = COACH[tutPos()];
-  $('#coach').classList.toggle('hidden', !n || state !== 'world'); if(n) $('#coach').textContent = n[1]; $('#quest').classList.toggle('pulse', !!n && n[0] === 'go'); }
+  $('#coach').classList.toggle('hidden', !n || state !== 'world' || (n[0] === 'fly' && !hatBesen())); if(n) $('#coach').textContent = n[1]; $('#quest').classList.toggle('pulse', !!n && n[0] === 'go'); }
 function currentGoal(){
   const nearest = list => list.map(o => { const p = ortPos(o); return { o, d:Math.hypot(p.x - player.x, p.z - player.z) }; }).sort((a, b) => a.d - b.d)[0]?.o;
   // zuerst die Burg, bei der man gerade steht, sonst der Reihe nach M.1 → M.2 → M.3 (die Burgen sind Lehrplanbereiche, keine Klassen)
   const here = ['m1', 'm2', 'm3'].find(c => dist2(player.x, player.z, SITE[c]) < GR[c]);
   const open = c => ORTE.filter(x => x.castle === c && ortUnlocked(x) && !(ortState(x).stars > 0));
   const Q = save.ziel?.startsWith?.('w_') && W_ID[save.ziel.slice(2)]; if(Q) return { x:Q.x, z:Q.z, txt:`Dein Ziel: ${Q.name}` };
+  if(!hatBesen() && save.coins >= BESEN[0].price && !save.ziel) return { x:HAENDLER.x, z:HAENDLER.z, txt:'Deine Münzen reichen für einen Besen: zum Händler im Dorf!', haendler:true };
   const Z = PLACE_ID[save.ziel]; if(Z){ const p = Z.spot && !isFound(Z) && Math.hypot(Z.start.x - player.x, Z.start.z - player.z) > 7 && Math.hypot(Z.pos.x - player.x, Z.pos.z - player.z) > Math.hypot(Z.pos.x - Z.start.x, Z.pos.z - Z.start.z) ? Z.start : ortPos(Z); return { x:p.x, z:p.z, txt:`Dein Ziel: ${Z.name}${Z.spot && !isFound(Z) ? ' (' + Z.short + ')' : ''}`, o:Z }; }
   let o = nearest([here, 'm1', 'm2', 'm3'].filter(Boolean).map(open).find(l => l.length) || []), txt;
   if(o) txt = `Ziel: Erobere «${o.name}» (${GEGEND[o.castle].name})`;
@@ -7851,10 +7857,10 @@ function updateHUD(){
   const need = xpNeed(save.level);
   $('#xpfill').style.width = (save.level >= MAX_LEVEL ? 100 : save.xp/need*100) + '%';
   $('#xptxt').textContent = save.level >= MAX_LEVEL ? 'Höchstes Level erreicht!' : `${save.xp} / ${need} EP bis Level ${save.level + 1}`;
-  $('#coinNum').textContent = save.coins;
+  $('#coinNum').textContent = hatBesen() ? save.coins : `${save.coins} / ${BESEN[0].price} 🧹`; $('#tfly').classList.toggle('zu', !hatBesen());
 }
 function updateCompass(){
-  const g = currentGoal(); const far = g.o && Math.hypot(g.x - player.x, g.z - player.z) > 26; $('#questTxt').textContent = g.txt; $('#questGo').style.display = far ? '' : 'none'; $('#questGo').textContent = g.o?.spot && !isFound(g.o) ? 'Hinweis' : 'Hinreisen ▶';
+  const g = currentGoal(); const far = (g.o || g.haendler) && Math.hypot(g.x - player.x, g.z - player.z) > 26; $('#questTxt').textContent = g.txt; $('#questGo').style.display = far ? '' : 'none'; $('#questGo').textContent = g.o?.spot && !isFound(g.o) ? 'Hinweis' : 'Hinreisen ▶';
   const a = Math.atan2(g.x - player.x, g.z - player.z);
   const rel = a - (camYaw + Math.PI);
   $('#compass').style.transform = `rotate(${-rel*180/Math.PI - 90}deg)`;
@@ -7913,8 +7919,8 @@ function openMap(){
   $('#map').classList.remove('hidden'); $('#prompt').classList.add('hidden'); $('#tact').classList.add('hidden'); sfx.click();
 }
 function closeMap(){ $('#map').classList.add('hidden'); if(state === 'map') state = 'world'; }
-function goPlace(id){ const o = PLACE_ID[id]; if(!o || (isFound(o) && (o.spot || o.castle !== 'm1' || OP[id] || save.climbed))) return travelTo(id); save.ziel = id; persist(); sfx.click(); closeMap(); updateCompass(); toast('🧭 ' + o.name, o.spot ? o.hint : 'Folge dem Pfeil oben. Wer einen Ort einmal besucht hat, kann direkt hinreisen.'); }
-function travelTo(id){
+function goPlace(id){ const o = PLACE_ID[id]; if(!o || (isFound(o) && (o.spot || o.castle !== 'm1' || OP[id] || save.climbed))) return travelTo(id); save.ziel = id; persist(); sfx.click(); closeMap(); updateCompass(); toast('🧭 ' + o.name, o.spot ? ((id === 'z3' || id === 'z8') && !hatBesen() ? 'Dafür brauchst du zuerst einen Besen vom Händler im Dorf (60 🪙). ' : '') + o.hint : 'Folge dem Pfeil oben. Wer einen Ort einmal besucht hat, kann direkt hinreisen.'); }
+function travelTo(id, nah=3.4){
   if(player.fly) dismount(); if(save.ziel === id) save.ziel = null;
   if(ORT_ID[id]?.castle === 'm1' && !OP[id] && !save.climbed) id = 'm1';   // auf den Kristallfels zuerst selber hochspringen
   let p, look = SITE[id] || SITE.m1, y;
@@ -7926,7 +7932,7 @@ function travelTo(id){
   else if(id === 'm1'){
     if(save.climbed){ p = polarC('m1', 0, 25); y = M1_TOP; }
     else { const dx = parcoursStart.x - SITE.m1.x, dz = parcoursStart.z - SITE.m1.z, l = Math.hypot(dx, dz); p = { x:parcoursStart.x + dx/l*3, z:parcoursStart.z + dz/l*3 }; y = terrainH(p.x, p.z); }
-  } else if(OP[id]){ const o = OP[id], q = ortPos(ORT_ID[id]); p = { x:q.x + o.ux*3.4, z:q.z + o.uz*3.4 }; look = q; y = terrainH(p.x, p.z); }
+  } else if(OP[id]){ const o = OP[id], q = ortPos(ORT_ID[id]); nah = [nah, 10, 7, 3.4].find(w => !blocked(q.x + o.ux*w, q.z + o.uz*w)) ?? 3.4; p = { x:q.x + o.ux*nah, z:q.z + o.uz*nah }; look = q; y = terrainH(p.x, p.z); }
   else if(ORT_ID[id]){ const q = ortPos(ORT_ID[id]), c = SITE[ORT_ID[id].castle], l = Math.hypot(q.x - c.x, q.z - c.z) || 1; p = { x:q.x + (q.x - c.x)/l*2, z:q.z + (q.z - c.z)/l*2 }; look = q; y = q.y; }
   else { p = polarC(id, 0, 31); y = terrainH(p.x, p.z); }
   stopWalk(); Object.assign(player, { x:p.x, z:p.z, y, vx:0, vz:0, vy:0, onPlat:null, grounded:true });
@@ -8028,7 +8034,7 @@ function renderEditor(){
     h += '<p class="hint">Hilfen brauchst du im Kampf auf, mit den Knöpfen oben rechts. Lösungen gibt es nicht zu kaufen.</p><div class="grid">' + HILFEN.map(x => { const n = save.items[x.id] || 0, voll = n >= x.max;
       return `<button class="card hilfe ${voll ? 'lock' : save.coins >= x.price ? 'kauf' : ''}" data-kind="hilfe" data-id="${x.id}"><span class="ic">${x.ic}</span>${x.name}<small>${x.txt}</small><span class="tag">${voll ? 'Tasche voll' : preis(x)}</span><small>Du hast ${n} von ${x.max}</small></button>`; }).join('') + '</div>' + sparHinweis();
   } else if(edTab === 'besen'){
-    h += '<p class="hint">Mit F fliegst du los. Ein besserer Besen fliegt schneller.</p><div class="grid">' + BESEN.map(x => itemCard(x, 'besen', besenOfL(L).id === x.id)).join('') + '</div>';
+    h += `<p class="hint">${hatBesen() ? 'Mit F (Tablet: 🧹) fliegst du los. Ein besserer Besen fliegt schneller.' : 'Dein erster Besen! Damit fliegst du über die ganze Insel, auch zur Wolkeninsel und zum Luftschiff.'}</p><div class="grid">` + BESEN.map(x => itemCard(x, 'besen', owns(x) && (owns(besenOfL(L)) ? besenOfL(L).id === x.id : besenOf().id === x.id))).join('') + '</div>';
   } else if(edTab === 'tier'){
     h += '<p class="hint">Ein Haustier begleitet dich und zeigt dir, was in der Nähe versteckt ist.</p><div class="grid">' + TIERE.map(x => itemCard(x, 'tier', tierOf(L).id === x.id)).join('') + '</div>';
   } else if(edTab === 'figur'){
@@ -8234,8 +8240,9 @@ function buildSpots(){ let n0 = platforms.length;
   buildTruhen(); buildHops();
 }
 function natTree(g, x, y, z, sc){ const n = natGltf.CommonTree_3 || natGltf.CommonTree_1; if(!n) return crown(g, x, y + 2, z, 1.6); const t = n.scene.clone(true); t.position.set(x, y, z); t.scale.setScalar(sc); t.traverse(o => { if(o.isMesh){ o.castShadow = true; o.userData.keep = true; } }); world.add(t); }
-function crown(g, x, y, z, r){ let leaf = null; natGltf.CommonTree_1?.scene.traverse(o => { if(o.isMesh && /leaves/i.test(o.material.name)) leaf = o; });
-  if(leaf){ const t = leaf.clone(), k = r/2.1; t.scale.setScalar(k); t.rotation.set(0, x*3, 0); t.position.set(x, y - 4.65*k, z); t.castShadow = true; t.userData.keep = true; world.add(t); } else addMesh(g, new THREE.IcosahedronGeometry(r, 2), M({ color:0x4c6b32, roughness:1 }), x, y, z); }
+var KRONEN, natDa;   // Kronen warten, bis die Blätter-Modelle geladen sind (var: wird schon beim Aufbau der Welt gebraucht)
+function crown(g, x, y, z, r){ if(!natDa){ (KRONEN ??= []).push([x, y, z, r]); return; } let leaf = null; natGltf.CommonTree_1?.scene.traverse(o => { if(o.isMesh && /leaves/i.test(o.material.name)) leaf = o; });
+  if(leaf){ const t = leaf.clone(), k = r/2.1; t.scale.setScalar(k); t.rotation.set(0, x*3, 0); t.position.set(x, y - 4.65*k, z); t.castShadow = true; t.userData.keep = true; world.add(t); } else addMesh(world, new THREE.IcosahedronGeometry(r, 2), M({ color:0x4c6b32, roughness:1 }), x, y, z); }
 function signpost(s){
   const { x, z } = s.start, y = terrainH(x, z), g = new THREE.Group(); world.add(g); const w = M({ color:0x5a4330, roughness:1 }); addMesh(g, new THREE.CylinderGeometry(0.08, 0.1, 2.1, 7), w, x, y + 1, z); addMesh(g, new THREE.BoxGeometry(1.5, 0.55, 0.09), w, x, y + 1.75, z, { ry:Math.atan2(s.pos.x - x, s.pos.z - z) });
   const l = s.lab = makeLabel(s.icon + ' ' + s.name, s.short, { scale:3.4, subSize:50 }); l.position.set(x, y + 3.1, z); g.add(l);
@@ -8290,21 +8297,30 @@ function makeBroom(id){ const q = BESEN.find(x => x.id === id) || BESEN[0], g = 
 const NOFLY = () => [{ ...SITE.m1, r:35, n:'Die Kristallburg' }, { ...SITE.m2, r:32, n:'Die Festung' }, { ...SITE.m3, r:28, n:'Die Uhrwerkburg' }, ...SPOTS.filter(s => s.nofly).map(s => ({ x:ZP[s.id].x, z:ZP[s.id].z, r:s.nofly, n:s.name }))];
 let _nf = null, nfMsg = -9; const noFlyAt = (x, z) => (_nf ??= NOFLY()).find(q => dist2(x, z, q) < q.r);
 const flyBan = q => { if(T - nfMsg > 3){ nfMsg = T; toast('Flugbann', `${q.n} erreichst du nur zu Fuss.`); } };
-function mount(){ const q = noFlyAt(player.x, player.z); if(q && player.y < 48){ flyBan(q); sfx.wrong(); return; } stopWalk(); player.fly = true; player.vy = 4; player.grounded = false; player.onPlat = null; if(!broom || broomId !== besenOf().id){ broomId = besenOf().id; broom = makeBroom(broomId); } broom.position.set(0, 0.62, 0); player.ch.root.add(broom); play(player.ch, 'ride', 0.2); noise(.5, .06, 900, .6); coach('fly'); $('#touch').classList.add('fly'); $('#flyHud').classList.toggle('hidden', IS_TOUCH); $('#tjump').textContent = '▲'; $('#tdown').textContent = '▼'; if(!(save.flog > 2)){ save.flog = (save.flog || 0) + 1; persist(); toast('', IS_TOUCH ? '▲ höher · ▼ tiefer (Knöpfe rechts)' : `${arrowsLook() ? 'Pfeil hoch' : 'W'} = höher · ${arrowsLook() ? 'Pfeil runter' : 'S'} = tiefer`); } }
-function dismount(){ player.fly = false; player.airT = 0; broom?.removeFromParent(); if(player.ch) player.ch.root.rotation.set(0, player.yaw, 0); $('#touch').classList.remove('fly'); $('#flyHud').classList.add('hidden'); $('#tjump').textContent = '⤒'; }
-const toggleFly = () => { if(state !== 'world') return; player.fly ? dismount() : mount(); };
+let flugKam = 0.2;
+const BODEN = new THREE.Mesh(new THREE.RingGeometry(0.7, 0.95, 36).rotateX(-Math.PI/2), new THREE.MeshBasicMaterial({ color:0x8dff9a, transparent:true, opacity:0.75, depthWrite:false, side:THREE.DoubleSide })); BODEN.visible = false; world.add(BODEN);
+function bodenRing(){ BODEN.visible = player.fly; if(!player.fly) return; const t = terrainH(player.x, player.z), pf = platformTop(player.x, player.z, player.y), sea = t < 0.1 && !pf; BODEN.position.set(player.x, Math.max(t, pf ? pf.y : -9, 0.1) + 0.14, player.z); BODEN.material.color.set(sea ? 0xff7a6b : 0x8dff9a); BODEN.scale.setScalar(1 + clamp((player.y - BODEN.position.y)*0.04, 0, 1.4)); }
+function keinBesen(){ const p = BESEN[0].price, f = p - save.coins; sfx.wrong(); toast('🧹 Noch kein Besen', f > 0 ? `Der Holzbesen kostet ${p} 🪙 beim Händler im Dorf. Dir fehlen noch ${f}.` : `Deine Münzen reichen! Hol dir den Holzbesen beim Händler im Dorf.`); }
+function mount(){ if(!hatBesen()) return keinBesen(); const q = noFlyAt(player.x, player.z); if(q && player.y < 48){ flyBan(q); sfx.wrong(); return; } stopWalk(); player.fly = true; player.landen = false; player.fs = player.dreh = 0; flugKam = camPitch; $('#keys').classList.add('fly'); player.vy = 7; player.grounded = false; player.onPlat = null; if(!broom || broomId !== besenOf().id){ broomId = besenOf().id; broom = makeBroom(broomId); } broom.position.set(0, 0.62, 0); player.ch.root.add(broom); play(player.ch, 'ride', 0.2); noise(.5, .06, 900, .6); coach('fly'); $('#touch').classList.add('fly'); $('#flyHud').classList.toggle('hidden', IS_TOUCH); $('#tjump').textContent = '▲'; $('#tdown').textContent = '▼'; if(!(save.flog > 2)){ save.flog = (save.flog || 0) + 1; persist(); toast('', IS_TOUCH ? 'Kreis links: lenken und Tempo · ▲ höher · ▼ tiefer' : arrowsLook() ? 'W = los, A und D = lenken · Pfeil hoch und runter = Höhe' : 'Pfeil hoch = los, links und rechts = lenken · W und S = Höhe'); } }
+function dismount(){ if(player.fly) camPitch = flugKam; player.landen = false; $('#keys').classList.remove('fly'); player.fly = false; player.airT = 0; broom?.removeFromParent(); if(player.ch) player.ch.root.rotation.set(0, player.yaw, 0); $('#touch').classList.remove('fly'); $('#flyHud').classList.add('hidden'); $('#tjump').textContent = '⤒'; }
+const toggleFly = () => { if(state !== 'world') return; if(!player.fly) return mount(); if(player.landen){ player.landen = false; return; } player.landen = true; };   // sanft sinken bis zum Boden
 function updateFlight(dt, ix, iz){
-  const ch = player.ch, run = keys.shift || touchRun, fx = -Math.sin(camYaw), fz = -Math.cos(camYaw), m = Math.min(1, Math.hypot(ix, iz)); player.boost = Math.max(0, (player.boost || 0) - dt);
-  const bv = besenOf().v, sp = (run ? 20 : 13)*bv*(player.boost > 0 ? 1.45 : 1), dx = (Math.cos(camYaw)*ix - fx*iz), dz = (-Math.sin(camYaw)*ix - fz*iz), k = damp(2.2, dt); player.vx += (dx*sp - player.vx)*k; player.vz += (dz*sp - player.vz)*k;
-  const vk = axes(arrowsLook())[1], up = keys[' '] || touchUp || vk > 0 ? 1 : 0, dn = keys.q || touchDown || vk < 0 ? 1 : 0; $('#flyM').textContent = Math.max(0, Math.round(player.y - Math.max(0, terrainH(player.x, player.z)))) + ' m hoch';  player.vy += ((up - dn)*9.5*Math.sqrt(bv) - player.vy)*damp(4, dt);
-  let nx = player.x + player.vx*dt, nz = player.z + player.vz*dt; const q = noFlyAt(nx, nz); if(q && player.y < 48){ const d = dist2(nx, nz, q) || 1; nx = q.x + (nx - q.x)/d*q.r; nz = q.z + (nz - q.z)/d*q.r; flyBan(q); }
+  // Lenken statt Schieben: links/rechts dreht den Besen, vor/zurück regelt das Tempo, die Kamera bleibt dahinter
+  const ch = player.ch, run = keys.shift || touchRun, bv = besenOf().v, [lx, vk] = axes(arrowsLook()); player.boost = Math.max(0, (player.boost || 0) - dt);
+  const steer = clamp(ix + lx, -1, 1), gas = clamp(-iz, -1, 1), ziel = gas > 0.05 ? gas*(run ? 20 : 13)*bv*(player.boost > 0 ? 1.45 : 1) : gas < -0.05 ? gas*5 : 0;
+  player.fs = lerp(player.fs || 0, ziel, damp(gas < -0.05 ? 3.2 : gas > 0.05 ? 2 : 1.1, dt)); player.dreh = lerp(player.dreh || 0, steer*(2 - Math.min(0.7, Math.abs(player.fs)*0.025)), damp(6, dt)); player.yaw -= player.dreh*dt;
+  player.vx = Math.sin(player.yaw)*player.fs; player.vz = Math.cos(player.yaw)*player.fs;
+  const up = keys[' '] || touchUp || vk > 0 ? 1 : 0; if(up) player.landen = false; const dn = keys.q || touchDown || vk < 0 || player.landen ? 1 : 0; $('#flyM').textContent = Math.max(0, Math.round(player.y - Math.max(0, terrainH(player.x, player.z)))) + ' m hoch'; player.vy += ((up - dn)*(player.landen ? 13 : 9.5*Math.sqrt(bv)) - player.vy)*damp(4, dt);
+  let nx = player.x + player.vx*dt, nz = player.z + player.vz*dt; const q = noFlyAt(nx, nz); if(q && player.y < 48){ const d = dist2(nx, nz, q) || 1; nx = q.x + (nx - q.x)/d*q.r; nz = q.z + (nz - q.z)/d*q.r; player.fs *= 1 - damp(3, dt); flyBan(q); }
   const far = Math.hypot(nx, nz); if(far > 250){ nx *= 250/far; nz *= 250/far; }
-  const low = player.y - terrainH(nx, nz) < 7; if(!(low && blocked(nx, nz))){ player.x = nx; player.z = nz; } else { player.vx *= 0.5; player.vz *= 0.5; }
+  const low = player.y - terrainH(nx, nz) < 7; if(low && player.fs > 3 && !dn) for(const v of [4, 8, 12, 16]) if(v < player.fs*1.1 + 3 && blocked(nx + Math.sin(player.yaw)*v, nz + Math.cos(player.yaw)*v)){ player.vy = lerp(player.vy, 10, damp(9, dt)); break; }   // vorausschauend über Häuser und Bäume steigen
+  if(!(low && blocked(nx, nz))){ player.x = nx; player.z = nz; } else { player.fs *= 1 - damp(4, dt); if(!player.landen && !dn) player.vy = Math.max(player.vy, 7); }   // Haus im Weg: der Besen steigt von selbst darüber
   player.y = Math.min(58, player.y + player.vy*dt); const tH = terrainH(player.x, player.z), pf = platformTop(player.x, player.z, player.y), sea = tH < 0.1 && !pf, gr = Math.max(tH, pf ? pf.y : -9, 0.1);
+  if(player.landen && sea && player.y < 4){ player.landen = false; toast('', 'Hier ist Wasser. Flieg zum Land und drücke dann nochmals «Landen».'); }
   if(player.y < gr + 0.35){ if(dn && !sea){ player.y = gr; player.vy = 0; dismount(); player.grounded = true; play(ch, 'jLand', 0.1); return; } player.y = gr + 0.35; player.vy = Math.max(0, player.vy); }
   for(const r of RINGS) if(r.t < T && Math.hypot(r.m.position.x - player.x, r.m.position.y - player.y - 0.8, r.m.position.z - player.z) < 2.6){ r.t = T + 6; player.boost = 2.2; sfx.coin(); noise(.6, .08, 1400, .5); }
-  const hs = Math.hypot(player.vx, player.vz); let turn = 0; if(hs > 0.8){ const y0 = player.yaw; player.yaw = angLerp(player.yaw, Math.atan2(player.vx, player.vz), damp(4, dt)); turn = Math.atan2(Math.sin(player.yaw - y0), Math.cos(player.yaw - y0))/Math.max(dt, 0.001); if(!drag && iz < 0.3 && T - lookT > 2.5) camYaw = angLerp(camYaw, player.yaw + Math.PI, damp(1.3, dt)); }
-  player.roll = lerp(player.roll || 0, clamp(-turn*0.35, -0.6, 0.6), damp(5, dt)); play(ch, 'ride', 0.2); ch.root.position.set(player.x, player.y + Math.sin(T*2.2)*0.06, player.z); ch.root.rotation.set(clamp(hs*0.012 - player.vy*0.05, -0.4, 0.45), player.yaw, player.roll, 'YXZ'); ch.mixer.update(dt);
+  const hs = Math.abs(player.fs); if(!drag && T - lookT > 1.2){ camYaw = angLerp(camYaw, player.yaw + Math.PI, damp(3.6, dt)); camPitch = lerp(camPitch, 0.24 - player.vy*0.014, damp(2, dt)); }
+  player.roll = lerp(player.roll || 0, player.dreh*(0.16 + Math.min(0.2, hs*0.012)), damp(6, dt)); play(ch, 'ride', 0.2); ch.root.position.set(player.x, player.y + Math.sin(T*2.2)*0.06, player.z); ch.root.rotation.set(clamp(player.fs*0.01 - player.vy*0.045, -0.4, 0.45), player.yaw, player.roll, 'YXZ'); ch.mixer.update(dt);
   if(hs > 14 && Math.random() < dt*26) puff(world, { p:new THREE.Vector3(player.x - Math.sin(player.yaw)*1.3, player.y + 0.6, player.z - Math.cos(player.yaw)*1.3), size:0.16, grow:0.2, life:0.6, col:0xffe3a8, add:true, op:0.6 });
 }
 /* ----- Haustiere ----- */
@@ -8920,7 +8936,7 @@ function askQuestion(b){
     if(b.duel && !IS_TOUCH && mode !== 'choice') $('#qhint').textContent = 'Zahl eintippen, dann Enter';
     // Zeitlimit: kurze Aufgaben wenig Zeit, Textaufgaben mehr
     const len = plain(t.q).length;
-    b.qLimit = !b.o.practice ? clamp((8 + len*0.22)*(t.knobel ? 3.2 : t.calc ? 2.6 : t.slow || isHeavy(t) ? 2.4 : 1), 10, 150)*1000*b.ST.time : 0;
+    b.qLimit = !b.o.practice && !b.duel?.lern ? clamp((8 + len*0.22)*(t.knobel ? 3.2 : t.calc ? 2.6 : t.slow || isHeavy(t) ? 2.4 : 1), 10, 150)*1000*b.ST.time*(Object.values(save.orte).some(x => x.stars > 0) ? 1 : 1.7) : 0;   // bis zum ersten Sieg mehr Zeit
     if(t.calc || t.knobel) $('#qhint').textContent = t.calc ? '🧮 Taschenrechner erlaubt' : '✏️ Papier und Stift helfen';
     b.qStart = now();
     $('#qtimer').style.visibility = b.qLimit ? '' : 'hidden';
@@ -8946,7 +8962,7 @@ function askQuestion(b){
         if((mode !== 'choice' || t.opts.length > 2) && used < (b.qLimit ? b.qLimit*0.35 : 4000)){ b.fast++; floatText(arena.scene, new THREE.Vector3(b.duel ? b.duel.x : -1.2, 3.2, b.duel ? b.duel.z : 0), 'Blitzschnell!', '#7cf7ff', 30); }
         if(t.revenge) regainHeart(b);
       } else {
-        b.streak = 0; b.level = Math.min(0, b.level) - 1; sfx.wrong(); if(given == null) b.timeouts++;
+        b.streak = 0; b.level = Math.min(0, b.level) - 1; { const f = plain(mdHtml(String(t.q))).replace(/\s*=?\s*\?\s*$/, '').trim(); if(f.length < 80) (b.falsch ??= []).push([f, plain(mode === 'choice' ? mdHtml(String(t.opts[t.ans])) : String(t.solShown || (mode === 'frac' ? mdHtml(t.val) : t.shown))), t.pics]); } sfx.wrong(); if(given == null) b.timeouts++;
         if(t.id){ save.miss = save.miss || {}; save.miss[t.id] = Math.min(3, (save.miss[t.id] || 0) + 1); }
         if(t.again && !t.revenge && !b.retry) b.retry = { fn:t.again, at:b.asked + 1 };
       }
@@ -9095,10 +9111,11 @@ function showResult(b, won, ex){
     const acc = b.correct/Math.max(1, b.tries);
     const fehler = b.tries - b.correct; stars = won ? starsFor(fehler, b.hits) : 0;
     lines.push(`Richtig: <b>${b.correct} / ${b.tries}</b> (${Math.round(acc*100)} %)`);
+    { const F = (b.falsch || []).filter(f => !f[2]).slice(-3); if(F.length) lines.push(`<div class="nochmal"><b>Schau nochmals hin</b>${F.map(f => `<div>${esc(f[0])} → <b>${esc(f[1])}</b></div>`).join('')}</div>`); }
     if(b.fast) lines.push(`Blitzschnell gelöst: <b>${b.fast}×</b>`); if(b.timeouts) lines.push(`Zeit abgelaufen: <b>${b.timeouts}×</b>`);
     if(b.hits) lines.push(`${o.kind === 'defend' ? 'Durchgebrochen' : 'Getroffen worden'}: <b>${b.hits}×</b>`); if(b.dodges) lines.push(`Ausgewichen oder abgewehrt: <b>${b.dodges}×</b>`); if(b.specials) lines.push(`${b.duel ? 'Urzauber' : 'Spezialangriffe'}: <b>${b.specials}×</b>`);
     legend = 'Jeder Rechenfehler und jeder Treffer kostet einen Stern.';
-    tip = b.tries > 3 && acc < 0.5 ? 'Tipp: Theorie und Beispiele dazu stehen in der 📖 Bibliothek im Dorf (auch über die Karte).' : b.timeouts ? 'Tipp: Auf dem 🎯 Übungsplatz kannst du das Thema ohne Zeit üben.' : 'Tipp: Lies die Aufgabe genau und rechne in Ruhe nach.';
+    tip = b.tries > 3 && acc < 0.5 ? 'Tipp: Theorie und Beispiele dazu stehen in der 📖 Bibliothek im Dorf (auch über die Karte).' : b.duel && b.hits > fehler ? (IS_TOUCH ? 'Tipp: Achte auf das Zeichen über dir. Gelb: Schild 🛡️. Rot: ausweichen 💨.' : 'Tipp: Achte auf das Zeichen über dir. Gelb: Schild (Q). Rot: ausweichen (Leertaste).') : b.timeouts ? 'Tipp: Auf dem 🎯 Übungsplatz kannst du das Thema ohne Zeit üben.' : 'Tipp: Lies die Aufgabe genau und rechne in Ruhe nach.';
   }
   if(o.practice) legend = 'Auf dem Übungsplatz gibt es keine Sterne, aber Erfahrung für dein nächstes Level.';
   const newStars = Math.max(0, stars - st.stars), first = won && !o.practice && st.stars === 0;
@@ -9112,7 +9129,7 @@ function showResult(b, won, ex){
   const C = CASTLES[o.castle], castleDone = ORTE.filter(x => x.castle === o.castle).every(x => (save.orte[x.id]?.stars || 0) > 0);
   if(first && castleDone && !save.titles.includes(C.crown)){ save.titles.push(C.crown); lines.push(`${C.short} komplett! Titel: <b>${C.crown}</b>`); xp += 150; coins += 40; }
   save.coins += coins;
-  const ups = addXP(xp); persist();
+  const ups = addXP(xp); persist(); if(ups.length){ const un = ups.flatMap(unlocksAt); lines.push(`⬆️ <b>Level ${ups[ups.length - 1]}!</b>${un.length ? ' Neu: ' + un.slice(0, 3).join(', ') : ''}`); }
   if(!won) lines.push(`<span style="opacity:.8">${tip}</span>`);
   $('#resTitle').textContent = won ? (o.practice ? 'Gut geübt!' : first ? (o.parent ? 'Level geschafft!' : 'Ort erobert!') : 'Gewonnen!') : 'Leider verloren';
   const P = placeOf(o), nx = won && !P.free && P.levels.length > 1 ? nextLevel(P) : null; resultNext = nx; $('#resNext').style.display = nx ? '' : 'none';
@@ -9123,7 +9140,7 @@ function showResult(b, won, ex){
     (won ? `<div style="font-size:12px;opacity:.7;margin-top:6px">${legend}</div>` : '');
   $('#battle').classList.add('hidden'); $('#escape').classList.add('hidden'); $('#result').classList.remove('hidden'); state = 'result';
   b.done = true;
-  if(ups.length){ setTimeout(() => { sfx.levelup(); const u = ups[ups.length - 1], un = ups.flatMap(unlocksAt); toast(`Level ${u}!`, un.length ? 'Neu: ' + un.slice(0, 3).join(', ') : 'Weiter so!'); }, 1500); }
+  if(ups.length){ setTimeout(() => { sfx.levelup(); }, 1500); }
 }
 $('#resBack').addEventListener('click', () => { sfx.click(); endBattle(); });
 $('#resNext').addEventListener('click', () => { sfx.click(); const l = resultNext; $('#result').classList.add('hidden'); if(l) startLevel(l); });
@@ -9159,7 +9176,7 @@ function duelFoe(d, o, x, z, small){
   const col = small ? new THREE.Color(o.guard.col).offsetHSL(rand(-0.04, 0.04), 0, rand(-0.06, 0.06)).getHex() : o.guard.col, wisp = small && d.n % 3 === 1, F = wisp ? makeWisp(col) : makeGolem(small ? { col, scale:rand(0.5, 0.6) } : o.guard, o.castle, small); d.n++;
   F.pv = new THREE.Group(); F.pv.add(F.g); F.baseX = 0; F.z = 0; F.g.position.set(0, 0, 0); F.x = x; F.pz = z; F.rise = 0; F.sc = small ? 0.55 : o.guard.scale || 1; F.ph = rand(0, 6); arena.scene.add(F.pv); F.pv.position.set(x, 0, z); d.foes.push(F); return F; }
 function startDuel(b){
-  const o = b.o, small = o.kind === 'horde', d = arena.duel = b.duel = { x:0, z:7, vx:0, vz:0, yaw:Math.PI, cam:0, roll:0, rx:0, rz:0, rollCd:0, inv:0, sh:0, shT:0, shCd:0, foes:[], dying:[], marks:[], shots:[], atk:null, next:o.practice ? 1e9 : 4.5, pow:0, on:false, n:0, left:0, end:0, stun:0, g:duelGround(o.castle) };
+  const o = b.o, small = o.kind === 'horde', d = arena.duel = b.duel = { x:0, z:7, vx:0, vz:0, yaw:Math.PI, cam:0, roll:0, rx:0, rz:0, rollCd:0, inv:0, sh:0, shT:0, shCd:0, foes:[], dying:[], marks:[], shots:[], atk:null, next:o.practice ? 1e9 : 4.5, pow:0, on:false, lern:!o.practice && !save.dw && save.level < 3 ? { wurf:2, schlag:2 } : null, n:0, left:0, end:0, stun:0, g:duelGround(o.castle) };
   arena.scene.add(d.g); setArenaDeco(false); arena.motes.forEach(m => m.visible = false); const L = arena.lights; L.hemi.intensity = 0.95; L.hemi.color.set(0xc6dcf5); L.hemi.groundColor.set(0x6a6040); L.key.intensity = 3.2; L.key.color.set(0xffdcab); L.key.position.copy(SUN_DIR).multiplyScalar(40); Object.assign(L.key.shadow.camera, { left:-20, right:20, top:20, bottom:-20, far:90 }); L.key.shadow.camera.updateProjectionMatrix(); L.rim.intensity = 0; arena.scene.fog.color.set(HORIZON); arena.scene.fog.near = 40; arena.scene.fog.far = 330; arena.scene.background = null; arena.scene.environmentIntensity = 0.28;
   d.sign = new THREE.Sprite(new THREE.SpriteMaterial({ transparent:true, depthTest:false, depthWrite:false })); d.sign.renderOrder = 20; d.sign.visible = false; arena.scene.add(d.sign);
   d.bub = new THREE.Mesh(new THREE.SphereGeometry(1.25, 32, 20), new THREE.ShaderMaterial({ transparent:true, depthWrite:false, blending:THREE.AdditiveBlending, uniforms:{ k:{ value:0 } }, vertexShader:'varying vec3 vN, vV; void main(){ vec4 w = modelViewMatrix*vec4(position, 1.0); vN = normalMatrix*normal; vV = -w.xyz; gl_Position = projectionMatrix*w; }', fragmentShader:'varying vec3 vN, vV; uniform float k; void main(){ float f = pow(1.0 - abs(dot(normalize(vN), normalize(vV))), 2.0); gl_FragColor = vec4(mix(vec3(0.35, 0.7, 1.0), vec3(1.0, 0.85, 0.4), k)*(f*1.3 + 0.08), 1.0); }' })); d.bub.visible = false; arena.scene.add(d.bub);
@@ -9216,7 +9233,9 @@ function updateDuel(dt, t){
   $('#dWarn').style.visibility = live ? '' : 'hidden'; if(!live){ d.sign.visible = false; return; }
   // Angriffe: mal schneller, mal langsamer; bei langen Rechnungen seltener
   if(!A){ if(d.stun <= 0 && (d.next -= dt) <= 0){ duelAttack(d, b); d.next = rand(4.5, 7)*(slow ? 1.9 : 1)*(b.o.guard.crown ? 0.85 : 1)*((save.duels || 0) < 3 ? 1.3 : 1); } }
-  else { A.t += dt; const F = A.F, p = A.t/A.T; d.sign.visible = p < 1; d.sign.position.set(d.x, 2.45, d.z); d.sign.scale.setScalar(1.15 - 0.45*Math.min(1, p));
+  else { A.t += dt; const lk = A.k === 'wurf' ? 'wurf' : 'schlag';
+    if(d.lern?.[lk] && !A.frei){ if(lk === 'wurf' ? d.sh > 0 : d.roll > 0){ d.lern[lk]--; A.t = A.T; A.frei = true; } else if(A.t > A.T*0.7){ A.t = A.T*0.7; if(!A.halt){ A.halt = true; $('#dWarn').innerHTML = (lk === 'wurf' ? (IS_TOUCH ? '🛡️ Tippe auf den Schild!' : 'Drücke Q für den Schild!') : (IS_TOUCH ? '💨 Tippe auf 💨 zum Ausweichen!' : 'Drücke die Leertaste zum Ausweichen!')) + '<small>Der Gegner wartet auf dich.</small>'; } } }
+    const F = A.F, p = A.t/A.T; d.sign.visible = p < 1; d.sign.position.set(d.x, 2.45, d.z); d.sign.scale.setScalar(1.15 - 0.45*Math.min(1, p));
     if(A.k === 'wurf'){ if(p >= 1 && !A.shot){ A.shot = true; if(!F.wisp) F.action = { type:'attack', t:0.3, dist:0.4, onHit:null, done:null }; const g = new THREE.Mesh(rockGeo(F.wisp ? 0.22 : 0.42*Math.max(0.7, F.sc), 3, 0.3), M({ color:0x6a625a, emissive:b.o.guard.col, emissiveIntensity:1.1, roughness:0.9 })); g.castShadow = true; g.position.set(F.x, 2.2*F.sc + 0.5, F.pz); arena.scene.add(g); d.shots.push({ m:g, back:false, F }); sfx.swing(); } if(p >= 1 && !d.shots.length) duelStop(d); }
     else if(A.k === 'schlag'){ if(p < 0.45){ A.x = lerp(A.x, d.x, damp(6, dt)); A.z = lerp(A.z, d.z, damp(6, dt)); } A.mark.m.position.x = A.x; A.mark.m.position.z = A.z; A.mark.m.material.opacity = 0.16 + 0.4*p + Math.sin(t*22)*0.05; if(p > 0.72 && !A.anim){ A.anim = true; F.action = { type:'heavy', t:0.3, dist:1.6, onHit:null, done:null }; }
       if(p >= 1){ arena.shake = 0.6; noise(.5, .25, 160, .6); for(let i=0;i<26;i++){ const a = rand(0, 6.28), r = rand(0.4, 2.6); puff(arena.scene, { p:new THREE.Vector3(A.x + Math.cos(a)*r, 0.2, A.z + Math.sin(a)*r), v:new THREE.Vector3(Math.cos(a)*2, rand(1.5, 5), Math.sin(a)*2), g:9, size:rand(0.15, 0.5), life:rand(0.5, 0.9), col:pick([0x8d8172, 0x6e655a]), op:0.8 }); } const near = Math.hypot(d.x - A.x, d.z - A.z); if(near < 2.7){ if(d.inv > 0) DODGED(d); else duelHurt(b, 'Getroffen!'); } else if(near < 5.5) DODGED(d); duelStop(d); } }
@@ -9241,7 +9260,7 @@ async function duelLoop(b){
     if(ok){ b.pendHp--; addPow(d, 34); queueAction(b, () => duelCast(b, false)); if(b.pendHp <= 0){ b.closing = true; return finishDuel(b); } }
     else { floatText(arena.scene, new THREE.Vector3(d.x, 2.9, d.z), 'Zauber verpufft', '#cfd3e6', 24); for(let i=0;i<14;i++) puff(arena.scene, { p:new THREE.Vector3(d.x + Math.sin(d.yaw)*0.6, 1.4, d.z + Math.cos(d.yaw)*0.6), v:new THREE.Vector3(rand(-1, 1), rand(0, 1.6), rand(-1, 1)), size:rand(0.2, 0.5), grow:0.6, life:0.7, col:0x77747f, op:0.5 }); duelHurt(b, '−❤️', true); if(gone()) return; }
     if(await sleepB(550)) return; } }
-async function finishDuel(b){ if(b.fin) return; b.fin = true; if(b.hearts > 0) await b.queue; if(b !== B || b.aborted) return; b.ended = true; duelStop(b.duel); b.duel.shots.forEach(s => arena.scene.remove(s.m)); b.duel.shots = []; if(b.o.kind !== 'practice') save.duels = (save.duels || 0) + 1; b.hearts > 0 ? win(b) : lose(b); }
+async function finishDuel(b){ if(b.fin) return; b.fin = true; if(b.hearts > 0) await b.queue; if(b !== B || b.aborted) return; b.ended = true; duelStop(b.duel); b.duel.shots.forEach(s => arena.scene.remove(s.m)); b.duel.shots = []; if(b.o.kind !== 'practice') save.duels = (save.duels || 0) + 1; if(b.hearts > 0 && !b.o.practice) save.dw = 1; b.hearts > 0 ? win(b) : lose(b); }
 for(const [id, f] of [['#dRoll', duelRoll], ['#dShield', duelShield], ['#dUlt', duelUlt]]) $(id).addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); f(); });
 $('#dRun').addEventListener('pointerdown', e => { e.preventDefault(); setRun(!touchRun); });
 
@@ -9888,7 +9907,9 @@ function renderTeach(){
     if(tTab === 'uebersicht'){ const latest = L.map(x => x.D.d).sort().pop(), there = L.filter(x => x.D.d === latest).length;
       h += `<div class="card"><div class="mut" style="margin-bottom:6px">Letzte Lektion: ${dayTxt(latest)}, ${there} von ${L.length} gescannt. Tippe auf eine Zeile für die ganze Seite.</div><div class="wrap"><table><thead><tr><th>Spielname</th><th>Lehrplan</th><th>Neu seit letztem Mal</th><th>Letzte Lektion</th><th>Schwierigkeiten</th><th>Stand vom</th></tr></thead><tbody>${L.map(({ nr, D, P, label }) => { const k = countOf(D, tJahr), c = P && changes(D, P.lv), hd = hardOf(D);
         return `<tr class="tap" data-nr="${nr}"><td><b>${esc(label)}</b></td><td>${barOf(k)}<span class="mut">${k.g} ✓ · ${k.y} ~ · ${k.r} offen</span></td><td>${c ? `${c.N.length ? `<span class="new">+${c.N.length} geschafft</span> ` : ''}${c.U.length ? `${c.U.length} verbessert ` : ''}${c.T.length ? `${c.T.length} geübt` : ''}${c.N.length + c.U.length + c.T.length ? '' : '<b style="color:#c2363e">nichts Neues</b>'}` : '<span class="mut">erster Scan</span>'}</td><td>${D.today.m} min · ${D.today.n} Aufg. · ${pct(D.today.c, D.today.n)}</td><td>${hd.length ? nm(hd[0]) + (hd.length > 1 ? ` <span class="mut">+${hd.length - 1}</span>` : '') : '–'}</td><td ${D.d < latest ? 'style="color:#c2363e;font-weight:700"' : ''}>${dayTxt(D.d)}</td></tr>`; }).join('')}</tbody></table></div></div>`; }
-    else { h += `<div class="card long"><div class="wrap"><table class="mx"><thead><tr><th>Thema</th><th>geschafft</th>${L.map(x => `<th class="nm">${esc(x.label)}</th>`).join('')}</tr></thead><tbody>`;
+    else { const bes = rowsFor(tJahr, false).map(l => ({ l, y:L.filter(x => x.D.lv[l.id]?.[0] === 1), g:L.filter(x => starsIn(x.D.lv[l.id])) })).filter(b => b.y.length).sort((a, b) => b.y.length - a.y.length).slice(0, 3);
+      if(bes.length) h += `<div class="card"><h3 style="margin-top:0">Besprechen lohnt sich</h3><div class="mut">Hier haben die meisten probiert, es aber noch nicht geschafft.</div><ul style="margin:8px 0 0;padding-left:20px;line-height:1.7">${bes.map(b => `<li><b>${esc(b.l.name)}</b> (${CASTLES[b.l.castle].lp}): ${b.y.length} von ${L.length} noch dran${b.g.length ? `, helfen können: ${b.g.slice(0, 3).map(x => esc(x.label)).join(', ')}` : ''}</li>`).join('')}</ul></div>`;
+      h += `<div class="card long"><div class="wrap"><table class="mx"><thead><tr><th>Thema</th><th>geschafft</th>${L.map(x => `<th class="nm">${esc(x.label)}</th>`).join('')}</tr></thead><tbody>`;
       for(const c of ['m1', 'm2', 'm3']) for(let j=0;j<=tJahr;j++){ const R = rowsFor(tJahr, false).filter(l => l.castle === c && l.jahr === j); if(!R.length) continue; h += `<tr class="gr"><td colspan="${L.length + 2}">${CASTLES[c].lp} · ${j ? JAHR_TXT[j] : 'Grundlagen'}</td></tr>`;
         for(const l of R) h += `<tr><td>${esc(l.name)}</td><td><b>${L.filter(x => starsIn(x.D.lv[l.id])).length}</b>/${L.length}</td>${L.map(x => `<td>${dotOf(x.D.lv[l.id])}</td>`).join('')}</tr>`; }
       h += '</tbody></table></div></div>'; } }
@@ -10292,7 +10313,7 @@ function frame(){
   if(campLight){ campLight.intensity = 26 + Math.sin(T*13)*4 + Math.sin(T*7.3)*3;
     if(Math.random() < dt*30) puff(world, { p:new THREE.Vector3(SITE.village.x + rand(-0.3, 0.3), 3, SITE.village.z + rand(-0.3, 0.3)), v:new THREE.Vector3(rand(-0.2, 0.2), rand(1.2, 2.2), rand(-0.2, 0.2)), size:rand(0.35, 0.6), grow:-0.5, life:rand(0.5, 0.9), col:pick([0xffb347, 0xff7a2a, 0xffd36b]), add:true }); }
   if(state === 'world'){
-    updatePlayer(dt); updateGegend(dt); updateNamen(); updateSpots(dt); updatePet(dt); updateHop(dt); updateWorldCamera(dt); updateInteraction();
+    updatePlayer(dt); updateGegend(dt); updateNamen(); updateSpots(dt); bodenRing(); updatePet(dt); updateHop(dt); updateWorldCamera(dt); updateInteraction();
     hudT -= dt; if(hudT <= 0){ hudT = 0.1; updateCompass(); drawMapCanvas($('#mini'), true); }
     if(!save.climbed && player.y > M1_TOP - 0.5 && dist2(player.x, player.z, SITE.m1) < 27.5){ save.climbed = true; persist(); }
   } else if(state === 'wunder') wunderCam(dt);
@@ -10311,7 +10332,7 @@ player.y = terrainH(player.x, player.z);
 player.yaw = Math.atan2(SITE.m1.x - SPAWN.x, SITE.m1.z - SPAWN.z); camYaw = player.yaw + Math.PI;
 renderer.setAnimationLoop(frame);
 loadAll((d, n) => { $('#loadTxt').textContent = `Lade Figuren … ${Math.round(d/n*100)} %`; }).then(async () => {
-  await loadNature();
+  await loadNature(); natDa = true; for(const k of KRONEN || []) crown(world, ...k);
   buildLevels(); buildSpecial(); assignSpots(); const da = save; save ??= defaultSave(); buildSpots(); buildOrtMarkers(); initWunder(); save = da;
   $('#loadTxt').textContent = ''; const bp = $('#bPlay'); bp.disabled = false; $('#bTeach').disabled = false; if(/[?&]lehrer/.test(location.search)) openTeach(); navigator.storage?.persist?.(); bp.textContent = save?.name ? 'Weiterspielen' : 'Spielen';
   if(save?.name) $('#bNew').classList.remove('hidden');
@@ -10319,7 +10340,7 @@ loadAll((d, n) => { $('#loadTxt').textContent = `Lade Figuren … ${Math.round(d
   console.error(err);
   $('#loadTxt').textContent = location.protocol === 'file:' ? 'Bitte über den lokalen Server öffnen (nicht per Doppelklick).' : 'Fehler beim Laden: ' + err.message;
 });
-window.__m = { nutzeTipp, nutzeHerz, tippHtml, petSuche, get pet(){ return pet; }, ORTE, levelTask, GEGEND, gegendAt, beute, OP, BIG, PATHS, terrainH, colliders, platforms, WUNDER, KOERPER, WALL, HOPS, nextHop, cycleView, openWunder, closeWunder, openAtlas, closeAtlas, reiseWunder, updateWunder, SEE, get camDist(){ return camDist; }, get camPitch(){ return camPitch; }, FX, SPOTS, PLACES, ZP, MUS, musicTick, get ac(){ return ac; }, toggleFly, reveal, openSpot, isFound, hereLevels, placeOf, duelRoll, duelShield, duelUlt, FIRES, RUNES3, WISPS, TRUHEN, RINGS, keys, sfx, goPlace, get camYaw(){ return camYaw; }, get nearIt(){ return nearIt; }, helpTo, renderFx, WEAR, WEAR_COLORS, EXTRAS, wearGeo, wearOf, migrateLook, thumbs, get draftLook(){ return draftLook; }, set draftLook(v){ draftLook = v; }, rebuildStudio, play, THEORIE, bspFor, bOrte, openTheorie, renderQr, goHome, faceGeo, FACE_KEYS, FACE_PRESETS, BIB, OWN, frame, sun, studio, SKINS, encodeProg, decodeProg, takeScan, catalog, QR, reviewPool, entryTask, levelTask, starsFor, tapWalk, findPath, get walk(){ return walk; }, get TD(){ return TD; }, openTeach, KNOBEL, knobel, tierTask, nextTask, needsCalc, isHeavy, plain, diffOf, TRAINING, SHADOW, PERF, GRASS, renderer, set camPitch(v){ camPitch = v; }, set camYaw(v){ camYaw = v; }, ORT_ID, openLevels, levelProgress, visLevels, nextLevel, startLevel, MD_EX, MD_MAP, fromMD, mdUsable, mdTask, FLORA, natGltf, upgradeFlora, makeGolem, buildCharacter, world, colliders, polarC, get rinfo(){ return FX.on ? FX.info : renderer.info.render; }, shot(px, py, pz, lx, ly, lz){ state = 'shot'; camera.position.set(px, py, pz); camera.lookAt(lx, ly, lz); sun.position.set(lx, 5, lz).addScaledVector(SUN_DIR, 90); sun.target.position.set(lx, 5, lz); }, startEscape, ESC_GEN, get Eq(){ return E; }, checkAnswer, answerMode, get Bq(){ return B; }, studio, itemGltf, arena, travelTo, openMap, closeMap, CASTLES, ortPos, currentGoal, get save(){ return save; }, player, ORTE, startBattle, get B(){ return B; }, get state(){ return state; }, GEN, platforms, terrainH, parcoursStart, SITE, M1_TOP, polar1, phiV, interact, openEditor, closeEditor, camera };
+window.__m = { world, camera, THREE, nutzeTipp, nutzeHerz, tippHtml, petSuche, get pet(){ return pet; }, ORTE, levelTask, GEGEND, gegendAt, beute, OP, BIG, PATHS, terrainH, colliders, platforms, WUNDER, KOERPER, WALL, HOPS, nextHop, cycleView, openWunder, closeWunder, openAtlas, closeAtlas, reiseWunder, updateWunder, SEE, get camDist(){ return camDist; }, get camPitch(){ return camPitch; }, FX, SPOTS, PLACES, ZP, MUS, musicTick, get ac(){ return ac; }, toggleFly, reveal, openSpot, isFound, hereLevels, placeOf, duelRoll, duelShield, duelUlt, FIRES, RUNES3, WISPS, TRUHEN, RINGS, keys, sfx, goPlace, get camYaw(){ return camYaw; }, get nearIt(){ return nearIt; }, helpTo, renderFx, WEAR, WEAR_COLORS, EXTRAS, wearGeo, wearOf, migrateLook, thumbs, get draftLook(){ return draftLook; }, set draftLook(v){ draftLook = v; }, rebuildStudio, play, THEORIE, bspFor, bOrte, openTheorie, renderQr, goHome, faceGeo, FACE_KEYS, FACE_PRESETS, BIB, OWN, frame, sun, studio, SKINS, encodeProg, decodeProg, takeScan, catalog, QR, reviewPool, entryTask, levelTask, starsFor, tapWalk, findPath, get walk(){ return walk; }, get TD(){ return TD; }, openTeach, KNOBEL, knobel, tierTask, nextTask, needsCalc, isHeavy, plain, diffOf, TRAINING, SHADOW, PERF, GRASS, renderer, set camPitch(v){ camPitch = v; }, set camYaw(v){ camYaw = v; }, ORT_ID, openLevels, levelProgress, visLevels, nextLevel, startLevel, MD_EX, MD_MAP, fromMD, mdUsable, mdTask, FLORA, natGltf, upgradeFlora, makeGolem, buildCharacter, world, colliders, polarC, get rinfo(){ return FX.on ? FX.info : renderer.info.render; }, shot(px, py, pz, lx, ly, lz){ state = 'shot'; camera.position.set(px, py, pz); camera.lookAt(lx, ly, lz); sun.position.set(lx, 5, lz).addScaledVector(SUN_DIR, 90); sun.target.position.set(lx, 5, lz); }, startEscape, ESC_GEN, get Eq(){ return E; }, checkAnswer, answerMode, get Bq(){ return B; }, studio, itemGltf, arena, travelTo, openMap, closeMap, CASTLES, ortPos, currentGoal, get save(){ return save; }, player, ORTE, startBattle, get B(){ return B; }, get state(){ return state; }, GEN, platforms, terrainH, parcoursStart, SITE, M1_TOP, polar1, phiV, interact, openEditor, closeEditor, camera };
 </script>
 </body>
 </html>
