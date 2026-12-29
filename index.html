@@ -218,12 +218,17 @@ h3{font-size:15px;margin:12px 0 8px;color:#cfd6ff}
 @media (max-width:1000px){ #quest{top:auto;bottom:12px;max-width:70vw} #hearts{top:104px} #prompt{bottom:30%} }
 @media (max-width:1000px) and (pointer:coarse){ #quest{bottom:auto;top:150px;left:12px;transform:none;max-width:60vw} }
 #mini{position:absolute;right:12px;top:68px;width:150px;height:150px;border-radius:50%;border:3px solid rgba(255,207,90,.7);box-shadow:0 6px 18px #0008;pointer-events:auto;cursor:pointer;background:#2d7fb8}
+#sideBtns{position:absolute;right:170px;top:72px;display:flex;flex-direction:column;gap:8px;pointer-events:auto}#sideBtns button{width:46px;height:46px;border-radius:14px;border:1px solid rgba(214,186,120,.32);background:var(--panel);color:#fff;font-size:20px}
 #miniHint{position:absolute;right:12px;top:222px;width:150px;text-align:center;font-size:11px;font-weight:700;text-shadow:0 1px 3px #000;opacity:.85}
 #map{position:fixed;inset:0;display:flex;gap:16px;align-items:center;justify-content:center;padding:16px;background:rgba(5,8,20,.6)}
 #mapBox{padding:10px}
 #mapCanvas{display:block;width:min(70vh,50vw);height:min(70vh,50vw);border-radius:14px}
 #mapSide{width:min(380px,42vw);max-height:88vh;overflow:auto;padding:14px 16px}
 #mapSide h2{color:var(--gold);font-size:22px}
+#wunder{position:fixed;inset:0;pointer-events:none}.wCard{position:absolute;right:14px;top:14px;max-height:calc(100vh - 28px);width:min(420px,46vw);overflow:auto;padding:14px 18px;pointer-events:auto;font-size:15px;line-height:1.45}.wHd{display:flex;justify-content:space-between;gap:10px;align-items:start}.wHd h2,#atlas h3{color:var(--gold);font-family:var(--serif);font-size:22px;line-height:1.2}.wHd .btn{padding:6px 12px;font-size:14px}
+.wNeu{color:#8dff9a;font-weight:800;margin-top:4px}.wLaw{margin:10px 0;padding:10px 12px;border-left:4px solid var(--gold);background:#ffcf5a17;font:700 19px/1.35 var(--serif);border-radius:0 10px 10px 0}.wLive{font-size:17px;min-height:48px}.wReg{display:block;font-weight:700;margin:4px 0}.wReg input{width:100%;height:30px;accent-color:#e9cf94}.wQ{margin-top:10px;padding:10px 12px;border-radius:12px;background:#ffffff0f}.wO{display:grid;gap:6px;margin-top:8px}.wO button,.wNb button,.aK button{font:inherit;color:inherit;text-align:left;border:1.5px solid #ffffff30;background:#ffffff0d;border-radius:10px;padding:8px 12px;cursor:pointer}.wO button.ok{border-color:#8dff9a;background:#8dff9a22}.wO button.no{opacity:.45;text-decoration:line-through}#wMsg{min-height:22px;margin-top:6px;font-weight:700;color:#ffe08a}.wNb{margin-top:10px;font-size:14px}.wNb span,.wNb b{display:block}.wNb i{opacity:.7}.wNb button{display:block;width:100%;margin-top:5px;padding:6px 10px}.wFt{display:flex;gap:8px;align-items:center;margin-top:12px}.wFt .hint{flex:1;margin:0}.wFt .btn{padding:8px 12px;font-size:14px}
+#atlas{position:fixed;inset:0;background:#0b0f22f2;padding:12px 16px;display:flex;flex-direction:column}#atlas .gHd{display:flex;justify-content:space-between;align-items:center}#atlas h1{font:700 26px var(--serif);color:var(--gold)}.aBox{flex:1;display:flex;gap:14px;min-height:0}.aBox svg{flex:1;min-width:0;height:100%}.aBox aside{width:min(330px,34vw);overflow:auto;padding:6px 4px;font-size:15px;line-height:1.45}.aBox aside p{margin:8px 0}.aN{cursor:pointer}.aT{fill:#fff;font:600 13.5px system-ui;text-anchor:middle}.aM{fill:#e9cf94;font:700 18px Georgia,serif;text-anchor:middle}.aS{fill:#cfd6f0;font:600 14px system-ui;text-anchor:middle}.aK{margin-top:14px;font-size:13px}.aK div{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}.aK button{padding:5px 9px;opacity:.6}.aK button.da{opacity:1;border-color:#7fe0ff}.aK button.ok{opacity:1;border-color:#ffe08a;background:#ffe08a1c}.aK button.on{outline:2px solid #fff}
+@media (max-width:820px){.wCard{left:8px;right:8px;top:auto;bottom:8px;width:auto;max-height:56vh}.aBox{flex-direction:column}.aBox svg{flex:none;height:52vh}.aBox aside{width:auto}}
 #lvls{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(5,8,20,.6)}
 #lvlBox{width:min(600px,94vw);max-height:90vh;overflow:auto;padding:14px 16px}
 #lvlBox h2{color:var(--gold);font-size:22px}
@@ -237,7 +242,7 @@ h3{font-size:15px;margin:12px 0 8px;color:#cfd6ff}
 .mc .row2.lock{opacity:.5}.mc .row2.won{color:var(--gold)}
 .mc button{border:none;border-radius:10px;padding:7px 12px;font-weight:800;background:var(--gold);color:var(--ink);white-space:nowrap}
 @media (max-width:820px){#map{flex-direction:column;justify-content:flex-start} #mapCanvas{width:min(42vh,88vw);height:min(42vh,88vw)} #mapSide{width:min(560px,94vw);max-height:46vh}
-  #mini{width:110px;height:110px} #miniHint{top:182px;width:110px}}
+  #mini{width:110px;height:110px} #sideBtns{right:130px} #miniHint{top:182px;width:110px}}
 #settings{position:fixed;inset:0;display:grid;place-items:center;background:rgba(5,8,20,.5)}
 #setCard{width:min(440px,92vw);padding:20px 22px}
 #setCard h2{color:var(--gold);font-size:22px;margin-bottom:10px}
@@ -316,7 +321,8 @@ kbd{font:700 12px system-ui;background:#f4efe2;color:#1b1d28;border-radius:5px;p
   <div id="topbtns"><button id="bHome" title="Zur Startseite" aria-label="Zur Startseite">🏠</button><button id="bMap" title="Karte (M)">🗺️</button><button id="bProg" title="Mein Abenteuer">🏆</button><button id="bEdit" title="Figur & Ausrüstung">🧙</button><button id="bSet" title="Einstellungen">⚙️</button></div>
   <div id="prompt" class="panel hidden"></div>
   <canvas id="mini" width="300" height="300" title="Karte öffnen"></canvas><div id="miniHint">Karte: M / antippen</div>
-  <div id="keys"><kbd>W A S D</kbd> laufen <kbd>Shift</kbd> rennen <kbd>Leertaste</kbd> springen <kbd>F</kbd> Besen <kbd>R</kbd> Enthüllen <kbd>E</kbd> Aktion</div>
+  <div id="sideBtns"><button id="bView" title="Ansicht wechseln (V)" aria-label="Ansicht wechseln">🎥</button><button id="bAtlas" title="Atlas der Mathematik (T)" aria-label="Atlas der Mathematik">🌌</button></div>
+  <div id="keys"><span id="kCam"><kbd>← ↑ ↓ →</kbd> umsehen <kbd>V</kbd> Ansicht <kbd>Mausrad</kbd> Zoom <kbd>T</kbd> Atlas</span><br><kbd>W A S D</kbd> laufen <kbd>Shift</kbd> rennen <kbd>Leertaste</kbd> springen <kbd>F</kbd> Besen <kbd>R</kbd> Enthüllen <kbd>E</kbd> Aktion</div>
 </div>
 <div id="toast"></div>
 
@@ -385,7 +391,7 @@ kbd{font:700 12px system-ui;background:#f4efe2;color:#1b1d28;border-radius:5px;p
   <div id="mapBox" class="panel"><canvas id="mapCanvas" width="700" height="700"></canvas></div>
   <div id="mapSide" class="panel">
     <div style="display:flex;justify-content:space-between;align-items:center"><h2>Karte von Mathoria</h2><button class="btn sec" id="mapClose" style="padding:6px 14px;font-size:15px">Schliessen</button></div>
-    <p class="hint"><b>Tippe auf der Karte auf eine Burg, einen Ort oder das Dorf</b>, um hinzureisen. Zu besuchten Orten reist du direkt. Andere werden dein Ziel: <b>?</b> = noch nicht entdeckt, <b style="color:#ffcf5a">gold</b> = erobert, roter Ring = Ziel.</p>
+    <p class="hint"><b>Tippe auf der Karte auf eine Burg, einen Ort oder das Dorf</b>, um hinzureisen. Zu besuchten Orten reist du direkt. Andere werden dein Ziel: <b>?</b> = noch nicht entdeckt, <b style="color:#ffcf5a">gold</b> = erobert, roter Ring = Ziel, <b style="color:#7fe0ff">◆</b> = Wunder der Mathematik (mehr im Atlas 🌌).</p>
     <div id="mapList"></div>
   </div>
 </div>
@@ -396,11 +402,14 @@ kbd{font:700 12px system-ui;background:#f4efe2;color:#1b1d28;border-radius:5px;p
     <div id="lvList"></div>
   </div>
 </div>
+<div id="wunder" class="hidden"></div>
+<div id="atlas" class="hidden"></div>
 <div id="settings" class="hidden">
   <div id="setCard" class="panel">
     <h2>⚙️ Einstellungen</h2>
     <div class="setRow"><label>Lauftempo <span id="setSpeedVal"></span></label><input type="range" id="setSpeed" min="60" max="160" step="10"></div>
     <div class="setRow"><label>Kamera-Abstand <span id="setCamVal"></span></label><input type="range" id="setCam" min="4" max="20" step="1"></div>
+    <div class="setRow"><label>Pfeiltasten</label><div class="opts" id="setPf"><button data-v="kamera">🎥 Umsehen</button><button data-v="laufen">🏃 Laufen</button></div></div>
     <p class="hint">Zeit und Schwierigkeit sind in allen Leveln gleich, damit Sterne vergleichbar sind. Auf dem 🎯 Übungsplatz wählst du die Stufe selbst und übst ohne Zeit.</p>
     <div class="setRow"><label>Ton</label><div class="opts" id="setSound"><button data-v="1">🔊 An</button><button data-v="0">🔇 Aus</button></div></div>
     <div class="setRow"><label>Hintergrundmusik</label><div class="opts" id="setMus"><button data-v="aus">Aus</button><button data-v="leise">🎵 Leise</button><button data-v="normal">🎶 Normal</button></div></div>
@@ -412,7 +421,7 @@ kbd{font:700 12px system-ui;background:#f4efe2;color:#1b1d28;border-radius:5px;p
 <div id="biblio" class="gm hidden"></div>
 <div id="teach" class="rep hidden"></div>
 <div id="scan" class="hidden"><div class="bx"><video id="scanV" playsinline muted></video><div id="scanMsg"></div><button class="btn" id="scanX">Fertig</button></div></div>
-<div id="ver">Prototyp <span id="appVersionLabel">v2026-12-29.1</span> · Figuren &amp; Natur: Quaternius, Ausrüstung: KayKit (CC0)</div>
+<div id="ver">Prototyp <span id="appVersionLabel">v2026-12-29.2</span> · Figuren &amp; Natur: Quaternius, Ausrüstung: KayKit (CC0)</div>
 
 <script type="module">
 import * as THREE from 'three';
@@ -1174,6 +1183,9 @@ const SITE = { village:{ x:0, z:10 }, m1:{ x:-56, z:-42 }, m2:{ x:62, z:-30 }, m
 const M1_TOP = 11;
 // Schauplätze ausserhalb der Burgen (sea = eigene Insel, y = schwebt in der Luft)
 const ZP = { z1:{ x:-76, z:24, r:20, h:3.4 }, z2:{ x:-104, z:86, r:9, h:2.3, sea:1 }, z3:{ x:-98, z:-96, r:12, y:37 }, z4:{ x:103, z:-86, r:9, sea:1, wreck:1 }, z5:{ x:54, z:46, r:20, h:3.2 }, z6:{ x:85, z:18, r:8, h:3.6 }, z7:{ x:98, z:90, r:9, h:2.3, sea:1 }, z8:{ x:-38, z:124, r:12, y:33 }, z9:{ x:-46, z:58, r:10, h:3.2 } };
+// Wunder der Mathematik (MP, eigener ebener Platz) und herumliegende Körper (KP)
+const MP = { sieb:{ x:-29, z:0, r:6.2, h:4.6 }, gauss:{ x:-12, z:-22, r:6.2, h:2.8 }, binom:{ x:-34, z:-72, r:6.2, h:6 }, waage:{ x:-52, z:-4, r:6.2, h:4 }, fibo:{ x:-86, z:-20, r:6.2, h:3.4 }, strahl:{ x:-20, z:-52, r:6.2, h:4.5 }, winkel:{ x:48, z:0, r:6.2, h:3.3 }, thales:{ x:28, z:-34, r:6.2, h:3.9 }, pyth:{ x:28, z:2, r:6.2, h:3.3 }, pi:{ x:40, z:18, r:6.2, h:4.5 }, platon:{ x:27, z:25, r:6.2, h:4.2 }, sierp:{ x:48, z:-60, r:6.2, h:4.5 }, kegel:{ x:76, z:0, r:6.2, h:5.4 }, kubik:{ x:15, z:36, r:6.2, h:3.4 }, schatten:{ x:-15, z:36, r:6.2, h:3 }, parabel:{ x:42, z:74, r:6.2, h:2.5 }, wachs:{ x:-26, z:52, r:6.2, h:4.6 }, galton:{ x:-26, z:80, r:6.2, h:3.4 } };
+const KP = { wuerfel:{ x:12, z:-12 }, quader:{ x:-38, z:24 }, kugel:{ x:-66, z:64 }, zylinder:{ x:-72, z:-6 }, kegelk:{ x:-40, z:8 }, pyramide:{ x:-10, z:-82 }, prisma3:{ x:82, z:36 }, prisma6:{ x:28, z:-54 }, tetra:{ x:64, z:-64 }, okta:{ x:26, z:38 }, dode:{ x:-50, z:38 }, ikosa:{ x:-18, z:-68 } };
 const dist2 = (x, z, s) => Math.hypot(x - s.x, z - s.z);
 function hash(x, z){ const s = Math.sin(x*127.1 + z*311.7)*43758.5453; return s - Math.floor(s); }
 function vnoise(x, z){
@@ -1193,6 +1205,7 @@ function terrainH(x, z){
   h = lerp(h, 2.6, 1 - sstep(20, 30, dist2(x, z, SITE.m3)));
   h = lerp(h, 4.2, 1 - sstep(9, 17, dist2(x, z, SITE.x)));
   for(const k in ZP){ const q = ZP[k]; if(q.h && Math.abs(x - q.x) < q.r + 9 && Math.abs(z - q.z) < q.r + 9){ const d = dist2(x, z, q); h = lerp(h, q.h, q.sea ? 1 - sstep(q.r - 3, q.r + 2, d) : 1 - sstep(q.r, q.r + 8, d)); } }
+  for(const k in MP){ const q = MP[k]; if(Math.abs(x - q.x) < 11 && Math.abs(z - q.z) < 11) h = lerp(h, q.h, 1 - sstep(q.r, q.r + 4.5, dist2(x, z, q))); }
   return h;
 }
 
@@ -1343,6 +1356,12 @@ function buildWater(){
 function updateWater(t){ water.material.uniforms.uT.value = t; if(skyDome){ skyDome.material.uniforms.uT.value = t; skyDome.position.copy(camera.position); } }
 
 const anim = { crystals:[], runes:[], gears:[], movers:[], orteMarkers:{}, banners:[], smokes:[] };
+// Freie Sicht: Was zwischen Kamera und Figur steht (Mauern, Bäume, Säulen), wird um die Figur herum durchsichtig
+const SEE = { value:new THREE.Vector4(0, 0, -1, 0) };   // Figur in Kamerakoordinaten, w = 0 aus, sonst Grösse des Sichtfensters
+THREE.Material.prototype.onBeforeCompile = function(sh){ if(this.noSee || !sh.fragmentShader.includes('#include <roughnessmap_fragment>')) return; sh.uniforms.uSee = SEE;
+  sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec4 uSee;').replace('#include <roughnessmap_fragment>', `if(uSee.w > 0.5){ vec3 sp = -vViewPosition; float sk = sp.z/uSee.z; if(sk < 1.0 + 1.3*uSee.w/uSee.z){ float sr = mix(0.35, 1.35*uSee.w, sk), sa = smoothstep(sr*0.7, sr*1.25, distance(sp.xy, uSee.xy*sk)); sa = min(sa, smoothstep(0.24, 0.45, sk)); if(sa < 0.999 && fract(52.9829189*fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715)))) > mix(0.16, 1.0, sa)) discard; } }
+    #include <roughnessmap_fragment>`); };
+THREE.Material.prototype.customProgramCacheKey = function(){ return (this.noSee ? 'n' : 's') + this.onBeforeCompile.toString(); };
 const M = (o) => new THREE.MeshStandardMaterial(Object.assign({ roughness:0.8 }, o));
 function addMesh(parent, geo, mat, x, y, z, opts={}){
   const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = opts.cast !== false; m.receiveShadow = true;
@@ -1927,6 +1946,7 @@ function buildFlora(){
     if(h < 1.5 || dist2(x, z, SITE.village) < 22 || pathD(x, z) < 3.5) continue;
     const d1 = dist2(x, z, SITE.m1), d2 = dist2(x, z, SITE.m2), d3 = dist2(x, z, SITE.m3);
     if(d1 < 35 || d2 < 28 || d3 < 27 || dist2(x, z, SITE.x) < 17 || Object.entries(ZP).some(([k, q]) => (!q.y && dist2(x, z, q) < q.r + 3) || dist2(x, z, startOf[k]) < 9)) continue;
+    if(Object.values(MP).some(q => dist2(x, z, q) < 8.5) || Object.values(KP).some(q => dist2(x, z, q) < 4.5)) continue;
     const it = { x, z, h, s:rand(0.75, 1.45), ry:rand(0, 6.28) }, r = Math.random();
     if(d2 < 55){ it.desert = true; if(r < .035) L.palm.push(it); else if(r < .06) L.rock.push(it); else if(r < .075) L.bush.push(it); }
     else if(d3 < 56){ if(r < .26) L.pine.push(it); else if(r < .32) L.bush.push(it); else if(r < .34) L.rock.push(it); }
@@ -1937,7 +1957,7 @@ function buildFlora(){
     const x = rand(-110, 110), z = rand(-110, 110), h = terrainH(x, z);
     if(h < 1.3) continue;
     const d2 = dist2(x, z, SITE.m2); if(d2 < 52 && Math.random() < 0.9) continue;
-    if(dist2(x, z, ZP.z5) < 22 || dist2(x, z, SITE.m1) < 22 || pathD(x, z) < 1.7 || dist2(x, z, SITE.village) < 4) continue;
+    if(dist2(x, z, ZP.z5) < 22 || dist2(x, z, SITE.m1) < 22 || pathD(x, z) < 1.7 || dist2(x, z, SITE.village) < 4 || Object.values(MP).some(q => dist2(x, z, q) < 5.6)) continue;
     const it = { x, z, h, s:rand(0.7, 1.4), ry:rand(0, 6.28) }; L.grass.push(it);
     if(Math.random() < 0.16 && d2 > 52) L.flower.push(it);
   }
@@ -2055,7 +2075,7 @@ function updateGrass(px, pz, t){
   const D = GRASS.R*2; let ch = false;
   GRASS.pts.forEach((p, i) => { const x = p.u*D + Math.round((px - p.u*D)/D)*D, z = p.v*D + Math.round((pz - p.v*D)/D)*D; if(x === p.x && z === p.z) return; p.x = x; p.z = z; ch = true;
     const h = terrainH(x, z); let s = p.s; if(h < 1.5) s = 0; else { let pd = 99; for(const [a, b] of PATHS) pd = Math.min(pd, segDist(x, z, a, b)); const dv = dist2(x, z, SITE.village);
-      if(pd < 2.3 || dv < 7.6 || dist2(x, z, SITE.m1) < 24.5 || dist2(x, z, SITE.m3) < 14.6 || dist2(x, z, SITE.x) < 13) s = 0; else if(dist2(x, z, SITE.m2) < 48) s = p.u*p.v > 0.8 ? s*0.8 : 0;
+      if(pd < 2.3 || dv < 7.6 || dist2(x, z, SITE.m1) < 24.5 || dist2(x, z, SITE.m3) < 14.6 || dist2(x, z, SITE.x) < 13 || WALL.some(w => !w.koerper && Math.abs(w.x - x) < 5.6 && dist2(x, z, w) < 5.6)) s = 0; else if(dist2(x, z, SITE.m2) < 48) s = p.u*p.v > 0.8 ? s*0.8 : 0;
       if(s) for(const c of colliders) if(!c.off && Math.abs(c.x - x) < c.r && Math.abs(c.z - z) < c.r && c.r > 1){ s = 0; break; } }
     _gd.position.set(x, h - 0.02, z); _gd.rotation.y = p.ry; _gd.scale.setScalar(Math.max(s, 0.0001)); _gd.updateMatrix(); GRASS.m.setMatrixAt(i, _gd.matrix);
     if(s){ groundColor(x, z, h, _gc); _gc.multiplyScalar(1.05 + (p.u - 0.5)*0.35); GRASS.m.setColorAt(i, _gc); } });
@@ -7431,7 +7451,12 @@ function refreshMarker(o){
    ===================================================================== */
 const SPAWN = { x:SITE.village.x - 4, z:SITE.village.z - 5 };
 const player = { ch:null, x:SPAWN.x, y:3, z:SPAWN.z, vx:0, vz:0, vy:0, grounded:true, yaw:0, onPlat:null, airT:0, jumpQueued:false };
-let camYaw = 0.9, camPitch = 0.2, camDist = 8;
+let camYaw = 0.9, camPitch = 0.2, camDist = 8, lookT = -9;   // lookT: wann zuletzt selber umgesehen (danach dreht die Kamera eine Weile nicht von allein)
+const VIEWS = [['Nah', 4.5, 0.12], ['Normal', 8, 0.2], ['Weit', 14, 0.36], ['Von oben', 14, 1.2]];
+function cycleView(){ if(state !== 'world') return; const i = (VIEWS.reduce((b, v, k) => Math.abs(v[1] - camDist) + Math.abs(v[2] - camPitch)*8 < Math.abs(VIEWS[b][1] - camDist) + Math.abs(VIEWS[b][2] - camPitch)*8 ? k : b, 0) + 1) % 4, v = VIEWS[i]; camDist = v[1]; camPitch = v[2]; save.settings.cam = camDist; lookT = T; persist(); sfx.click(); toast('', '🎥 Ansicht: ' + v[0]); coach('view'); }
+const zoomCam = d => { camDist = clamp(camDist + d, 3.5, 22); if(save) save.settings.cam = Math.round(camDist); };
+const arrowsLook = () => save?.settings?.pfeil !== 'laufen';
+function keyLook(dt){ if(!arrowsLook()) return; const x = (keys.arrowright ? 1 : 0) - (keys.arrowleft ? 1 : 0), y = (keys.arrowup ? 1 : 0) - (keys.arrowdown ? 1 : 0); if(!x && !y) return; camYaw -= x*2.3*dt; camPitch = clamp(camPitch - y*1.2*dt, -0.35, 1.35); lookT = T; coach('look'); }
 const camPos = new THREE.Vector3(), camTarget = new THREE.Vector3(), camLook = new THREE.Vector3();
 const keys = {};
 const stick = { active:false, id:null, x:0, y:0, cx:0, cy:0 };
@@ -7447,11 +7472,16 @@ addEventListener('keydown', e => {
     if(k === 'e' || k === 'enter') interact();
     if(k === 'c') openEditor(false);
     if(k === 'm') openMap();
+    if(k === 'v' && !e.repeat && !e.metaKey && !e.ctrlKey) cycleView();
+    if(k === 't' && !e.repeat && !e.metaKey && !e.ctrlKey) openAtlas();
+    if(k === '+' || k === '-') zoomCam(k === '+' ? -1 : 1);
     if(k.startsWith('arrow')) e.preventDefault();
   } else if(state === 'map' && (k === 'm' || k === 'escape')) closeMap();
   else if(state === 'levels' && k === 'escape') closeLevels();
   else if(state === 'settings' && k === 'escape') closeSettings();
   else if(state === 'theorie' && k === 'escape') closeTheorie();
+  else if(state === 'atlas' && (k === 't' || k === 'escape')) closeAtlas();
+  else if(state === 'wunder' && k === 'escape') closeWunder();
   onBattleKey(e);
 });
 addEventListener('keyup', e => { keys[e.key.toLowerCase()] = false; keys.shift = e.shiftKey; });
@@ -7467,7 +7497,10 @@ function duelKey(e, k){   // Tasten im freien Kampf; true = erledigt
 // Kamera drehen: ziehen mit Maus/Finger (ausser auf Bedienelementen)
 let drag = null;
 renderer.domElement.addEventListener('pointerdown', e => { if(state !== 'world' && state !== 'editor') return; drag = { id:e.pointerId, x:e.clientX, y:e.clientY, sx:e.clientX, sy:e.clientY, t:now(), far:false }; });
+const pinch = new Map(); let pinchD = 0; renderer.domElement.addEventListener('pointerdown', e => { if(e.pointerType !== 'touch' || state !== 'world') return; pinch.set(e.pointerId, e); if(pinch.size === 2){ const [a, b] = [...pinch.values()]; pinchD = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY); drag = null; } });
+for(const ev of ['pointerup', 'pointercancel']) addEventListener(ev, e => pinch.delete(e.pointerId));
 addEventListener('pointermove', e => {
+  if(pinch.has(e.pointerId)){ pinch.set(e.pointerId, e); if(pinch.size === 2){ const [a, b] = [...pinch.values()], d = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY); zoomCam((pinchD - d)*0.04); pinchD = d; return; } }
   if(stick.active && e.pointerId === stick.id){ const dx = e.clientX - stick.cx, dy = e.clientY - stick.cy, m = Math.min(1, Math.hypot(dx, dy)/55), a = Math.atan2(dy, dx);
     stick.x = Math.cos(a)*m; stick.y = Math.sin(a)*m; $('#knob').style.transform = `translate(${stick.x*45}px,${stick.y*45}px)`; return; }
   if(drag && e.pointerId === drag.id){
@@ -7475,12 +7508,12 @@ addEventListener('pointermove', e => {
     const dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag.x = e.clientX; drag.y = e.clientY;
     if(state === 'editor'){ studio.spin -= dx*0.01; return; }
     if(Math.abs(dx) > 3) coach('look');
-    camYaw -= dx*0.006; camPitch = clamp(camPitch + dy*0.004, 0.08, 1.1);
+    camYaw -= dx*0.006; camPitch = clamp(camPitch + dy*0.004, -0.35, 1.35); lookT = T;
   }
 });
 addEventListener('pointerup', e => { if(drag && e.pointerId === drag.id){ const d = drag; drag = null; if(!d.far && now() - d.t < 450 && state === 'world') tapWalk(e.clientX, e.clientY); } if(stick.active && e.pointerId === stick.id){ stick.active = false; stick.x = stick.y = 0; $('#knob').style.transform = ''; } });
 addEventListener('pointercancel', e => { drag = null; stick.active = false; stick.x = stick.y = 0; });
-renderer.domElement.addEventListener('wheel', e => { camDist = clamp(camDist + e.deltaY*0.01, 4, 20); if(save) save.settings.cam = Math.round(camDist); }, { passive:true });
+renderer.domElement.addEventListener('wheel', e => { if(state === 'world') zoomCam(e.deltaY*0.01); }, { passive:true });
 $('#stick').addEventListener('pointerdown', e => { e.stopPropagation(); const r = $('#stick').getBoundingClientRect(); stick.active = true; stick.id = e.pointerId; stick.cx = r.left + r.width/2; stick.cy = r.top + r.height/2; });
 $('#tjump').addEventListener('pointerdown', e => { e.stopPropagation(); if(player.fly) touchUp = true; else player.jumpQueued = true; });
 $('#tdown').addEventListener('pointerdown', e => { e.stopPropagation(); touchDown = true; }); for(const ev of ['pointerup', 'pointercancel']) addEventListener(ev, () => { touchUp = touchDown = false; });
@@ -7550,9 +7583,9 @@ function respawn(){ stopWalk(); if(player.fly) dismount(); const s = player.safe
 
 function updatePlayer(dt){
   const ch = player.ch; if(!ch) return;
-  let ix = 0, iz = 0;
-  if(keys.arrowup || keys.w) iz -= 1; if(keys.arrowdown || keys.s) iz += 1;
-  if(keys.arrowleft || keys.a) ix -= 1; if(keys.arrowright || keys.d) ix += 1;
+  let ix = 0, iz = 0; const pf0 = !arrowsLook(); keyLook(dt);
+  if(keys.w || (pf0 && keys.arrowup)) iz -= 1; if(keys.s || (pf0 && keys.arrowdown)) iz += 1;
+  if(keys.a || (pf0 && keys.arrowleft)) ix -= 1; if(keys.d || (pf0 && keys.arrowright)) ix += 1;
   ix += stick.x; iz += stick.y;
   if(player.fly) return updateFlight(dt, ix, iz);
   let mag = Math.min(1, Math.hypot(ix, iz)); const run = keys.shift || touchRun || (walk && Math.hypot(walk.pts[walk.pts.length - 1].x - player.x, walk.pts[walk.pts.length - 1].z - player.z) > 12);
@@ -7609,7 +7642,7 @@ function updatePlayer(dt){
   if(hs > 2 && !(save?.tut > 0) && (coachMove += dt) > 0.8) coach('move');
   if(hs > 0.3) player.yaw = angLerp(player.yaw, Math.atan2(player.vx, player.vz), damp(12, dt));
   // Kamera schwenkt langsam hinter die Figur (so geht es auch ohne Maus)
-  if(hs > 1 && !drag && iz < 0.3) camYaw = angLerp(camYaw, player.yaw + Math.PI, damp(1.1, dt));
+  if(hs > 1 && !drag && iz < 0.3 && T - lookT > 2.5) camYaw = angLerp(camYaw, player.yaw + Math.PI, damp(1.1, dt));
   ch.root.position.set(player.x, player.y, player.z); ch.root.rotation.y = player.yaw;
   ch.mixer.update(dt);
 }
@@ -7624,18 +7657,35 @@ function updateWorldCamera(dt){
   camRay.set(camTarget, dir); camRay.far = camDist; camRay.camera = camera;
   // (nur alle 5 Bilder prüfen, das spart auf dem iPad viel Rechenzeit)
   let want = camWant; if(camTick++ % 5 === 0 || camWant > camDist) want = camDist;
-  if(want === camDist && camTick % 5 === 1) for(const h of camRay.intersectObjects(camBlockers, true)){ if(!h.object.isMesh || h.object.material.opacity < 0.5) continue; want = Math.max(2.2, h.distance - 0.5); break; }
+  if(want === camDist && camTick % 5 === 1) for(const h of camRay.intersectObjects(camBlockers, true)){ if(!h.object.isMesh || h.object.material.opacity < 0.5) continue; want = Math.max(3.4, h.distance - 0.5); break; }
   camWant = want;
   camDistNow = want < camDistNow ? want : lerp(camDistNow, want, damp(3, dt));
   const cd = camDistNow;
   const cx = player.x + shX + Math.sin(camYaw)*Math.cos(camPitch)*cd, cz = player.z + shZ + Math.cos(camYaw)*Math.cos(camPitch)*cd;
   let cy = player.y + 1.6 + Math.sin(camPitch)*cd;
-  cy = Math.max(cy, terrainH(cx, cz) + 1.25, 0.8);
+  cy = Math.max(cy, terrainH(cx, cz) + 0.9, 0.8);
+  for(const k of [0.35, 0.6, 0.8]){ const need = terrainH(lerp(player.x, cx, k), lerp(player.z, cz, k)) + 0.5, at = lerp(player.y + 1.3, cy, k); if(need > at) cy += (need - at)/k; }   // Hügel verdecken die Figur nicht
   camPos.set(cx, cy, cz);
   if(cd < camDist - 0.01) camera.position.copy(camPos); else camera.position.lerp(camPos, damp(10, dt));
-  camera.lookAt(camLook);
+  camera.lookAt(camLook); camera.updateMatrixWorld(); { const v = camTarget.clone().setY(player.y + 1.1).applyMatrix4(camera.matrixWorldInverse); SEE.value.set(v.x, v.y, v.z, 1); }
   sun.position.set(player.x, player.y, player.z).addScaledVector(SUN_DIR, 80); sun.target.position.set(player.x, player.y, player.z);
 }
+
+/* ---------- Sprungziel: Pfeil über der nächsten Plattform, Ring am Landeplatz ---------- */
+const HOPS = []; let hopM = null, hopRoute = null, hopI = -1, hopStill = 0;
+function buildHops(){ HOPS.push(platforms.slice(0, 10)); const of = id => platforms.filter(p => p.zid === id);
+  for(const id of ['z2', 'z7']) HOPS.push(of(id).reverse()); const w = of('z4'); HOPS.push([...w.filter(p => p.sink).reverse(), ...w.filter(p => !p.sink).sort((a, b) => a.y - b.y)]); HOPS.push(of('z6')); }
+function nextHop(){
+  if(player.onPlat){ hopRoute = null; for(const R of HOPS){ const i = R.indexOf(player.onPlat); if(i >= 0){ hopRoute = R; hopI = i + 1; } } }
+  else if(player.grounded){ hopRoute = null; for(const R of HOPS){ const p = R[0], d = Math.hypot(p.x - player.x, p.z - player.z); if(d < 13 && Math.abs(p.y - player.y) < 4){ hopRoute = R; hopI = 0; } } }
+  const p = hopRoute?.[hopI]; return p && !(p.ghost && p.off) ? p : null; }
+function updateHop(dt){
+  if(!hopM){ const m = new THREE.MeshBasicMaterial({ color:0xffd34d, transparent:true, opacity:0.95, depthTest:false }), g = new THREE.ConeGeometry(0.34, 0.6, 4).rotateX(Math.PI); hopM = { a:new THREE.Mesh(g, m), r:new THREE.Mesh(new THREE.RingGeometry(0.62, 0.8, 36).rotateX(-Math.PI/2), new THREE.MeshBasicMaterial({ color:0xffd34d, transparent:true, opacity:0.9, depthWrite:false, side:THREE.DoubleSide })), l:new THREE.Mesh(new THREE.RingGeometry(0.3, 0.44, 30).rotateX(-Math.PI/2), new THREE.MeshBasicMaterial({ color:0xffffff, transparent:true, opacity:0.75, depthWrite:false, side:THREE.DoubleSide })) }; hopM.a.renderOrder = 9; for(const k in hopM){ hopM[k].userData.keep = true; world.add(hopM[k]); } }
+  const p = player.fly ? null : nextHop(); hopM.a.visible = hopM.r.visible = !!p; hopM.l.visible = !player.grounded && !player.fly;
+  if(p){ hopM.a.position.set(p.x, p.y + 1.5 + Math.abs(Math.sin(T*4))*0.35, p.z); hopM.a.rotation.y = T*2; hopM.r.position.set(p.x, p.y + 0.04, p.z);
+    // wer auf einer Plattform stehen bleibt, bekommt das nächste Sprungziel ins Bild gedreht
+    hopStill = player.onPlat && Math.hypot(player.vx, player.vz) < 0.6 ? hopStill + dt : 0; if(hopStill > 0.7 && !drag && T - lookT > 2.5) camYaw = angLerp(camYaw, Math.atan2(p.x - player.x, p.z - player.z) + Math.PI, damp(2, dt)); }
+  if(hopM.l.visible){ const q = platformTop(player.x, player.z, player.y), y = Math.max(terrainH(player.x, player.z), q ? q.y : -9, 0); hopM.l.position.set(player.x, y + 0.05, player.z); hopM.l.material.color.set(y > 0.4 ? 0xffffff : 0xff5a4a); } }
 
 /* ---------- Interaktion, Ziel-Kompass, HUD ---------- */
 let nearIt = null;
@@ -7651,10 +7701,11 @@ function updateInteraction(){
 }
 function interact(){ if(nearIt && nearIt.enabled()){ audio(); if(player.fly) dismount(); sfx.click(); nearIt.action(); } }
 $('#prompt').addEventListener('pointerdown', e => { e.preventDefault(); interact(); });   // auch der Text selbst lässt sich antippen
-$('#quest').addEventListener('click', () => { if(state !== 'world') return; const g = currentGoal(), o = g.o; if(!o) return; const far = Math.hypot(g.x - player.x, g.z - player.z) > 26; if(far){ coach('go'); if(o.spot && !isFound(o)) toast(o.icon + ' ' + o.name, o.hint); else travelTo(isFound(o) ? o.id : o.castle); } else toast('', 'Du bist fast da: Folge dem Pfeil zur Lichtsäule.'); });
+$('#quest').addEventListener('click', () => { if(state !== 'world') return; const g = currentGoal(), o = g.o; if(!o) return save.ziel ? toast('🧭', 'Folge dem Pfeil bis zum Wunder.') : 0; const far = Math.hypot(g.x - player.x, g.z - player.z) > 26; if(far){ coach('go'); if(o.spot && !isFound(o)) toast(o.icon + ' ' + o.name, o.hint); else travelTo(isFound(o) ? o.id : o.castle); } else toast('', 'Du bist fast da: Folge dem Pfeil zur Lichtsäule.'); });
 // Erste Schritte: drei kurze Hinweise, jeder verschwindet, sobald man es gemacht hat
-const COACH = [['move', IS_TOUCH ? '👆 Tippe auf den Boden, um dorthin zu laufen (oder nimm den Kreis unten links)' : '⌨️ Lauf mit den Pfeiltasten oder WASD'], ['look', IS_TOUCH ? '👆 Wische übers Bild, um dich umzusehen' : '🖱️ Zieh mit der Maus, um dich umzusehen'], ['go', '⭐ Oben steht dein Ziel. Tippe darauf, um näher hinzureisen'],
-  ['run', IS_TOUCH ? '🏃 Tippe auf 🏃, um zu rennen' : '🏃 Halte Shift gedrückt, um zu rennen'], ['reveal', IS_TOUCH ? '✨ Tippe auf ✨: So findest du Verborgenes und Schatztruhen' : '✨ Drücke R: So findest du Verborgenes und Schatztruhen'], ['fly', IS_TOUCH ? '🧹 Tippe auf 🧹, um auf dem Besen zu fliegen' : '🧹 Drücke F für den Besen. Leertaste = hoch, Q = runter']];
+const COACH = [['move', IS_TOUCH ? '👆 Tippe auf den Boden, um dorthin zu laufen (oder nimm den Kreis unten links)' : '⌨️ Lauf mit W A S D'], ['look', IS_TOUCH ? '👆 Wische übers Bild, um dich umzusehen' : '🎥 Sieh dich um: Pfeiltasten oder mit der Maus ziehen'], ['go', '⭐ Oben steht dein Ziel. Tippe darauf, um näher hinzureisen'],
+  ['run', IS_TOUCH ? '🏃 Tippe auf 🏃, um zu rennen' : '🏃 Halte Shift gedrückt, um zu rennen'], ['reveal', IS_TOUCH ? '✨ Tippe auf ✨: So findest du Verborgenes und Schatztruhen' : '✨ Drücke R: So findest du Verborgenes und Schatztruhen'], ['fly', IS_TOUCH ? '🧹 Tippe auf 🧹, um auf dem Besen zu fliegen' : '🧹 Drücke F für den Besen. Leertaste = hoch, Q = runter'],
+  ['view', IS_TOUCH ? '🎥 Etwas im Weg? Tippe auf 🎥 für eine andere Ansicht. Mit zwei Fingern zoomst du' : '🎥 Etwas im Weg? Drücke V für eine andere Ansicht. Mausrad = Zoom'], ['atlas', IS_TOUCH ? '🌌 Tippe auf 🌌: der Atlas der Mathematik zeigt dir alle Wunder der Insel' : '🌌 Drücke T: der Atlas der Mathematik zeigt dir alle Wunder der Insel']];
 let coachMove = 0;
 const tutPos = () => save?.tut ?? (save?.level > 2 ? 3 : 0);   // alte Spielstände: keine Einstiegshinweise
 function coach(done){ const i = tutPos(); if(!save || i >= COACH.length){ $('#coach').classList.add('hidden'); return; }
@@ -7666,6 +7717,7 @@ function currentGoal(){
   // zuerst die Burg, bei der man gerade steht, sonst der Reihe nach M.1 → M.2 → M.3 (die Burgen sind Lehrplanbereiche, keine Klassen)
   const here = ['m1', 'm2', 'm3'].find(c => dist2(player.x, player.z, SITE[c]) < 32);
   const open = c => ORTE.filter(x => x.castle === c && ortUnlocked(x) && !(ortState(x).stars > 0));
+  const Q = save.ziel?.startsWith?.('w_') && W_ID[save.ziel.slice(2)]; if(Q) return { x:Q.x, z:Q.z, txt:`Dein Ziel: ${Q.name}` };
   const Z = PLACE_ID[save.ziel]; if(Z){ const p = Z.spot && !isFound(Z) && Math.hypot(Z.start.x - player.x, Z.start.z - player.z) > 7 && Math.hypot(Z.pos.x - player.x, Z.pos.z - player.z) > Math.hypot(Z.pos.x - Z.start.x, Z.pos.z - Z.start.z) ? Z.start : ortPos(Z); return { x:p.x, z:p.z, txt:`Dein Ziel: ${Z.name}${Z.spot && !isFound(Z) ? ' (' + Z.short + ')' : ''}`, o:Z }; }
   let o = nearest([here, 'm1', 'm2', 'm3'].filter(Boolean).map(open).find(l => l.length) || []), txt;
   if(o) txt = `Ziel: Erobere «${o.name}» (${CASTLES[o.castle].short})`;
@@ -7701,6 +7753,7 @@ function drawMapCanvas(cv, mini){
   const goal = currentGoal();
   for(const o of PLACES){ const p = ortPos(o), pr = levelProgress(o), unl = isFound(o), st = { stars:pr.done };
     g.beginPath(); g.arc(p.x, p.z, (mini ? 6 : 9)*px, 0, Math.PI*2); g.fillStyle = st.stars > 0 ? '#ffcf5a' : unl ? '#ffffff' : '#70748a'; g.fill(); g.lineWidth = 2*px; g.strokeStyle = '#1a1d33'; g.stroke(); }
+  for(const w of WALL){ const a = (w.koerper ? 4 : 6)*px*(mini ? 1 : 1.3); g.beginPath(); g.moveTo(w.x, w.z - a); g.lineTo(w.x + a, w.z); g.lineTo(w.x, w.z + a); g.lineTo(w.x - a, w.z); g.closePath(); g.fillStyle = wSeen(w) ? '#7fe0ff' : '#c9d2ea88'; g.fill(); g.lineWidth = 1.5*px; g.strokeStyle = '#1a1d33'; g.stroke(); }
   g.beginPath(); g.arc(goal.x, goal.z, (mini ? 11 : 15)*px, 0, Math.PI*2); g.strokeStyle = '#ff4d6a'; g.lineWidth = 3*px; g.stroke();
   g.save(); g.translate(player.x, player.z); g.rotate(-player.yaw); const a = (mini ? 11 : 13)*px;
   g.beginPath(); g.moveTo(0, a*1.2); g.lineTo(a*0.75, -a*0.75); g.lineTo(0, -a*0.3); g.lineTo(-a*0.75, -a*0.75); g.closePath();
@@ -7761,7 +7814,7 @@ function travelTo(id){
   toast({ dorf:'Dorf', b:'Bibliothek', x:'Schattenfels', t:'Übungsplatz' }[id] || PLACE_ID[id]?.name || CASTLES[id].short, id === 'm1' && !save.climbed ? 'Springe über die Kristalle nach oben!' : '');
 }
 $('#bMap').addEventListener('click', openMap);
-$('#mini').addEventListener('click', openMap);
+$('#mini').addEventListener('click', openMap); $('#bView').addEventListener('click', cycleView); $('#bAtlas').addEventListener('click', () => openAtlas());
 $('#mapClose').addEventListener('click', () => { sfx.click(); closeMap(); });
 $('#mapCanvas').style.cursor = 'pointer';
 $('#mapCanvas').addEventListener('click', e => { const r = e.target.getBoundingClientRect(), x = (e.clientX - r.left)/r.width*250 - 125, z = (e.clientY - r.top)/r.height*250 - 125;
@@ -7967,7 +8020,7 @@ function rockIsle(g, x, y, z, r){   // schwebender Fels mit Wiese
   for(let i=0;i<7;i++){ const a = i*0.9 + x, q = addMesh(g, rockGeo(rand(0.35, 0.8), i + x, 0.3), rock, x + Math.cos(a)*r*0.93, y, z + Math.sin(a)*r*0.93); q.scale.y = 0.6; } }
 const WOOD_T = () => texMat(plankTex('spot', 0x8a6a48)), ROCK_T = () => M({ color:0x8d877c, roughness:0.95, map:golemRock() });
 const RUNES3 = [], FIRES = [], WISPS = [], RINGS = [], TRUHEN = [];
-function buildSpots(){
+function buildSpots(){ let n0 = platforms.length;
   const wood = WOOD_T(), rock = ROCK_T(), dark = M({ color:0x3c2c1e, roughness:0.95 }), rope = M({ color:0xb99a63, roughness:1 });
   for(const s of SPOTS){ const q = ZP[s.id], g = s.g = new THREE.Group(); world.add(g); const L = Math.hypot(q.x, q.z), ux = -q.x/L, uz = -q.z/L, nx = -uz, nz = ux, at = (d, l=0) => ({ x:q.x + ux*d + nx*l, z:q.z + uz*d + nz*l }), ang = Math.atan2(uz, ux);
     s.start = q.sea || q.y ? spotStart(q) : at(q.r + 5); s.pos = { x:q.x, y:q.y || terrainH(q.x, q.z), z:q.z };
@@ -8028,11 +8081,12 @@ function buildSpots(){
       const st = texMat(stoneTex('kreis', 0x8c8f8a), { roughness:1 }), y = q.h; for(let i=0;i<9;i++){ const a = i/9*6.283, x = q.x + Math.cos(a)*6.5, z = q.z + Math.sin(a)*6.5, h = 3 + hash(i, 9)*1.4; const m = addMesh(g, taperBox(1.3, h, 0.8, 0.8), st, x, y + h/2 - 0.2, z, { ry:-a + Math.PI/2 }); m.rotation.z = (hash(i, 3) - 0.5)*0.16; colliders.push({ x, z, r:0.75 }); if(i % 3 === 0){ const b = a + 0.349, m2 = addMesh(g, boxG(4.6, 0.7, 0.9), st, q.x + Math.cos(b)*6.2, y + 3.4, q.z + Math.sin(b)*6.2, { ry:-b + Math.PI/2 }); m2.rotation.z = 0.03; } }
       s.open = false; s.lockTxt = 'Erst 3 Runensteine finden'; [[17, 0.9], [22, 2.8], [15, 4.6]].forEach(([r, a0], i) => { let a = a0 + ang, x, z; for(let k=0;k<20;k++){ x = q.x + Math.cos(a)*r; z = q.z + Math.sin(a)*r; if(!blocked(x, z) && terrainH(x, z) > 1.4) break; a += 0.13; } const m = new THREE.Mesh(taperBox(0.8, 1.5, 0.5, 0.7), new THREE.MeshStandardMaterial({ color:0x9fc7d8, emissive:0x49c6ff, emissiveIntensity:0.9, transparent:true, opacity:0.85 })); m.position.set(x, terrainH(x, z) + 0.75, z); m.visible = false; world.add(m); RUNES3.push({ m, x, z, got:false, until:0 }); });
     }
+    for(;n0<platforms.length;n0++) platforms[n0].zid = s.id;
     if(s.id !== 'z8') mergeStatic(g); camBlockers.push(g); if(s.ship) camBlockers.push(s.ship);
     if(save.found?.[s.id] && s.open === false) openSpot(s, true);
     signpost(s);
   }
-  buildTruhen();
+  buildTruhen(); buildHops();
 }
 function natTree(g, x, y, z, sc){ const n = natGltf.CommonTree_3 || natGltf.CommonTree_1; if(!n) return crown(g, x, y + 2, z, 1.6); const t = n.scene.clone(true); t.position.set(x, y, z); t.scale.setScalar(sc); t.traverse(o => { if(o.isMesh){ o.castShadow = true; o.userData.keep = true; } }); world.add(t); }
 function crown(g, x, y, z, r){ let leaf = null; natGltf.CommonTree_1?.scene.traverse(o => { if(o.isMesh && /leaves/i.test(o.material.name)) leaf = o; });
@@ -8071,7 +8125,7 @@ function ringPath(s, q){   // Wendel um das Ziel herum: man muss steigen und kur
   for(let i=0;i<n;i++){ const t = i/(n - 1), v = pt(t, dir), v2 = i < n - 1 ? pt((i + 1)/(n - 1), dir) : new THREE.Vector3(q.x, 0, q.z), m = new THREE.Mesh(new THREE.TorusGeometry(2.3, 0.1, 8, 40), M({ color:0xffd27a, emissive:0xffb040, emissiveIntensity:1.2, metalness:0.4, roughness:0.3 })); m.position.copy(v); m.rotation.y = Math.atan2(v2.x - v.x, v2.z - v.z); world.add(m); RINGS.push({ m, t:0, s }); } }
 /* ----- Schatztruhen ----- */
 function buildTruhen(){ let h = 777; const r = () => (h = (h*16807) % 2147483647)/2147483647, spots = Object.values(ZP), gold = M({ color:0xc9a24a, metalness:0.8, roughness:0.35 }), wood = WOOD_T();
-  for(let i=0;TRUHEN.length<14 && i<2000;i++){ const x = r()*190 - 95, z = r()*190 - 95, y = terrainH(x, z); if(y < 1.5 || blocked(x, z) || dist2(x, z, SITE.village) < 24 || dist2(x, z, SITE.m1) < 33 || dist2(x, z, SITE.m2) < 30 || dist2(x, z, SITE.m3) < 28 || spots.some(q => dist2(x, z, q) < 24) || TRUHEN.some(t => Math.hypot(t.x - x, t.z - z) < 22)) continue;
+  for(let i=0;TRUHEN.length<14 && i<2000;i++){ const x = r()*190 - 95, z = r()*190 - 95, y = terrainH(x, z); if(y < 1.5 || blocked(x, z) || Object.values(MP).some(q => dist2(x, z, q) < 7) || Object.values(KP).some(q => dist2(x, z, q) < 3.5) || dist2(x, z, SITE.village) < 24 || dist2(x, z, SITE.m1) < 33 || dist2(x, z, SITE.m2) < 30 || dist2(x, z, SITE.m3) < 28 || spots.some(q => dist2(x, z, q) < 24) || TRUHEN.some(t => Math.hypot(t.x - x, t.z - z) < 22)) continue;
     const n = TRUHEN.length, g = new THREE.Group(); g.position.set(x, y, z); g.rotation.y = r()*6; world.add(g); addMesh(g, uvs(new THREE.BoxGeometry(1, 0.55, 0.65), 0.5, 0.4), wood, 0, 0.27, 0); for(const k of [-0.4, 0, 0.4]) addMesh(g, new THREE.BoxGeometry(0.08, 0.57, 0.68), gold, k, 0.28, 0); const lid = new THREE.Group(); lid.position.set(0, 0.55, -0.32); g.add(lid); addMesh(lid, uvs(new THREE.CylinderGeometry(0.33, 0.33, 1, 14, 1, false, 0, Math.PI).rotateZ(Math.PI/2).rotateX(-Math.PI/2), 0.5, 0.5), wood, 0, 0, 0.32).rotation.x = Math.PI/2*0;
     const beam = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.3, 22, 10, 1, true), new THREE.MeshBasicMaterial({ color:0xffd27a, transparent:true, opacity:0.35, depthWrite:false, blending:THREE.AdditiveBlending })); beam.position.y = 11; beam.visible = false; g.add(beam);
     const t = { x, z, n, lid, beam, until:0 }; TRUHEN.push(t); const done = () => !!save?.truhen?.includes(n); if(done()) lid.rotation.x = -1.7; interactables.push({ x, z, r:2.1, label:'Truhe öffnen', icon:'🎁', hide:done, enabled:() => !done(), action:() => { (save.truhen ??= []).push(n); save.coins += 25; lid.rotation.x = -1.7; persist(); updateHUD(); magicBurst(x, y, z, 18); sfx.coin(); toast('+25 🪙', `Truhe ${save.truhen.length} von ${TRUHEN.length}`); } }); } }
@@ -8104,7 +8158,7 @@ function updateFlight(dt, ix, iz){
   player.y = Math.min(58, player.y + player.vy*dt); const tH = terrainH(player.x, player.z), pf = platformTop(player.x, player.z, player.y), sea = tH < 0.1 && !pf, gr = Math.max(tH, pf ? pf.y : -9, 0.1);
   if(player.y < gr + 0.35){ if(dn && !sea){ player.y = gr; player.vy = 0; dismount(); player.grounded = true; play(ch, 'jLand', 0.1); return; } player.y = gr + 0.35; player.vy = Math.max(0, player.vy); }
   for(const r of RINGS) if(r.t < T && Math.hypot(r.m.position.x - player.x, r.m.position.y - player.y - 0.8, r.m.position.z - player.z) < 2.6){ r.t = T + 6; player.boost = 2.2; sfx.coin(); noise(.6, .08, 1400, .5); }
-  const hs = Math.hypot(player.vx, player.vz); let turn = 0; if(hs > 0.8){ const y0 = player.yaw; player.yaw = angLerp(player.yaw, Math.atan2(player.vx, player.vz), damp(4, dt)); turn = Math.atan2(Math.sin(player.yaw - y0), Math.cos(player.yaw - y0))/Math.max(dt, 0.001); if(!drag && iz < 0.3) camYaw = angLerp(camYaw, player.yaw + Math.PI, damp(1.3, dt)); }
+  const hs = Math.hypot(player.vx, player.vz); let turn = 0; if(hs > 0.8){ const y0 = player.yaw; player.yaw = angLerp(player.yaw, Math.atan2(player.vx, player.vz), damp(4, dt)); turn = Math.atan2(Math.sin(player.yaw - y0), Math.cos(player.yaw - y0))/Math.max(dt, 0.001); if(!drag && iz < 0.3 && T - lookT > 2.5) camYaw = angLerp(camYaw, player.yaw + Math.PI, damp(1.3, dt)); }
   player.roll = lerp(player.roll || 0, clamp(-turn*0.35, -0.6, 0.6), damp(5, dt)); play(ch, 'ride', 0.2); ch.root.position.set(player.x, player.y + Math.sin(T*2.2)*0.06, player.z); ch.root.rotation.set(clamp(hs*0.012 - player.vy*0.05, -0.4, 0.45), player.yaw, player.roll, 'YXZ'); ch.mixer.update(dt);
   if(hs > 14 && Math.random() < dt*26) puff(world, { p:new THREE.Vector3(player.x - Math.sin(player.yaw)*1.3, player.y + 0.6, player.z - Math.cos(player.yaw)*1.3), size:0.16, grow:0.2, life:0.6, col:0xffe3a8, add:true, op:0.6 });
 }
@@ -9359,6 +9413,7 @@ function renderSettings(){
   $('#setSpeed').value = st.speed; $('#setSpeedVal').textContent = st.speed + ' %';
   $('#setCam').value = st.cam; $('#setCamVal').textContent = st.cam + ' m';
   [...$('#setSound').children].forEach(b => b.classList.toggle('on', (b.dataset.v === '1') === st.sound));
+  [...$('#setPf').children].forEach(b => b.classList.toggle('on', b.dataset.v === (st.pfeil || 'kamera')));
   [...$('#setMus').children].forEach(b => b.classList.toggle('on', b.dataset.v === st.musik));
   [...$('#setGfx').children].forEach(b => b.classList.toggle('on', b.dataset.v === st.gfx));
 }
@@ -9376,6 +9431,7 @@ $('#bSet').addEventListener('click', openSettings);
 $('#setClose').addEventListener('click', () => { sfx.click(); closeSettings(); });
 $('#setSpeed').addEventListener('input', e => { save.settings.speed = +e.target.value; renderSettings(); });
 $('#setCam').addEventListener('input', e => { save.settings.cam = +e.target.value; applySettings(); renderSettings(); });
+$('#setPf').addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return; save.settings.pfeil = b.dataset.v; persist(); renderSettings(); sfx.click(); });
 $('#setMus').addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return; save.settings.musik = b.dataset.v; persist(); renderSettings(); sfx.click(); musicTick(); });
 $('#setSound').addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return; save.settings.sound = b.dataset.v === '1'; applySettings(); renderSettings(); sfx.click(); });
 $('#setGfx').addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return; save.settings.gfx = b.dataset.v; renderSettings(); });
@@ -9757,6 +9813,169 @@ $('#biblio').addEventListener('click', e => { const b = e.target.closest('button
   if(q.x) { sfx.click(); closeTheorie(); } else if(q.n) el.querySelector(`[data-b="${q.n}"]`).innerHTML = bspFor(q.n);
   else { const nv = el.querySelector('nav').scrollTop, mn = el.querySelector('main').scrollTop; sfx.click(); if(q.o){ bOrt = q.o; bAuf = null; } else bAuf = bAuf === q.k ? null : q.k; renderTheorie(); el.querySelector('nav').scrollTop = nv; const m = el.querySelector('main'); m.scrollTop = q.k ? mn : 0; if(q.k) m.querySelector(`[data-k="${q.k}"]`)?.scrollIntoView({ block:bAuf ? 'start' : 'nearest' }); } });
 
+/* =====================================================================
+   Wunder der Mathematik: begehbare Gesetze mit Regler, herumliegende Körper und der Atlas
+   Jedes Wunder: Regler (min, max, Schritt, Start), bau(g) → up(v, t), text(v), Gesetz, Frage (erste Antwort ist richtig)
+   ===================================================================== */
+const WC = { blau:0x3f7fb5, orange:0xd08a3a, gold:0xd9b04a, rot:0xb5483f, gruen:0x4f9a6a, hell:0xe8e2d4, dunkel:0x3c3a44, lila:0x7d68b8 };
+const wm = {}, wMat = (k, o={}) => wm[k + JSON.stringify(o)] ??= M(Object.assign({ color:WC[k] ?? k, roughness:0.55 }, o));
+const n2 = x => String(Math.round(x*100)/100).replace('-', '−'), nGr = x => String(Math.round(x)).replace(/\B(?=(\d{3})+(?!\d))/g, "'");
+const _wd = new THREE.Object3D(), _wc = new THREE.Color();
+function wInst(g, geo, n, mat){ const m = new THREE.InstancedMesh(geo, mat || M({ color:0xffffff, roughness:0.6 }), n); m.castShadow = m.receiveShadow = true; m.frustumCulled = false; for(let i=0;i<n;i++) m.setColorAt(i, _wc.set(0xffffff)); g.add(m);
+  m.put = (i, x, y, z, s=1, col=null, ry=0, rz=0) => { _wd.position.set(x, y, z); _wd.rotation.set(0, ry, rz); Array.isArray(s) ? _wd.scale.set(...s) : _wd.scale.setScalar(Math.max(s, 0.0001)); _wd.updateMatrix(); m.setMatrixAt(i, _wd.matrix); if(col != null) m.setColorAt(i, _wc.set(col)); }; m.ok = () => { m.instanceMatrix.needsUpdate = true; if(m.instanceColor) m.instanceColor.needsUpdate = true; }; return m; }
+// Stab zwischen zwei Punkten, jederzeit verschiebbar
+function wBar(g, mat, r=0.07){ const m = addMesh(g, new THREE.CylinderGeometry(r, r, 1, 10), mat, 0, 0, 0), u = new THREE.Vector3(0, 1, 0), d = new THREE.Vector3(); m.to = (x0, y0, z0, x1, y1, z1) => { d.set(x1 - x0, y1 - y0, z1 - z0); const l = d.length() || 0.001; m.position.set((x0 + x1)/2, (y0 + y1)/2, (z0 + z1)/2); m.scale.set(1, l, 1); m.quaternion.setFromUnitVectors(u, d.normalize()); return m; }; return m; }
+function wSector(g, col, r){ const m = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshStandardMaterial({ color:col, side:THREE.DoubleSide, roughness:0.6 })); g.add(m); m.set = (x, y, z, a0, a) => { m.geometry.dispose(); m.geometry = new THREE.CircleGeometry(r, 26, a0, Math.max(a, 0.001)); m.position.set(x, y, z); }; return m; }
+const wText = (g, t, x, y, z, sc=1.2, col='#fff') => { const c = canvasTex(256, 96, (q, W, H) => { q.font = `700 ${t.length > 7 ? 44 : 62}px Georgia,serif`; q.textAlign = 'center'; q.textBaseline = 'middle'; q.lineWidth = 9; q.strokeStyle = 'rgba(15,16,24,.85)'; q.strokeText(t, 128, 48); q.fillStyle = col; q.fillText(t, 128, 48); }), s = new THREE.Sprite(new THREE.SpriteMaterial({ map:c, transparent:true, depthWrite:false })); s.scale.set(sc, sc*0.375, 1); s.position.set(x, y, z); g.add(s); return s; };
+const wEdges = (geo, col=0x20222c, k=1) => new THREE.LineSegments(new THREE.EdgesGeometry(geo, 12), new THREE.LineBasicMaterial({ color:col }));
+const w2Deg = r => r*180/Math.PI, D2R = Math.PI/180, ease = x => x*x*(3 - 2*x);
+const PRIM = n => { if(n < 2) return false; for(let i=2;i*i<=n;i++) if(n % i === 0) return false; return true; };
+const wPrisma = (n, r, h) => new THREE.CylinderGeometry(r, r, h, n, 1).toNonIndexed(), wPyr = (n, r, h) => new THREE.ConeGeometry(r, h, n, 1);
+const flat = g => { const q = g.index ? g.toNonIndexed() : g; q.computeVertexNormals(); return q; };
+const WUNDER = [
+  { id:'sieb', ort:'m1a', icon:'🔢', name:'Sieb des Eratosthenes', gesetz:'Primzahlen haben genau zwei Teiler: 1 und sich selbst.', txt:'Streiche der Reihe nach alle Vielfachen von 2, 3, 5 und 7. Was bis 100 übrig bleibt, ist prim. Weiter als bis 7 musst du nicht: 10 · 10 ist schon 100.', reg:['Siebe mit', 0, 4, 1, 0], frage:['Warum ist 1 keine Primzahl?', 'Sie hat nur einen Teiler', 'Sie ist ungerade', 'Sie ist zu klein für das Sieb'], lp:'M1 K2 · Teiler, Vielfache und Primzahlen',
+    text:v => { const p = [2, 3, 5, 7].slice(0, v); let n = 0; for(let i=2;i<=100;i++) if(!p.some(q => i % q === 0 && i !== q)) n++; return v ? `Gestrichen: Vielfache von ${p.join(', ')}. Es bleiben <b>${n}</b> Zahlen${v === 4 ? ', und das sind alle Primzahlen bis 100.' : '.'}` : 'Noch ist nichts gestrichen: 99 Zahlen von 2 bis 100.'; },
+    bau(g){ const cv = document.createElement('canvas'); cv.width = cv.height = 640; const c = cv.getContext('2d'), t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; addMesh(g, new THREE.BoxGeometry(6.6, 6.6, 0.45), wMat('dunkel'), 0, 3.7, 0); const f = new THREE.MeshStandardMaterial({ map:t, roughness:0.7 }); addMesh(g, new THREE.PlaneGeometry(6.2, 6.2), f, 0, 3.7, 0.24, { cast:false }); addMesh(g, new THREE.PlaneGeometry(6.2, 6.2), f, 0, 3.7, -0.24, { cast:false, ry:Math.PI }); let last = -1;
+      return v => { v = Math.round(v); if(v === last) return; last = v; const P = [2, 3, 5, 7], F = ['#5b7fa6', '#b06a4a', '#5a9068', '#8a72b0']; for(let i=0;i<100;i++){ const n = i + 1, x = (i % 10)*64, y = (i/10 | 0)*64, k = P.slice(0, v).findIndex(q => n % q === 0 && n !== q), out = k >= 0 || n === 1, pr = v === 4 && PRIM(n); c.fillStyle = out ? '#2a2b35' : pr ? '#e0b64c' : '#d9d2c0'; c.fillRect(x + 2, y + 2, 60, 60); c.fillStyle = k >= 0 ? F[k] : n === 1 ? '#555' : '#23242e'; c.font = '700 30px Georgia'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(n, x + 32, y + 34); if(k >= 0){ c.strokeStyle = F[k]; c.lineWidth = 3; c.beginPath(); c.moveTo(x + 10, y + 54); c.lineTo(x + 54, y + 10); c.stroke(); } } t.needsUpdate = true; }; } },
+  { id:'gauss', ort:'m1a', icon:'🪜', name:'Gauss’ Treppe', gesetz:'1 + 2 + 3 + … + n = n · (n + 1) : 2', txt:'Zwei gleiche Treppen ergeben zusammen ein Rechteck. Eine Treppe ist also genau die Hälfte davon. Der junge Gauss soll so die Zahlen von 1 bis 100 im Kopf addiert haben.', reg:['Stufen n', 1, 10, 1, 6], frage:['1 + 2 + … + 100 = ?', '5050', '5000', '10100'], lp:'Zum Staunen · Summen geschickt rechnen',
+    text:v => `1 + … + ${v} = ${v} · ${v + 1} : 2 = <b>${v*(v + 1)/2}</b>`,
+    bau(g){ const m = wInst(g, new THREE.BoxGeometry(0.52, 0.52, 0.7), 110); return (v, t) => { v = Math.round(v); const u = 0.55, off = (0.5 + 0.5*Math.sin(t*0.9))*2.4; let k = 0; for(let i=0;i<10;i++) for(let j=0;j<11;j++){ if(k >= 110) break; const a = j <= i, on = i < v && j <= v; m.put(k++, (i - v/2 + 0.5)*u, 0.3 + j*u + (a ? 0 : off), 0, on ? 1 : 0, a ? WC.blau : WC.orange); } m.ok(); }; } },
+  { id:'fibo', ort:'m1b', icon:'🌻', name:'Goldener Winkel', gesetz:'1, 1, 2, 3, 5, 8, 13, 21 … Teile benachbarte Zahlen: Es nähert sich 1.618.', txt:'Eine Sonnenblume setzt jeden neuen Kern um 137.5° weiter. Nur bei diesem Winkel füllen die Kerne die Scheibe ohne Lücken. Die Spiralen, die du siehst, kommen in Fibonacci-Anzahlen vor.', reg:['Winkel', 120, 150, 0.5, 137.5], frage:['Welche Zahl kommt nach 13 und 21?', '34', '29', '42'], lp:'M3 K8 · Fibonacci-Folge und Goldener Schnitt',
+    text:v => Math.abs(v - 137.5) < 0.3 ? '<b>137.5°</b>: der goldene Winkel. Jeder Kern hat Platz.' : `${n2(v)}°: Es entstehen Arme mit Lücken dazwischen.`,
+    bau(g){ const N = 340, m = wInst(g, new THREE.SphereGeometry(0.15, 8, 6), N), st = wBar(g, wMat('gruen'), 0.16).to(0, 0, -0.4, 0, 3.4, -0.35); addMesh(g, new THREE.CylinderGeometry(3.05, 3.05, 0.25, 48).rotateX(Math.PI/2), wMat(0x4a3420), 0, 3.6, -0.15); for(let i=0;i<26;i++){ const a = i/26*6.283, p = addMesh(g, new THREE.SphereGeometry(0.5, 10, 6), wMat('gold'), Math.cos(a)*3.35, 3.6 + Math.sin(a)*3.35, -0.15); p.scale.set(1.15, 0.42, 0.16); p.rotation.z = a; }
+      let last = null; return v => { if(v === last) return; last = v; for(let i=0;i<N;i++){ const r = 0.158*Math.sqrt(i), a = i*v*D2R; m.put(i, Math.cos(a)*r, 3.6 + Math.sin(a)*r, 0.05, 0.6 + r*0.14, _wc.setHSL(0.09 + r*0.012, 0.6, 0.28 + r*0.07).getHex()); } m.ok(); }; } },
+  { id:'strahl', ort:'m1c', icon:'↔️', name:'Zahlengerade', gesetz:'Zahl und Gegenzahl sind gleich weit von 0 entfernt: |−a| = |a|', txt:'Rechts von 0 liegen die positiven, links die negativen Zahlen. Weiter links heisst immer kleiner, auch bei −7 und −2. Die 0 ist der Spiegel.', reg:['Zahl', -7, 7, 1, -4], frage:['Welche Zahl ist die grösste?', '−2', '−7', '−5'], lp:'M1 K6 · Negative Zahlen',
+    text:v => `Zahl <b>${n2(v)}</b> · Gegenzahl ${n2(-v)} · Betrag ${Math.abs(v)}`,
+    bau(g){ addMesh(g, new THREE.BoxGeometry(11.6, 0.3, 0.5), wMat('hell'), 0, 1.2, 0); for(let i=-7;i<=7;i++){ addMesh(g, new THREE.CylinderGeometry(0.13, 0.17, 1.2, 10), wMat(i < 0 ? 'blau' : i ? 'orange' : 'gold'), i*0.75, 0.6, 0); wText(g, n2(i), i*0.75, 0.75, 0.5, 1); } const a = addMesh(g, new THREE.SphereGeometry(0.34, 20, 14), wMat('rot'), 0, 1.7, 0), b = addMesh(g, new THREE.SphereGeometry(0.34, 20, 14), new THREE.MeshStandardMaterial({ color:0xffffff, transparent:true, opacity:0.45 }), 0, 1.7, 0); addMesh(g, new THREE.BoxGeometry(0.08, 3.2, 2), new THREE.MeshStandardMaterial({ color:0xbfdcf0, transparent:true, opacity:0.35, roughness:0.1 }), 0, 2.9, 0, { cast:false }); let x = -4;
+      return (v, t) => { x = lerp(x, v, 0.12); const h = 1.7 + Math.abs(Math.sin(t*3))*0.25; a.position.set(x*0.75, h, 0); b.position.set(-x*0.75, h, 0); }; } },
+  { id:'waage', ort:'m1d', icon:'⚖️', name:'Waage der Gleichungen', gesetz:'Was du links machst, machst du auch rechts.', txt:'In jeder Kiste liegen gleich viele Kugeln, nämlich x. Links stehen 3 Kisten und 2 Kugeln, rechts 14 Kugeln. Nimm auf beiden Seiten 2 weg und teile durch 3.', reg:['x =', 0, 8, 1, 1], frage:['3x + 2 = 14. Was machst du zuerst?', 'Auf beiden Seiten 2 subtrahieren', 'Nur links durch 3 teilen', 'Rechts 2 addieren'], lp:'M1 K8 · Gleichungen',
+    text:v => { const l = 3*v + 2; return `3 · ${v} + 2 = <b>${l}</b> ${l < 14 ? '&lt; 14, zu wenig' : l > 14 ? '&gt; 14, zu viel' : '= 14, im Gleichgewicht!'}`; },
+    bau(g){ addMesh(g, new THREE.CylinderGeometry(0.16, 0.5, 3.6, 14), wMat('dunkel'), 0, 1.8, 0); const b = new THREE.Group(); b.position.y = 3.7; g.add(b); addMesh(b, new THREE.BoxGeometry(6.4, 0.18, 0.26), GOLD_M, 0, 0, 0); addMesh(g, new THREE.SphereGeometry(0.3, 16, 12), GOLD_M, 0, 3.75, 0); const pan = s => { const p = new THREE.Group(); g.add(p); addMesh(p, new THREE.CylinderGeometry(1.35, 1.05, 0.16, 26), GOLD_M, 0, 0, 0); const ro = [0, 2.1, 4.2].map(a => wBar(p, wMat('dunkel'), 0.02).to(Math.cos(a)*1.25, 0.05, Math.sin(a)*1.25, 0, 1.9, 0)); return p; }, L = pan(), R = pan(), ball = new THREE.SphereGeometry(0.2, 14, 10);
+      for(let i=0;i<3;i++){ addMesh(L, new THREE.BoxGeometry(0.66, 0.66, 0.66), wMat('orange'), (i - 1)*0.74, 0.42, -0.2); wText(L, 'x', (i - 1)*0.74, 0.45, 0.22, 1.1); } for(let i=0;i<2;i++) addMesh(L, ball, wMat('blau'), -0.25 + i*0.5, 0.28, 0.75); for(let i=0;i<14;i++) addMesh(R, ball, wMat('blau'), ((i % 5) - 2)*0.42, 0.28 + (i > 9 ? 0.36 : 0), i > 9 ? 0.2 : (i > 4 ? 0.42 : 0)); let k = 0;
+      return v => { k = lerp(k, clamp((14 - 3*v - 2)*0.035, -0.32, 0.32), 0.08); b.rotation.z = -k; for(const [p, s] of [[L, -1], [R, 1]]) p.position.set(s*3.1*Math.cos(k), 3.7 - s*3.1*Math.sin(k) - 1.95, 0); }; } },
+  { id:'binom', ort:'m1d', icon:'🟧', name:'Binomische Formel', gesetz:'(a + b)² = a² + 2ab + b²', txt:'Ein Quadrat mit der Seite a + b besteht aus vier Teilen: einem Quadrat a², einem Quadrat b² und zwei gleichen Rechtecken a · b. Wer 2ab vergisst, dem fehlen zwei Rechtecke.', reg:['a (a + b = 7)', 1, 6, 1, 4], frage:['(x + 3)² = ?', 'x² + 6x + 9', 'x² + 9', 'x² + 3x + 9'], lp:'M3 K3 · Vom Bild zum Term',
+    text:a => { const b = 7 - a; return `(${a} + ${b})² = ${a*a} + 2 · ${a*b} + ${b*b} = <b>49</b>`; },
+    bau(g){ const m = [0, 1, 2, 3].map(i => addMesh(g, new THREE.BoxGeometry(1, 1, 0.5), wMat(['blau', 'gold', 'gold', 'rot'][i]), 0, 0, 0)), l = ['a²', 'a·b', 'a·b', 'b²'].map(t => wText(g, t, 0, 0, 0.6, 1.7)); let A = 4; return (a, t) => { A = lerp(A, a, 0.12); const u = 0.78, b = 7 - A, gp = 0.08 + (0.5 + 0.5*Math.sin(t))*0.3, q = [[0, b, A, A], [A, b, b, A], [0, 0, A, b], [A, 0, b, b]]; q.forEach(([x, y, w, h], i) => { const X = (x + w/2 - 3.5)*u + (x ? gp : -gp)/2, Y = 0.5 + (y + h/2)*u + (y ? gp : 0); m[i].scale.set(w*u, h*u, 1); m[i].position.set(X, Y, 0); l[i].position.set(X, Y, 0.6); }); }; } },
+  { id:'winkel', ort:'m2a', icon:'📐', name:'Winkelsumme im Dreieck', gesetz:'α + β + γ = 180°', txt:'Zieh die Spitze, wohin du willst: Legst du die drei Ecken aneinander, entsteht immer eine gerade Linie. Darum hat jedes Viereck 360°: Es besteht aus zwei Dreiecken.', reg:['Spitze', -3, 3, 0.25, -1], frage:['Zwei Winkel sind 50° und 60°. Wie gross ist der dritte?', '70°', '80°', '110°'], lp:'M1 K7 · Dreiecke',
+    w(v){ const a = Math.atan2(3, v + 3), b = Math.atan2(3, 3 - v); return [a, b, Math.PI - a - b]; }, text(v){ let [a, b] = this.w(v).map(x => Math.round(w2Deg(x))); return `${a}° + ${b}° + ${180 - a - b}° = <b>180°</b>`; },
+    bau(g){ const m = wMat('hell'), B = [0, 1, 2].map(() => wBar(g, m, 0.08)), y0 = 2.7, S = ['rot', 'blau', 'gold'], s = S.map(k => wSector(g, WC[k], 0.95)), h = S.map(k => wSector(g, WC[k], 1.5)); addMesh(g, new THREE.BoxGeometry(4, 0.12, 0.3), wMat('dunkel'), 0, 0.5, 0); let last = null; return v => { if(v === last) return; last = v; const [a, b, c] = this.w(v), X = v, Y = y0 + 3; B[0].to(-3, y0, 0, 3, y0, 0); B[1].to(-3, y0, 0, X, Y, 0); B[2].to(3, y0, 0, X, Y, 0); s[0].set(-3, y0, 0.02, 0, a); s[1].set(3, y0, 0.02, Math.PI - b, b); s[2].set(X, Y, 0.02, Math.PI + a, c); h[0].set(0, 0.58, 0.02, 0, a); h[2].set(0, 0.58, 0.02, a, c); h[1].set(0, 0.58, 0.02, a + c, b); }; } },
+  { id:'thales', ort:'m2a', icon:'🌓', name:'Thaleskreis', gesetz:'Liegt die Ecke auf dem Halbkreis, ist der Winkel dort immer 90°.', txt:'Der Durchmesser ist die längste Seite. Bewege den Punkt über den Bogen: Die beiden anderen Winkel ändern sich, der rechte Winkel bleibt. So zeichnest du rechte Winkel nur mit dem Zirkel.', reg:['Punkt auf dem Bogen', 15, 165, 5, 60], frage:['Im Thaleskreis misst ein Winkel 35°. Wie gross ist der dritte (nicht der rechte)?', '55°', '45°', '145°'], lp:'M2 K2 · Thales und Pythagoras',
+    text:v => `${n2(v/2)}° + ${n2(90 - v/2)}° + <b>90°</b> = 180°`,
+    bau(g){ const y = 0.9, R = 3.6, gold = GOLD_M; addMesh(g, new THREE.TorusGeometry(R, 0.09, 10, 60, Math.PI), gold, 0, y, 0); const d = wBar(g, wMat('hell'), 0.09).to(-R, y, 0, R, y, 0), a = wBar(g, wMat('blau'), 0.08), b = wBar(g, wMat('rot'), 0.08), p = addMesh(g, new THREE.SphereGeometry(0.22, 16, 12), gold, 0, 0, 0), q = [wBar(g, wMat('hell'), 0.04), wBar(g, wMat('hell'), 0.04)]; wText(g, '90°', 0, y + 0.6, 0.3, 1.3); let f = 60; return v => { f = lerp(f, v, 0.12); const w = f*D2R, X = Math.cos(w)*R, Y = y + Math.sin(w)*R; a.to(-R, y, 0, X, Y, 0); b.to(R, y, 0, X, Y, 0); p.position.set(X, Y, 0); const n = (x, yy) => { const l = Math.hypot(x, yy); return [x/l*0.5, yy/l*0.5]; }, [ax, ay] = n(-R - X, y - Y), [bx, by] = n(R - X, y - Y); q[0].to(X + ax, Y + ay, 0.05, X + ax + bx, Y + ay + by, 0.05); q[1].to(X + bx, Y + by, 0.05, X + ax + bx, Y + ay + by, 0.05); g.children.at(-1).position.set(X + (ax + bx)*2, Y + (ay + by)*2, 0.4); }; } },
+  { id:'pyth', ort:'m2b', icon:'◣', name:'Satz des Pythagoras', gesetz:'a² + b² = c²', txt:'In jedem rechtwinkligen Dreieck haben die Quadrate über den kurzen Seiten zusammen genau so viel Fläche wie das Quadrat über der langen Seite. Schieb den Regler und die Kacheln ziehen um.', reg:['Kacheln umlegen', 0, 1, 0.02, 0], frage:['Die kurzen Seiten sind 6 cm und 8 cm. Wie lang ist die lange Seite?', '10 cm', '14 cm', '48 cm'], lp:'M2 K2 · Thales und Pythagoras',
+    text:v => v < 0.05 ? 'a² = 9 Kacheln, b² = 16 Kacheln' : v > 0.95 ? '9 + 16 = <b>25</b> Kacheln = c²' : 'Die Kacheln ziehen um …',
+    bau(g){ const u = 0.52, y0 = 0.35 + 4*u, x0 = -1.3, m = wInst(g, new THREE.BoxGeometry(u*0.93, u*0.93, 0.3), 25), sh = new THREE.Shape([new THREE.Vector2(0, 0), new THREE.Vector2(4*u, 0), new THREE.Vector2(0, 3*u)]); addMesh(g, new THREE.ExtrudeGeometry(sh, { depth:0.34, bevelEnabled:false }), wMat('hell'), x0, y0, -0.17); const fr = wMat('dunkel'), rah = (x, y, s, r) => { const q = addMesh(g, new THREE.BoxGeometry(s, s, 0.1), fr, x, y, -0.14); q.rotation.z = r; }, w = Math.atan2(3, 4), nx = Math.sin(w), ny = Math.cos(w), cx = x0 + 2*u + nx*2.5*u, cy = y0 + 1.5*u + ny*2.5*u; rah(x0 - 1.5*u, y0 + 1.5*u, 3*u, 0); rah(x0 + 2*u, y0 - 2*u, 4*u, 0); rah(cx, cy, 5*u, -w);
+      wText(g, 'a', x0 + 0.28, y0 + 0.75, 0.4, 1.5, '#ffd36b'); wText(g, 'b', x0 + 0.8, y0 + 0.24, 0.4, 1.5, '#ffd36b'); wText(g, 'c', x0 + 1.25, y0 + 0.98, 0.4, 1.5, '#ffd36b');
+      return v => { for(let i=0;i<25;i++){ const A = i < 9, j = A ? i : i - 9, n = A ? 3 : 4, sx = A ? x0 - (j % 3 + 0.5)*u : x0 + (j % 4 + 0.5)*u, sy = A ? y0 + ((j/3 | 0) + 0.5)*u : y0 - ((j/4 | 0) + 0.5)*u, tx = (i % 5 - 2)*u, ty = ((i/5 | 0) - 2)*u, ex = cx + tx*Math.cos(w) + ty*Math.sin(w), ey = cy - tx*Math.sin(w) + ty*Math.cos(w), k = ease(clamp(v*1.8 - i*0.032, 0, 1)); m.put(i, lerp(sx, ex, k), lerp(sy, ey, k), 0.06 + Math.sin(k*Math.PI)*1.3, 1, A ? WC.blau : WC.rot, 0, -w*k); } m.ok(); }; } },
+  { id:'pi', ort:'m2b', icon:'🛞', name:'Rad der Kreiszahl', gesetz:'Umfang = π · d, mit π ≈ 3.14', txt:'Rollst du ein Rad genau einmal ab, legt es etwas mehr als drei Durchmesser zurück. Das gilt für jeden Kreis, vom Knopf bis zum Riesenrad.', reg:['Umdrehung', 0, 1, 0.02, 0], frage:['Ein Rad hat 60 cm Durchmesser. Wie weit rollt es bei einer Umdrehung?', 'etwa 188 cm', 'etwa 120 cm', 'etwa 360 cm'], lp:'M2 K6 · Kreisumfang und Kreisfläche',
+    text:v => `Abgerollt: <b>${n2(v*Math.PI)}</b> Durchmesser${v > 0.98 ? ' = π' : ''}`,
+    bau(g){ const d = 2.4, x0 = -4.2, y = 0.6; addMesh(g, new THREE.BoxGeometry(9.6, 0.3, 1.1), wMat('hell'), 0.3, y - 0.15, 0); for(const [k, t] of [[0, '0'], [1, '1'], [2, '2'], [3, '3'], [Math.PI, 'π']]){ addMesh(g, new THREE.BoxGeometry(0.07, 0.5, 1.2), wMat(t === 'π' ? 'rot' : 'dunkel'), x0 + k*d, y - 0.1, 0); wText(g, t, x0 + k*d + (t === 'π' ? 0.12 : t === '3' ? -0.15 : 0), y - 0.32, 0.9, 1.3, t === 'π' ? '#ffb0a0' : '#fff'); } const r = new THREE.Group(); g.add(r); addMesh(r, new THREE.TorusGeometry(d/2 - 0.1, 0.1, 10, 48), GOLD_M, 0, 0, 0); for(let i=0;i<4;i++) wBar(r, wMat('dunkel'), 0.05).to(Math.cos(i*0.785)*1.1, Math.sin(i*0.785)*1.1, 0, -Math.cos(i*0.785)*1.1, -Math.sin(i*0.785)*1.1, 0); addMesh(r, new THREE.SphereGeometry(0.17, 12, 10), wMat('rot'), 0, -d/2 + 0.08, 0); const s = addMesh(g, new THREE.BoxGeometry(1, 0.08, 0.35), wMat('rot'), 0, y + 0.03, 0);
+      return v => { const l = v*Math.PI*d; r.position.set(x0 + l, y + d/2, 0); r.rotation.z = -v*6.2832; s.scale.x = Math.max(l, 0.01); s.position.x = x0 + l/2; }; } },
+  { id:'platon', ort:'m2c', icon:'🎲', name:'Die fünf platonischen Körper', gesetz:'Ecken + Flächen = Kanten + 2', txt:'Nur fünf Körper bestehen aus lauter gleichen, regelmässigen Flächen, bei denen an jeder Ecke gleich viele zusammenkommen. Mehr kann es nicht geben. Eulers Formel gilt sogar für jeden eckigen Körper ohne Löcher.', reg:['Körper', 1, 5, 1, 2], frage:['Ein Oktaeder hat 6 Ecken und 8 Flächen. Wie viele Kanten?', '12', '14', '16'], lp:'M3 K5 · Regelmässige Körper',
+    d:[['Tetraeder', 4, 6, 4], ['Würfel', 8, 12, 6], ['Oktaeder', 6, 12, 8], ['Dodekaeder', 20, 30, 12], ['Ikosaeder', 12, 30, 20]], text(v){ const [n, e, k, f] = this.d[v - 1]; return `<b>${n}</b>: ${e} Ecken + ${f} Flächen = ${k} Kanten + 2`; },
+    bau(g){ const G = r => [new THREE.TetrahedronGeometry(r), new THREE.BoxGeometry(r*1.15, r*1.15, r*1.15), new THREE.OctahedronGeometry(r), new THREE.DodecahedronGeometry(r), new THREE.IcosahedronGeometry(r)], K = ['rot', 'gruen', 'gold', 'lila', 'blau'], big = G(1.5).map((q, i) => { const o = new THREE.Group(); o.position.y = 3.6; g.add(o); addMesh(o, q, new THREE.MeshStandardMaterial({ color:WC[K[i]], roughness:0.25, transparent:true, opacity:0.82, flatShading:true }), 0, 0, 0); o.add(wEdges(q, 0xfff4d0)); const p = q.attributes.position, s = new Set(); for(let j=0;j<p.count;j++){ const x = [p.getX(j), p.getY(j), p.getZ(j)], k = x.map(a => a.toFixed(2)).join(); if(s.has(k)) continue; s.add(k); addMesh(o, new THREE.SphereGeometry(0.1, 10, 8), GOLD_M, ...x); } return o; }); addMesh(g, new THREE.CylinderGeometry(0.9, 1.2, 1.2, 6), wMat('hell'), 0, 0.6, 0);
+      const sm = G(0.62).map((q, i) => { const a = (i/5 + 0.05)*6.283, x = Math.cos(a)*4, z = Math.sin(a)*4; addMesh(g, new THREE.CylinderGeometry(0.42, 0.52, 0.8, 12), wMat('hell'), x, 0.4, z); const o = addMesh(g, q, M({ color:WC[K[i]], roughness:0.4, flatShading:true }), x, 1.6, z); o.add(wEdges(q)); return o; }); return (v, t) => { v = Math.round(v); big.forEach((o, i) => { o.visible = i === v - 1; o.rotation.set(t*0.3, t*0.5, 0); }); sm.forEach((o, i) => { o.rotation.y = t*0.6 + i; o.position.y = 1.6 + Math.sin(t*1.5 + i)*0.08; }); }; } },
+  { id:'sierp', ort:'m2c', icon:'🔺', name:'Sierpinski-Tetraeder', gesetz:'Jeder Schritt: 4-mal so viele Teile, jedes halb so gross', txt:'Ein Fraktal sieht im Kleinen aus wie im Grossen. Bei jedem Schritt halbiert sich das Volumen, weil 4 Kopien mit je einem Achtel übrig bleiben. Die gesamte Oberfläche bleibt aber gleich.', reg:['Schritte n', 0, 4, 1, 2], frage:['Wie viele kleine Tetraeder sind es nach 3 Schritten?', '64', '12', '81'], lp:'Zum Staunen · Potenzen',
+    text:v => `4<sup>${v}</sup> = <b>${4**v}</b> Tetraeder, Volumen ${v ? '1/' + 2**v : '1'}`,
+    bau(g){ const h = Math.sqrt(2/3), V = [[0, 0, 1/Math.sqrt(3)], [-0.5, 0, -0.5/Math.sqrt(3)], [0.5, 0, -0.5/Math.sqrt(3)], [0, h, 0]], q = new THREE.BufferGeometry(), I = [0, 2, 3, 2, 1, 3, 1, 0, 3, 0, 1, 2]; q.setAttribute('position', new THREE.Float32BufferAttribute(I.flatMap(i => V[i]), 3)); q.computeVertexNormals(); const m = wInst(g, q, 256, M({ color:0xffffff, roughness:0.45, flatShading:true })); let last = -1; return v => { v = Math.round(v); if(v === last) return; last = v; const S = 6.2; let P = [[0, 0, 0]]; for(let k=1;k<=v;k++){ const s = S/2**k; P = P.flatMap(p => V.map(w => [p[0] + w[0]*s, p[1] + w[1]*s, p[2] + w[2]*s])); } for(let i=0;i<256;i++){ const p = P[i]; p ? m.put(i, p[0], p[1] + 0.12, p[2], S/2**v, _wc.setHSL(0.06 + p[1]*0.018, 0.62, 0.5).getHex()) : m.put(i, 0, 0, 0, 0); } m.ok(); }; } },
+  { id:'kegel', ort:'m2c', icon:'🧪', name:'Kegel und Zylinder', gesetz:'V(Kegel) = V(Zylinder) : 3 = π · r² · h : 3', txt:'Gleiche Grundfläche, gleiche Höhe: Der Kegel passt genau dreimal in den Zylinder. Dasselbe gilt für Pyramide und Prisma. Darum steht in beiden Formeln «durch 3».', reg:['Kegel eingefüllt', 0, 3, 0.05, 1], frage:['Ein Zylinder fasst 12 Liter. Wie viel fasst der Kegel mit gleicher Grundfläche und Höhe?', '4 Liter', '6 Liter', '3 Liter'], lp:'M3 K5 · Kegel und Kugel',
+    text:v => `${n2(v)} Kegel ergeben <b>${n2(v/3*100)} %</b> des Zylinders`,
+    bau(g){ const R = 1.35, H = 3, gl = new THREE.MeshStandardMaterial({ color:0xcfe6f2, transparent:true, opacity:0.28, roughness:0.08, side:THREE.DoubleSide, depthWrite:false }), wa = new THREE.MeshStandardMaterial({ color:0x2f8fd0, transparent:true, opacity:0.85, roughness:0.15 }); addMesh(g, new THREE.CylinderGeometry(1.7, 1.8, 0.4, 30), wMat('hell'), -1.7, 0.2, 0); addMesh(g, new THREE.CylinderGeometry(R, R, H, 36, 1, true), gl, -1.7, 0.4 + H/2, 0, { cast:false }); const w = addMesh(g, new THREE.CylinderGeometry(R*0.97, R*0.97, 1, 36), wa, -1.7, 0, 0); for(const y of [1/3, 2/3, 1]) addMesh(g, new THREE.TorusGeometry(R, 0.03, 6, 40).rotateX(Math.PI/2), GOLD_M, -1.7, 0.4 + H*y, 0);
+      const c = new THREE.Group(); g.add(c); addMesh(c, new THREE.ConeGeometry(R, H, 36, 1, true).rotateX(Math.PI), gl, 0, 0, 0, { cast:false }); addMesh(c, new THREE.TorusGeometry(R, 0.04, 6, 40).rotateX(Math.PI/2), GOLD_M, 0, H/2, 0); const k = addMesh(c, new THREE.ConeGeometry(R*0.96, H*0.98, 36).rotateX(Math.PI), wa, 0, 0, 0); return v => { const l = Math.max(v/3*H, 0.01), rest = v >= 2.999 ? 0 : 1 - v % 1, s = Math.cbrt(Math.max(rest, 0.0001)); w.scale.y = l; w.position.y = 0.4 + l/2; k.scale.setScalar(s); k.position.y = -H/2 + H/2*s; const pour = v % 1 > 0.02 && v < 3; c.position.set(pour ? 1.35 : 2, pour ? 4 : 2, 0); c.rotation.z = lerp(c.rotation.z, pour ? 0.55 : 0, 0.15); }; } },
+  { id:'kubik', ort:'m3a', icon:'🧊', name:'Länge, Fläche, Volumen', gesetz:'Streckfaktor k: Länge · k, Fläche · k², Volumen · k³', txt:'Doppelt so lange Kanten bedeuten vierfache Fläche und achtfaches Volumen. Darum ist 1 m² = 100 dm² und 1 m³ = 1000 dm³: Der Faktor 10 steckt zweimal oder dreimal drin.', reg:['Faktor k', 1, 5, 1, 3], frage:['Ein Würfel wird 3-mal so breit, hoch und tief. Wie viel mehr passt hinein?', '27-mal so viel', '9-mal so viel', '3-mal so viel'], lp:'M3 K2 · Streckung und Ähnlichkeit bei Körpern',
+    text:v => `Kante ${v} · Fläche ${v}² = ${v*v} · Volumen ${v}³ = <b>${v**3}</b>`,
+    bau(g){ const u = 0.78, q = new THREE.BoxGeometry(u*0.94, u*0.94, u*0.94), m = wInst(g, q, 125); addMesh(g, q, wMat('gold'), -3.6, 0.45, 1.2); let last = 0; return v => { v = Math.round(v); if(v === last) return; last = v; let k = 0; for(let x=0;x<5;x++) for(let y=0;y<5;y++) for(let z=0;z<5;z++){ const on = x < v && y < v && z < v; m.put(k++, (x - (v - 1)/2)*u + 0.4, 0.45 + y*u, (z - (v - 1)/2)*u, on ? 1 : 0, (x + y + z) % 2 ? WC.blau : 0x6fa3cc); } m.ok(); }; } },
+  { id:'schatten', ort:'m3b', icon:'🌞', name:'Schatten des Obelisken', gesetz:'Gleiche Sonne, gleiches Verhältnis: H : S = h : s', txt:'Thales soll so die Höhe der Pyramiden gemessen haben: Stell einen Stab auf und miss beide Schatten. Die Dreiecke sind ähnlich, also haben Höhe und Schatten überall dasselbe Verhältnis.', reg:['Sonnenhöhe', 35, 70, 1, 45], frage:['Ein 1 m hoher Stab wirft 2 m Schatten, ein Baum 14 m. Wie hoch ist der Baum?', '7 m', '28 m', '12 m'], lp:'M3 K8 · Der Schattenwurf',
+    text:v => { const s = 1/Math.tan(v*D2R); return `Stab: 1 m hoch, ${n2(s)} m Schatten. Obelisk: ${n2(4*s)} m Schatten, also 4-mal so hoch: <b>4 m</b>`; },
+    bau(g){ const x = -2.6, st = wMat('hell'), sch = new THREE.MeshBasicMaterial({ color:0x1b1d26, side:THREE.DoubleSide }), li = new THREE.MeshBasicMaterial({ color:0xffd76a }); addMesh(g, new THREE.CylinderGeometry(0.2, 0.42, 3.4, 4), st, x, 1.7, -1, { ry:0.785, cast:false }); addMesh(g, new THREE.ConeGeometry(0.2, 0.6, 4), GOLD_M, x, 3.7, -1, { ry:0.785, cast:false }); wBar(g, wMat('rot'), 0.05).to(x, 0, 1.8, x, 1, 1.8); const f = [0, 1].map(i => { const m = new THREE.Mesh(new THREE.PlaneGeometry(1, i ? 0.5 : 0.12).rotateX(-Math.PI/2), sch); m.position.y = 0.09; g.add(m); return m; }), r = [0, 1].map(() => { const b = wBar(g, li, 0.025); b.castShadow = false; return b; }), so = addMesh(g, new THREE.SphereGeometry(0.5, 20, 14), new THREE.MeshBasicMaterial({ color:0xffd050 }), 0, 0, -1, { cast:false });
+      return v => { const s = 1/Math.tan(v*D2R); [[1, 1.8], [4, -1]].forEach(([h, z], i) => { f[i].scale.x = h*s; f[i].position.set(x + h*s/2, 0.12, z); r[i].to(x - 1.6*s, h + 1.6, z, x + h*s, 0.05, z); }); so.position.set(x - 2*s, 6, -1); }; } },
+  { id:'parabel', ort:'m3b', icon:'⛲', name:'Parabelbrunnen', gesetz:'y = a · x² + c', txt:'Jeder Wasserstrahl, jeder Wurf und jeder Sprung folgt einer Parabel. Je näher a bei 0 ist, desto flacher wird der Bogen. Ist a negativ, zeigt die Öffnung nach unten.', reg:['a', -1.2, -0.2, 0.05, -0.4], frage:['Welche Parabel ist nach oben geöffnet?', 'y = 2x² − 3', 'y = −x² + 5', 'y = −0.5x²'], lp:'M3 K1 · Nicht lineare Funktionen',
+    text:a => `y = <b>${n2(a)}</b> · x² + 4, Nullstellen bei x = ±${n2(Math.sqrt(4/-a))}`,
+    bau(g){ addMesh(g, new THREE.CylinderGeometry(5, 5.2, 0.5, 48), wMat('hell'), 0, 0.2, 0); addMesh(g, new THREE.CylinderGeometry(4.7, 4.7, 0.06, 48), new THREE.MeshStandardMaterial({ color:0x2c78a8, roughness:0.1 }), 0, 0.46, 0); const ax = wMat('dunkel'); wBar(g, ax, 0.035).to(-4.8, 0.5, 0, 4.8, 0.5, 0); wBar(g, ax, 0.035).to(0, 0.4, 0, 0, 5.4, 0); for(let i=-4;i<=4;i++) if(i) addMesh(g, new THREE.BoxGeometry(0.05, 0.25, 0.05), ax, i, 0.5, 0); for(let i=1;i<=4;i++) addMesh(g, new THREE.BoxGeometry(0.25, 0.05, 0.05), ax, 0, 0.5 + i, 0);
+      const N = 150, m = wInst(g, new THREE.SphereGeometry(0.085, 8, 6), N, M({ color:0xbfe6ff, roughness:0.1, emissive:0x2a6a90, emissiveIntensity:0.35 })); let A = -0.4; return (a, t) => { A = lerp(A, a, 0.1); const x0 = Math.min(4.7, Math.sqrt(4/-A)); for(let i=0;i<N;i++){ const k = (i/N + t*0.12) % 1, x = lerp(-x0, x0, k); m.put(i, x, 0.5 + A*x*x + 4, Math.sin(i*7.1)*0.05, 0.8 + 0.4*hash(i, 2)); } m.ok(); }; } },
+  { id:'wachs', ort:'m3c', icon:'📈', name:'Reiskörner auf dem Schachbrett', gesetz:'n-mal verdoppeln: Faktor 2ⁿ', txt:'Ein Korn auf dem ersten Feld, dann immer doppelt so viele. Anfangs merkt man kaum etwas, dann explodiert es. So wachsen auch Bakterien und, langsamer, Geld mit Zins: Nach jedem Jahr wird mit demselben Faktor multipliziert.', reg:['Verdoppelungen n', 0, 10, 1, 8], frage:['CHF 100 werden jedes Jahr um 10 % mehr. Wie viel ist es nach 2 Jahren?', 'CHF 121', 'CHF 120', 'CHF 110'], lp:'M3 K4 · Zins',
+    text:v => `2<sup>${v}</sup> = <b>${nGr(2**v)}</b> Körner auf diesem Feld, bisher zusammen ${nGr(2**(v + 1) - 1)}`,
+    bau(g){ for(let i=0;i<11;i++) addMesh(g, new THREE.BoxGeometry(0.76, 0.16, 0.76), wMat(i % 2 ? 'hell' : 'dunkel'), (i - 5)*0.78, 0.12, 0); const m = wInst(g, new THREE.BoxGeometry(0.56, 1, 0.56).translate(0, 0.5, 0), 11), h = Array(11).fill(0); return v => { for(let i=0;i<11;i++){ h[i] = lerp(h[i], i <= v ? 0.015 + 2**i/1024*6.4 : 0, 0.12); m.put(i, (i - 5)*0.78, 0.2, 0, [1, Math.max(h[i], 0.0001), 1], i === Math.round(v) ? WC.gold : 0xd8cfb4); } m.ok(); }; } },
+  { id:'galton', ort:'m3d', icon:'🔔', name:'Galtonbrett', gesetz:'Zufall im Einzelnen, Ordnung im Ganzen', txt:'Jede Kugel fällt an 8 Stiften zufällig nach links oder rechts. Wohin eine einzelne fällt, weiss niemand. Bei vielen entsteht aber immer dieselbe Glockenform, denn zur Mitte führen viel mehr Wege als zum Rand.', reg:['Kugeln', 0, 200, 5, 60], frage:['Warum landen am Rand so wenige Kugeln?', 'Nur ein einziger Weg führt dorthin', 'Die Stifte sind dort enger', 'Die Kugeln sind zu schwer'], lp:'M1 K5 · Regelmässigkeiten des Zufalls',
+    text(v){ const c = this.fach?.slice(0, v).filter(b => b === 4).length || 0; return v ? `${v} Kugeln, davon <b>${c}</b> in der Mitte (${Math.round(c/v*100)} %, erwartet 27 %)` : 'Noch ist keine Kugel gefallen.'; },
+    bau(g){ let sd = 4711; const rn = () => (sd = (sd*16807) % 2147483647)/2147483647, W = this.wege = Array.from({ length:200 }, () => Array.from({ length:8 }, () => rn() < 0.5 ? 0 : 1)); this.fach = W.map(w => w.reduce((a, b) => a + b, 0)); const u = 0.62, top = 6.3; addMesh(g, new THREE.BoxGeometry(6.2, 6.7, 0.16), wMat(0x5a4330), 0, 3.45, -0.3); for(let r=0;r<8;r++) for(let i=0;i<=r;i++) addMesh(g, new THREE.CylinderGeometry(0.06, 0.06, 0.4, 8).rotateX(Math.PI/2), GOLD_M, (i - r/2)*u, top - 0.2 - r*0.36, -0.05); for(let i=0;i<=9;i++) addMesh(g, new THREE.BoxGeometry(0.05, 3, 0.4), wMat('hell'), (i - 4.5)*u, 1.65, -0.05);
+      const m = wInst(g, new THREE.SphereGeometry(0.095, 10, 8), 200), cnt = Array(9), pos = i => { const b = this.fach[i], j = cnt[b]++; return [(b - 4)*u + ((j % 3) - 1)*0.18, 0.28 + (j/3 | 0)*0.165]; }; return (v, t) => { cnt.fill(0); v = Math.round(v); for(let i=0;i<200;i++){ if(i >= v){ const f = i - v, k = f < 3 ? (t*0.32 + f/3) % 1 : -1; if(k < 0){ m.put(i, 0, 0, 0, 0); continue; } const s = k*9, r = Math.min(7, Math.floor(s)), w = W[(i*7 + Math.floor(t*0.32 + f/3)*13) % 200]; let x = 0; for(let q=0;q<r;q++) x += (w[q] - 0.5)*u; if(s < 8) x += (w[r] - 0.5)*u*ease(s - r); else { x += (w[7] - 0.5)*u; } m.put(i, x, s < 8 ? top - s*0.36 + Math.sin((s % 1)*3.14)*0.1 : top - 2.88 - (s - 8)*2.4, 0, 1, WC.rot); continue; } const [x, y] = pos(i); m.put(i, x, y, 0, 1, this.fach[i] === 4 ? WC.gold : WC.blau); } m.ok(); }; } }
+];
+const KOERPER = [
+  ['wuerfel', 'Würfel', () => new THREE.BoxGeometry(1.9, 1.9, 1.9), 0.95, 'gruen', [8, 12, 6], 'V = a³ · S = 6 · a²', 'Alle 12 Kanten sind gleich lang. Aufgefaltet gibt es genau 11 verschiedene Netze.', ['Wie viele Kanten hat ein Würfel?', '12', '8', '6']],
+  ['quader', 'Quader', () => new THREE.BoxGeometry(2.6, 1.3, 1.6), 0.65, 'orange', [8, 12, 6], 'V = a · b · c', 'Schuhschachtel, Schulzimmer, Ziegelstein: Gegenüberliegende Flächen sind immer gleich.', ['Ein Quader misst 2 m, 3 m und 4 m. Volumen?', '24 m³', '9 m³', '52 m³']],
+  ['kugel', 'Kugel', () => new THREE.SphereGeometry(1.15, 36, 24), 1.15, 'rot', null, 'V = 4 · π · r³ : 3 · S = 4 · π · r²', 'Keine Form hat bei gleichem Inhalt weniger Oberfläche. Darum sind Seifenblasen rund.', ['Wie viele Ecken hat eine Kugel?', 'keine', 'eine', 'unendlich viele']],
+  ['zylinder', 'Zylinder', () => new THREE.CylinderGeometry(0.95, 0.95, 2.2, 36), 1.1, 'blau', null, 'V = π · r² · h', 'Zwei Kreise und ein aufgerolltes Rechteck. Das Rechteck ist genau so lang wie der Kreisumfang.', ['Welche Form hat der abgerollte Mantel?', 'ein Rechteck', 'ein Kreis', 'ein Dreieck']],
+  ['kegelk', 'Kegel', () => new THREE.ConeGeometry(1.2, 2.4, 40), 1.2, 'lila', null, 'V = π · r² · h : 3', 'Der aufgerollte Mantel ist ein Kreissektor. Ein schräger Schnitt durch den Kegel kann eine Ellipse ergeben.', ['Wie viel eines gleich hohen Zylinders füllt der Kegel?', 'ein Drittel', 'die Hälfte', 'ein Viertel']],
+  ['pyramide', 'Quadratische Pyramide', () => wPyr(4, 1.6, 2.1), 1.05, 'gold', [5, 8, 5], 'V = G · h : 3', 'Ein Quadrat und vier Dreiecke. Die Cheops-Pyramide war einmal 147 m hoch.', ['Wie viele Flächen hat sie?', '5', '4', '8']],
+  ['prisma3', 'Dreiecksprisma', () => wPrisma(3, 1.2, 2.2), 1.1, 'gruen', [6, 9, 5], 'V = G · h', 'Grund- und Deckfläche sind gleich und parallel. Viele Zeltdächer haben diese Form.', ['Wie viele Ecken hat ein Dreiecksprisma?', '6', '9', '5']],
+  ['prisma6', 'Sechsecksprisma', () => wPrisma(6, 1.2, 2), 1, 'orange', [12, 18, 8], 'V = G · h', 'Basalt und Bienenwaben: Sechsecke füllen eine Ebene ohne Lücken und brauchen wenig Wand.', ['Welches regelmässige Vieleck füllt die Ebene nicht lückenlos?', 'das Fünfeck', 'das Sechseck', 'das Dreieck']],
+  ['tetra', 'Tetraeder', () => new THREE.TetrahedronGeometry(1.45), 0.75, 'rot', [4, 6, 4], 'V = G · h : 3', 'Der Körper mit den wenigsten Flächen: vier gleichseitige Dreiecke. Er steht auf jeder Seite stabil.', ['Wie viele Kanten hat ein Tetraeder?', '6', '4', '12']],
+  ['okta', 'Oktaeder', () => new THREE.OctahedronGeometry(1.4), 1.3, 'blau', [6, 12, 8], 'zwei Pyramiden, Boden an Boden', 'Verbindest du die Mitten der 6 Würfelflächen, entsteht ein Oktaeder. Diamanten wachsen oft so.', ['Aus wie vielen Dreiecken besteht ein Oktaeder?', '8', '6', '12']],
+  ['dode', 'Dodekaeder', () => new THREE.DodecahedronGeometry(1.3), 1.05, 'lila', [20, 30, 12], '12 regelmässige Fünfecke', 'Mit seinen 12 Flächen passt genau ein Monat auf jede Seite. Es gibt ihn darum oft als Kalender.', ['Welche Form haben seine Flächen?', 'Fünfecke', 'Sechsecke', 'Dreiecke']],
+  ['ikosa', 'Ikosaeder', () => new THREE.IcosahedronGeometry(1.35), 1.1, 'gold', [12, 30, 20], '20 gleichseitige Dreiecke', 'Schneidest du alle Ecken ab, erhältst du die Form eines Fussballs: 12 Fünfecke und 20 Sechsecke.', ['Welcher Spielwürfel ist ein Ikosaeder?', 'der mit 20 Seiten', 'der mit 12 Seiten', 'der mit 8 Seiten']]
+].map(([id, name, geo, y, col, ekf, gesetz, txt, frage]) => ({ id, name, geo, yy:y, col, ekf, gesetz, txt, frage, icon:'🧊', koerper:true, ort:'m2c', lp:'Körper', text:() => ekf ? `${ekf[0]} Ecken + ${ekf[2]} Flächen = ${ekf[1]} Kanten + 2` : 'Gekrümmte Flächen: Hier gilt die Regel für Ecken und Kanten nicht.',
+  bau(g){ const q = flat(geo()), m = addMesh(g, q, M({ color:WC[col], roughness:0.45 }), 0, y + 0.02, 0); if(id === 'tetra'){ m.rotation.set(Math.atan(Math.SQRT2) - Math.PI/2, 0, 0); m.quaternion.setFromUnitVectors(new THREE.Vector3(1, 1, -1).normalize(), new THREE.Vector3(0, -1, 0)); m.position.y = 0.5; } if(id === 'dode') m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0.5257, 0.8507), new THREE.Vector3(0, 1, 0)); if(id === 'ikosa') m.quaternion.setFromUnitVectors(new THREE.Vector3(1, 1, 1).normalize(), new THREE.Vector3(0, 1, 0)); if(['kugel', 'zylinder', 'kegelk'].includes(id)){ m.geometry = geo(); } if(ekf) m.add(wEdges(q)); else if(id !== 'kugel') m.add(wEdges(geo())); return null; } }));
+// Verbindungen im Atlas: Wo steckt dieselbe Idee dahinter?
+const FAEDEN = [['pyth', 'binom', 'Quadrate zerlegen'], ['pyth', 'thales', 'rechter Winkel'], ['winkel', 'thales', 'Winkel im Dreieck'], ['pi', 'kegel', 'Kreisfläche π · r²'], ['pi', 'thales', 'Kreis'], ['platon', 'sierp', 'Tetraeder'], ['sierp', 'wachs', 'Potenzen 4ⁿ und 2ⁿ'], ['kubik', 'sierp', 'halb so lang, ein Achtel Volumen'], ['kubik', 'schatten', 'ähnliche Figuren'], ['binom', 'galton', 'Pascalsches Dreieck'], ['binom', 'parabel', 'quadratische Terme'], ['waage', 'parabel', 'Gleichungen lösen'], ['gauss', 'galton', 'Dreieckszahlen im Pascalschen Dreieck'], ['fibo', 'wachs', 'Wachstum mit festem Faktor'], ['strahl', 'waage', 'Gegenzahl hebt auf'], ['kegel', 'platon', 'Körper'], ['fibo', 'winkel', 'Winkel'], ['sieb', 'gauss', 'Muster in Zahlen']];
+const WALL = [...WUNDER, ...KOERPER], W_ID = Object.fromEntries(WALL.map(w => [w.id, w])), wSeen = w => save?.wunder?.[w.id] || 0;
+let wCur = null, wAsk = null;
+// Schauseite dorthin drehen, wo nichts im Weg steht (am liebsten zur Sonne und zum Dorf)
+function freieSeite(w){ const L = FLORA.L, hin = [...colliders.filter(c => !c.off), ...[...L.pine, ...L.round, ...L.palm].map(t => ({ x:t.x, z:t.z, r:1.7*t.s }))].filter(c => dist2(c.x, c.z, w) < 19), D = Math.hypot(SITE.village.x - w.x, SITE.village.z - w.z); let best = 0, bs = -99;
+  for(let i=0;i<24;i++){ const a = i/24*6.283, dx = Math.sin(a), dz = Math.cos(a); let s = 0.9*(dx*SUN_DIR.x + dz*SUN_DIR.z) + 0.8*(dx*(SITE.village.x - w.x) + dz*(SITE.village.z - w.z))/D; for(let d=3;d<=14;d+=1){ const x = w.x + dx*d, z = w.z + dz*d; s -= Math.max(0, terrainH(x, z) - w.y - 1.5)*0.3 + (d < 9 && terrainH(x, z) < 0.6 ? 0.5 : 0); for(const c of hin) if(Math.hypot(c.x - x, c.z - z) < c.r + 1.6){ s -= 0.6; break; } } if(s > bs){ bs = s; best = a; } }
+  return best; }
+function initWunder(){
+  const pf = texMat(stoneTex('wplatz', 0xa39c8e, 5, 5), { roughness:0.95 }); pf.noSee = true;
+  for(const w of WALL){ const q = w.koerper ? KP[w.id] : MP[w.id]; w.x = q.x; w.z = q.z; w.y = terrainH(q.x, q.z); w.ry = freieSeite(w); w.v = w.reg?.[4]; w.hand = -99;
+    colliders.push({ x:w.x, z:w.z, r:w.koerper ? 1.35 : 1.1 });
+    if(!w.koerper){ const c = Math.cos(w.ry), s = Math.sin(w.ry); for(const k of [-2.4, 2.4]) colliders.push({ x:w.x + c*k, z:w.z - s*k, r:0.9 }); const m = addMesh(world, uvs(new THREE.CylinderGeometry(5.4, 5.6, 0.3, 48), 1, 1), pf, w.x, w.y - 0.09, w.z, { cast:false }); const p = m.geometry.attributes.position, u = m.geometry.attributes.uv; for(let i=0;i<p.count;i++) u.setXY(i, p.getX(i)/4, p.getZ(i)/4); }
+    interactables.push({ x:w.x, z:w.z, r:w.koerper ? 3.2 : 5.4, icon:w.icon, get label(){ return (w.koerper ? 'Körper untersuchen: ' : 'Wunder ansehen: ') + w.name; }, enabled:() => true, action:() => openWunder(w) }); } }
+function updateWunder(dt){
+  let built = false; for(const w of WALL){ const d = Math.hypot(w.x - player.x, w.z - player.z);
+    if(!w.g){ if(built || d > 95) continue; built = true; const g = w.g = new THREE.Group(); g.position.set(w.x, w.y + (w.koerper ? 0 : 0.06), w.z); g.rotation.y = w.ry; world.add(g); w.up = w.bau(g); if(w.up) w.up(w.v, T); continue; }
+    w.g.visible = d < 100; const sch = d < 34; if(sch !== w.sch){ if(!w.sm){ w.sm = []; w.g.traverse(o => o.castShadow && w.sm.push(o)); } w.sch = sch; for(const o of w.sm) o.castShadow = sch; } const nah = d < 24;
+    if(nah && !w.lab){ w.lab = makeLabel((w.koerper ? '' : w.icon + ' ') + w.name, w.gesetz.length < 42 ? w.gesetz : 'Wunder der Mathematik', { scale:w.koerper ? 2.6 : 4.4, subSize:50 }); w.lab.position.set(w.x, w.y + (w.koerper ? 3.3 : 8.1), w.z); world.add(w.lab); } else if(w.lab && d > 32){ w.lab.removeFromParent(); w.lab.material.map.dispose(); w.lab.material.dispose(); w.lab = null; }
+    if(w.lab) w.lab.visible = state === 'world';
+    if(w.up && d < 45){ if(wCur !== w && w.reg && T - w.hand > 6){ const [, a, b, st] = w.reg, k = 0.5 - 0.5*Math.cos(T*0.35 + w.x), v = a + Math.round((b - a)*k/st)*st; w.v = w.id === 'platon' ? 1 + Math.floor(T/4) % 5 : v; } w.up(w.v, T); } } }
+/* ----- Tafel zum Wunder ----- */
+function openWunder(w){ if(state !== 'world') return; stopWalk(); player.vx = player.vz = 0; if(player.fly) dismount(); state = 'wunder'; wCur = w; const neu = !wSeen(w); if(neu){ (save.wunder ??= {})[w.id] = 1; save.coins += w.koerper ? 10 : 20; addXP(20); updateHUD(); sfx.levelup(); if(save.ziel === 'w_' + w.id) save.ziel = null; persist(); } else sfx.click();
+  if(w.reg) w.v = w.reg[4]; wAsk = shuffle([1, 2, 3]); for(const q of ['#prompt', '#tact', '#hud', '#touch']) $(q).classList.add('hidden'); renderWunder(neu); $('#wunder').classList.remove('hidden'); }
+function renderWunder(neu){ const w = wCur, r = w.reg, done = wSeen(w) > 1, nb = FAEDEN.filter(f => f[0] === w.id || f[1] === w.id);
+  $('#wunder').innerHTML = `<div class="panel wCard"><div class="wHd"><h2>${w.icon} ${w.name}</h2><button class="btn sec" data-x="1">Schliessen</button></div>${neu ? `<div class="wNeu">Neu entdeckt! +${w.koerper ? 10 : 20} 🪙</div>` : ''}<div class="wLaw">${w.gesetz}</div>
+    <div class="wLive" id="wLive">${w.text(w.v)}</div>${r ? `<label class="wReg">${r[0]}<input type="range" id="wR" min="${r[1]}" max="${r[2]}" step="${r[3]}" value="${w.v}"></label>` : ''}<p>${w.txt}</p>
+    <div class="wQ"><b>${w.frage[0]}</b><div class="wO">${wAsk.map(i => `<button data-a="${i}" class="${done && i === 1 ? 'ok' : ''}" ${done ? 'disabled' : ''}>${w.frage[i]}</button>`).join('')}</div><div id="wMsg">${done ? '✓ Gelöst' : ''}</div></div>
+    ${nb.length ? `<div class="wNb"><b>Hängt zusammen mit</b>${nb.map(f => { const o = W_ID[f[0] === w.id ? f[1] : f[0]]; return `<span>${o.icon} ${o.name} <i>(${f[2]})</i></span>`; }).join('')}</div>` : ''}
+    <div class="wFt"><span class="hint">${w.lp}</span><button class="btn sec" data-t="1">📖 Theorie</button><button class="btn" data-m="1">🌌 Atlas</button></div></div>`; }
+function closeWunder(){ $('#wunder').classList.add('hidden'); if(wCur) wCur.hand = T; wCur = null; camera.clearViewOffset(); if(player.ch) player.ch.root.visible = true; if(state === 'wunder') state = 'world'; $('#hud').classList.remove('hidden'); $('#touch').classList.toggle('hidden', !IS_TOUCH); coach(); }
+$('#wunder').addEventListener('input', e => { if(e.target.id !== 'wR') return; wCur.v = +e.target.value; $('#wLive').innerHTML = wCur.text(wCur.v); });
+$('#wunder').addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return; const w = wCur, q = b.dataset;
+  if(q.x){ sfx.click(); closeWunder(); } else if(q.t){ closeWunder(); bOrt = w.id === 'kegel' ? 'm2d' : w.ort; openTheorie(); } else if(q.m){ closeWunder(); openAtlas(w); }
+  else if(q.a){ if(q.a === '1'){ save.wunder[w.id] = 2; save.coins += 20; addXP(30); updateHUD(); persist(); sfx.win(); renderWunder(); $('#wMsg').textContent = '✓ Richtig! +20 🪙'; } else { b.disabled = true; b.classList.add('no'); sfx.wrong(); $('#wMsg').textContent = w.reg ? 'Noch nicht. Probier den Regler aus oder lies das Gesetz noch einmal.' : 'Noch nicht. Schau dir den Körper genau an.'; } } });
+function wunderCam(dt){ const w = wCur, a = w.ry + Math.sin(T*0.25)*0.16, d = w.koerper ? 6.5 : 12.5, x = w.x + Math.sin(a)*d, z = w.z + Math.cos(a)*d, ty = w.y + (w.koerper ? 1.1 : 3.4), k = damp(3.5, dt), pw = Math.min(430, innerWidth*0.46);
+  camera.position.x = lerp(camera.position.x, x, k); camera.position.z = lerp(camera.position.z, z, k); camera.position.y = lerp(camera.position.y, Math.max(w.y + (w.koerper ? 2.6 : 4.6), terrainH(x, z) + 1), k); if(Math.abs(camera.fov - 50) > 0.05){ camera.fov = lerp(camera.fov, 50, k); }
+  camera.setViewOffset(innerWidth, innerHeight, pw/2, 0, innerWidth, innerHeight); camera.lookAt(w.x, ty, w.z); sun.position.set(w.x, w.y, w.z).addScaledVector(SUN_DIR, 80); sun.target.position.set(w.x, w.y, w.z); camera.updateMatrixWorld(); const v = new THREE.Vector3(w.x, ty, w.z).applyMatrix4(camera.matrixWorldInverse); SEE.value.set(v.x, v.y, v.z, w.koerper ? 1.6 : 3.6); if(player.ch) player.ch.root.visible = false; }
+/* ----- Atlas der Mathematik ----- */
+const A_W = 1000, A_H = 720, A_TOP = ['m1a', 'm1b', 'm1c', 'm1d', 'm2a', 'm2b', 'm2c', 'm3a', 'm3b', 'm3c', 'm3d']; let aSel = null; const aPos = {};
+(() => { const cx = A_W/2, cy = A_H/2; A_TOP.forEach((id, i) => { const a = (i + 0.5)/11*6.283 - Math.PI*0.86; aPos[id] = [cx + Math.cos(a)*228, cy + Math.sin(a)*165]; }); WUNDER.forEach((w, k) => { const b = (k + 0.4)/18*6.283 - Math.PI*0.86; aPos[w.id] = [cx + Math.cos(b)*420, cy + Math.sin(b)*300]; }); })();
+const topicOf = id => TOPIC_NAME[ORT_ID[id].gen];
+function openAtlas(w){ if(state !== 'world') return; stopWalk(); state = 'atlas'; aSel = w?.id || null; sfx.click(); coach('atlas'); renderAtlas(); $('#atlas').classList.remove('hidden'); $('#prompt').classList.add('hidden'); $('#tact').classList.add('hidden'); }
+function closeAtlas(){ $('#atlas').classList.add('hidden'); if(state === 'atlas') state = 'world'; }
+function renderAtlas(){
+  const nW = WUNDER.filter(wSeen).length, nK = KOERPER.filter(wSeen).length, sel = W_ID[aSel], line = (a, b, c, w, extra='') => `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${c}" stroke-width="${w}" ${extra}/>`, C = [A_W/2, A_H/2]; let s = '';
+  for(const [a, b, t] of FAEDEN){ const on = aSel === a || aSel === b, p = aPos[a], q = aPos[b], both = wSeen(W_ID[a]) && wSeen(W_ID[b]), mx = (p[0] + q[0])/2*0.75 + C[0]*0.25, my = (p[1] + q[1])/2*0.75 + C[1]*0.25; s += `<path d="M${p[0]} ${p[1]} Q${mx} ${my} ${q[0]} ${q[1]}" fill="none" stroke="${on ? '#ffe08a' : both ? '#9fd8ff' : '#7f88b0'}" stroke-width="${on ? 3 : 1.5}" opacity="${on ? 1 : aSel ? 0.12 : both ? 0.6 : 0.25}" stroke-dasharray="${on ? '' : '5 6'}"/>`; }
+  for(const id of A_TOP){ const col = CASTLES[id.slice(0, 2)].col; s += line(C, aPos[id], col, 2.5, 'opacity=".55"'); for(const w of WUNDER) if(w.ort === id) s += line(aPos[id], aPos[w.id], col, 2, 'opacity=".45"'); }
+  s += `<circle cx="${C[0]}" cy="${C[1]}" r="62" fill="#1b2140" stroke="#e9cf94" stroke-width="3"/><text x="${C[0]}" y="${C[1] - 6}" class="aM">Mathematik</text><text x="${C[0]}" y="${C[1] + 20}" class="aS">${nW + nK} von ${WALL.length}</text>`;
+  for(const id of A_TOP){ const p = aPos[id], c = CASTLES[id.slice(0, 2)], pr = levelProgress(ORT_ID[id]), n = topicOf(id).split(' & '); s += `<g data-o="${id}" class="aN"><rect x="${p[0] - 60}" y="${p[1] - 24}" width="120" height="48" rx="12" fill="#161b34" stroke="${aSel === id ? '#fff' : c.col}" stroke-width="2.5"/>${n.map((t, i) => `<text x="${p[0]}" y="${p[1] + (n.length > 1 ? i*17 - 3 : 5)}" class="aT">${t}${i < n.length - 1 ? ' &' : ''}</text>`).join('')}</g>`; }
+  for(const w of WUNDER){ const p = aPos[w.id], z = wSeen(w), c = CASTLES[w.ort.slice(0, 2)].col, nm = w.name.replace('Satz des ', '').replace('Die fünf platonischen Körper', 'Platonische Körper').replace(' auf dem Schachbrett', '').replace(' im Dreieck', '').replace(' des Obelisken', '').replace('Sieb des ', '').replace(' der Gleichungen', '').replace(' der Kreiszahl', ' von π').replace(' und Zylinder', ' : Zylinder'); s += `<g data-w="${w.id}" class="aN"><circle cx="${p[0]}" cy="${p[1]}" r="27" fill="${z ? c : '#262c4a'}" fill-opacity="${z ? 0.9 : 1}" stroke="${aSel === w.id ? '#fff' : z > 1 ? '#ffe08a' : c}" stroke-width="${aSel === w.id || z > 1 ? 4 : 2}"/><text x="${p[0]}" y="${p[1] + 9}" font-size="25" text-anchor="middle" opacity="${z ? 1 : 0.55}">${z ? w.icon : '?'}</text><text x="${p[0]}" y="${p[1] + 44}" class="aT" opacity="${z ? 1 : 0.7}">${nm}</text></g>`; }
+  let d; if(sel){ const z = wSeen(sel), nb = FAEDEN.filter(f => f[0] === sel.id || f[1] === sel.id); d = `<h3>${sel.icon} ${sel.name}</h3><div class="wLaw">${sel.gesetz}</div>${z ? `<p>${sel.txt}</p>` : '<p>Noch nicht entdeckt. Geh hin und probier es aus!</p>'}${nb.length ? `<div class="wNb"><b>Hängt zusammen mit</b>${nb.map(f => { const o = W_ID[f[0] === sel.id ? f[1] : f[0]]; return `<button data-w="${o.id}">${o.name}<i> ${f[2]}</i></button>`; }).join('')}</div>` : ''}<p class="hint">${sel.lp}</p><button class="btn" data-go="${sel.id}">${z ? 'Hinreisen ▶' : '🧭 Als Ziel wählen'}</button>`; }
+  else if(ORT_ID[aSel]){ const o = ORT_ID[aSel], pr = PLACES.reduce((q, x) => { for(const l of x.levels) if((l.parent || l).id === o.id || l.gen === o.gen){ q[1]++; if(lvlState(l).stars) q[0]++; } return q; }, [0, 0]); d = `<h3>${topicOf(aSel)}</h3><p>${CASTLES[o.castle].icon} ${CASTLES[o.castle].lp}<br>${pr[0]} von ${pr[1]} Leveln geschafft</p><button class="btn sec" data-th="${aSel}">📖 Theorie</button> <button class="btn" data-lv="${aSel}">⚔️ Zu den Leveln</button>`; }
+  else d = `<h3>Überblick</h3><p>In der Mitte die Mathematik, darum herum ihre Themen und aussen die Wunder, die du auf der Insel findest. Gestrichelte Fäden zeigen, wo dieselbe Idee dahintersteckt.</p><p><b>${nW}/${WUNDER.length}</b> Wunder · <b>${nK}/${KOERPER.length}</b> Körper entdeckt</p><p class="hint">Tippe auf ein Feld.</p>`;
+  $('#atlas').innerHTML = `<div class="gHd"><h1>🌌 Atlas der Mathematik</h1><button class="btn sec" data-x="1">Schliessen</button></div><div class="aBox"><svg viewBox="0 0 ${A_W} ${A_H}">${s}</svg><aside>${d}<div class="aK"><b>Körpersammlung</b><div>${KOERPER.map(k => `<button data-w="${k.id}" class="${wSeen(k) > 1 ? 'ok' : wSeen(k) ? 'da' : ''} ${aSel === k.id ? 'on' : ''}">${k.name}</button>`).join('')}</div></div></aside></div>`; }
+$('#atlas').addEventListener('click', e => { const b = e.target.closest('[data-w],[data-o],[data-x],[data-go],[data-th],[data-lv]'); if(!b) return; const q = b.dataset; sfx.click();
+  if(q.x) closeAtlas(); else if(q.w || q.o){ aSel = q.w || q.o; renderAtlas(); } else if(q.th){ closeAtlas(); bOrt = q.th; openTheorie(); } else if(q.lv){ closeAtlas(); goPlace(q.lv); }
+  else if(q.go){ const w = W_ID[q.go]; closeAtlas(); if(wSeen(w)) reiseWunder(w); else { save.ziel = 'w_' + w.id; persist(); updateCompass(); toast('🧭 ' + w.name, 'Folge dem Pfeil oben.'); } } });
+function reiseWunder(w){ if(player.fly) dismount(); stopWalk(); const d = w.koerper ? 3 : 5, x = w.x + Math.sin(w.ry)*d, z = w.z + Math.cos(w.ry)*d; Object.assign(player, { x, z, y:terrainH(x, z) + 0.1, vx:0, vz:0, vy:0, onPlat:null, grounded:true, yaw:w.ry + Math.PI }); camYaw = w.ry; camDistNow = camDist; magicBurst(x, player.y, z); }
+
 /* ---------- Hintergrundmusik: leise, live erzeugt (keine Dateien nötig) ---------- */
 const MUS = { g:null, rev:null, mood:'', next:0, bar:0, seed:0 };
 const MOODS = {   // Akkorde als Halbtöne über A2 (110 Hz); Skala für die Melodie
@@ -9821,7 +10040,7 @@ function autoQuality(raw){
 }
 function frame(){
   const raw = (now() - last)/1000, dt = Math.min(0.05, raw); last = now(); T += dt; countTime(raw); if(state === 'prog' && thumbJobs.length) runThumb(); if(state === 'prog' || state === 'teach' || state === 'theorie') return; if(state === 'world') autoQuality(raw);
-  updateSprites(dt);
+  SEE.value.w = 0; updateSprites(dt);
   if(state === 'battle' || state === 'result' || state === 'escape'){
     updateArena(dt, T);
     // Aufgabenfeld verdeckt unten das Bild: Kampf in den freien Bereich darüber schieben
@@ -9842,7 +10061,7 @@ function frame(){
     renderer.render(studio.scene, camera); return;
   }
   // Welt (auch hinter dem Titelbild)
-  updateWater(T);
+  updateWater(T); if(state !== 'title') updateWunder(dt);
   updateBirds(dt, T); updateGrass(state === 'title' ? SITE.m1.x + 26 : player.x, state === 'title' ? SITE.m1.z + 30 : player.z, T);
   for(const c of anim.crystals){ c.rotation.y += dt*(c.userData.spin || 0.2); if(c.userData.baseY) c.position.y = c.userData.baseY + Math.sin(T*1.2)*0.6; }
   for(const r of anim.runes){ const u = r.userData; u.a += u.sp*dt; r.position.set(SITE.m1.x + Math.cos(u.a)*u.r, M1_TOP + u.h + Math.sin(T + u.a*3)*0.5, SITE.m1.z + Math.sin(u.a)*u.r); }
@@ -9861,10 +10080,11 @@ function frame(){
   if(campLight){ campLight.intensity = 26 + Math.sin(T*13)*4 + Math.sin(T*7.3)*3;
     if(Math.random() < dt*30) puff(world, { p:new THREE.Vector3(SITE.village.x + rand(-0.3, 0.3), 3, SITE.village.z + rand(-0.3, 0.3)), v:new THREE.Vector3(rand(-0.2, 0.2), rand(1.2, 2.2), rand(-0.2, 0.2)), size:rand(0.35, 0.6), grow:-0.5, life:rand(0.5, 0.9), col:pick([0xffb347, 0xff7a2a, 0xffd36b]), add:true }); }
   if(state === 'world'){
-    updatePlayer(dt); updateSpots(dt); updateWorldCamera(dt); updateInteraction();
+    updatePlayer(dt); updateSpots(dt); updateHop(dt); updateWorldCamera(dt); updateInteraction();
     hudT -= dt; if(hudT <= 0){ hudT = 0.1; updateCompass(); drawMapCanvas($('#mini'), true); }
     if(!save.climbed && player.y > M1_TOP - 0.5 && dist2(player.x, player.z, SITE.m1) < 22){ save.climbed = true; persist(); }
-  } else if(state === 'map' || state === 'settings' || state === 'levels'){
+  } else if(state === 'wunder') wunderCam(dt);
+  else if(state === 'map' || state === 'settings' || state === 'levels' || state === 'atlas'){
     updateWorldCamera(dt);
   } else if(state === 'title'){
     const a = T*0.05; camera.position.set(SITE.m1.x + 20 + Math.sin(a)*60, 34, SITE.m1.z + 40 + Math.cos(a)*50); camera.lookAt(SITE.m1.x + 10, 12, SITE.m1.z + 10);
@@ -9880,14 +10100,14 @@ player.yaw = Math.atan2(SITE.m1.x - SPAWN.x, SITE.m1.z - SPAWN.z); camYaw = play
 renderer.setAnimationLoop(frame);
 loadAll((d, n) => { $('#loadTxt').textContent = `Lade Figuren … ${Math.round(d/n*100)} %`; }).then(async () => {
   await loadNature();
-  buildLevels(); buildSpecial(); assignSpots(); const da = save; save ??= defaultSave(); buildSpots(); buildOrtMarkers(); save = da;
+  buildLevels(); buildSpecial(); assignSpots(); const da = save; save ??= defaultSave(); buildSpots(); buildOrtMarkers(); initWunder(); save = da;
   $('#loadTxt').textContent = ''; const bp = $('#bPlay'); bp.disabled = false; $('#bTeach').disabled = false; if(/[?&]lehrer/.test(location.search)) openTeach(); navigator.storage?.persist?.(); bp.textContent = save?.name ? 'Weiterspielen' : 'Spielen';
   if(save?.name) $('#bNew').classList.remove('hidden');
 }).catch(err => {
   console.error(err);
   $('#loadTxt').textContent = location.protocol === 'file:' ? 'Bitte über den lokalen Server öffnen (nicht per Doppelklick).' : 'Fehler beim Laden: ' + err.message;
 });
-window.__m = { FX, SPOTS, PLACES, ZP, MUS, musicTick, get ac(){ return ac; }, toggleFly, reveal, openSpot, isFound, hereLevels, placeOf, duelRoll, duelShield, duelUlt, FIRES, RUNES3, WISPS, TRUHEN, RINGS, keys, sfx, goPlace, get camYaw(){ return camYaw; }, get nearIt(){ return nearIt; }, helpTo, renderFx, WEAR, WEAR_COLORS, EXTRAS, wearGeo, wearOf, migrateLook, thumbs, get draftLook(){ return draftLook; }, set draftLook(v){ draftLook = v; }, rebuildStudio, play, THEORIE, bspFor, bOrte, openTheorie, renderQr, goHome, faceGeo, FACE_KEYS, FACE_PRESETS, BIB, OWN, frame, sun, studio, SKINS, encodeProg, decodeProg, takeScan, catalog, QR, reviewPool, entryTask, levelTask, starsFor, tapWalk, findPath, get walk(){ return walk; }, get TD(){ return TD; }, openTeach, KNOBEL, knobel, tierTask, nextTask, needsCalc, isHeavy, plain, diffOf, TRAINING, SHADOW, PERF, GRASS, renderer, set camPitch(v){ camPitch = v; }, set camYaw(v){ camYaw = v; }, ORT_ID, openLevels, levelProgress, visLevels, nextLevel, startLevel, MD_EX, MD_MAP, fromMD, mdUsable, mdTask, FLORA, natGltf, upgradeFlora, makeGolem, buildCharacter, world, colliders, polarC, get rinfo(){ return FX.on ? FX.info : renderer.info.render; }, shot(px, py, pz, lx, ly, lz){ state = 'shot'; camera.position.set(px, py, pz); camera.lookAt(lx, ly, lz); sun.position.set(lx, 5, lz).addScaledVector(SUN_DIR, 90); sun.target.position.set(lx, 5, lz); }, startEscape, ESC_GEN, get Eq(){ return E; }, checkAnswer, answerMode, get Bq(){ return B; }, studio, itemGltf, arena, travelTo, openMap, closeMap, CASTLES, ortPos, currentGoal, get save(){ return save; }, player, ORTE, startBattle, get B(){ return B; }, get state(){ return state; }, GEN, platforms, terrainH, parcoursStart, SITE, M1_TOP, polar1, phiV, interact, openEditor, closeEditor, camera };
+window.__m = { WUNDER, KOERPER, WALL, HOPS, nextHop, cycleView, openWunder, closeWunder, openAtlas, closeAtlas, reiseWunder, updateWunder, SEE, get camDist(){ return camDist; }, get camPitch(){ return camPitch; }, FX, SPOTS, PLACES, ZP, MUS, musicTick, get ac(){ return ac; }, toggleFly, reveal, openSpot, isFound, hereLevels, placeOf, duelRoll, duelShield, duelUlt, FIRES, RUNES3, WISPS, TRUHEN, RINGS, keys, sfx, goPlace, get camYaw(){ return camYaw; }, get nearIt(){ return nearIt; }, helpTo, renderFx, WEAR, WEAR_COLORS, EXTRAS, wearGeo, wearOf, migrateLook, thumbs, get draftLook(){ return draftLook; }, set draftLook(v){ draftLook = v; }, rebuildStudio, play, THEORIE, bspFor, bOrte, openTheorie, renderQr, goHome, faceGeo, FACE_KEYS, FACE_PRESETS, BIB, OWN, frame, sun, studio, SKINS, encodeProg, decodeProg, takeScan, catalog, QR, reviewPool, entryTask, levelTask, starsFor, tapWalk, findPath, get walk(){ return walk; }, get TD(){ return TD; }, openTeach, KNOBEL, knobel, tierTask, nextTask, needsCalc, isHeavy, plain, diffOf, TRAINING, SHADOW, PERF, GRASS, renderer, set camPitch(v){ camPitch = v; }, set camYaw(v){ camYaw = v; }, ORT_ID, openLevels, levelProgress, visLevels, nextLevel, startLevel, MD_EX, MD_MAP, fromMD, mdUsable, mdTask, FLORA, natGltf, upgradeFlora, makeGolem, buildCharacter, world, colliders, polarC, get rinfo(){ return FX.on ? FX.info : renderer.info.render; }, shot(px, py, pz, lx, ly, lz){ state = 'shot'; camera.position.set(px, py, pz); camera.lookAt(lx, ly, lz); sun.position.set(lx, 5, lz).addScaledVector(SUN_DIR, 90); sun.target.position.set(lx, 5, lz); }, startEscape, ESC_GEN, get Eq(){ return E; }, checkAnswer, answerMode, get Bq(){ return B; }, studio, itemGltf, arena, travelTo, openMap, closeMap, CASTLES, ortPos, currentGoal, get save(){ return save; }, player, ORTE, startBattle, get B(){ return B; }, get state(){ return state; }, GEN, platforms, terrainH, parcoursStart, SITE, M1_TOP, polar1, phiV, interact, openEditor, closeEditor, camera };
 </script>
 </body>
 </html>
