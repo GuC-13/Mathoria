@@ -84,7 +84,7 @@ button{font:inherit;cursor:pointer}
 #quest{pointer-events:auto;cursor:pointer}#questGo{background:var(--gold);color:var(--ink);border-radius:9px;padding:6px 10px;white-space:nowrap;font-size:13px}#prompt{pointer-events:auto;cursor:pointer}
 #quest.pulse{animation:qp 1.1s infinite}@keyframes qp{50%{box-shadow:0 0 0 7px rgba(255,207,90,.45)}}
 #coach{position:absolute;left:50%;bottom:8%;transform:translateX(-50%);background:#fff;color:var(--ink);font-weight:800;font-size:19px;padding:12px 20px;border-radius:16px;box-shadow:0 8px 24px #0007;max-width:56vw;text-align:center}
-#lvStufe{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:4px 0 10px}#lvStufe button{border:2px solid #ffffff2a;border-radius:12px;background:#ffffff10;color:#fff;padding:9px 6px;font-weight:800;font-size:16px}
+#lvStufe{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:4px 0 10px}#lvStufe.zwei{grid-template-columns:1fr 1fr}#lvStufe button{border:2px solid #ffffff2a;border-radius:12px;background:#ffffff10;color:#fff;padding:9px 6px;font-weight:800;font-size:16px}
 #lvStufe button.on{border-color:var(--gold);background:#ffcf5a2b}#lvStufe small{display:block;font-weight:600;font-size:11.5px;opacity:.75;margin-top:2px;line-height:1.25}
 .df{letter-spacing:.5px;white-space:nowrap}.df i{opacity:.25;font-style:normal}.qrev.pow{color:#ffb36b;font-weight:900;font-size:16px}
 .card .th{display:block;width:100%;height:92px;object-fit:contain;margin:-4px 0 2px;border-radius:8px}
@@ -247,7 +247,7 @@ h3{font-size:15px;margin:12px 0 8px;color:#cfd6ff}
 @media (max-width:820px){#map{flex-direction:column;justify-content:flex-start} #mapCanvas{width:min(42vh,88vw);height:min(42vh,88vw)} #mapSide{width:min(560px,94vw);max-height:46vh}
   #mini{width:110px;height:110px} #sideBtns{right:130px} #miniHint{top:182px;width:110px}}
 #settings{position:fixed;inset:0;display:grid;place-items:center;background:rgba(5,8,20,.5)}
-#setCard{width:min(440px,92vw);padding:20px 22px}
+#setCard{width:min(440px,92vw);padding:20px 22px;max-height:calc(100dvh - 24px);overflow-y:auto}
 #setCard h2{color:var(--gold);font-size:22px;margin-bottom:10px}
 .setRow{margin:14px 0}.setRow label{display:flex;justify-content:space-between;font-weight:700;margin-bottom:6px}
 .setRow input[type=range]{width:100%;accent-color:#ffcf5a;height:28px}
@@ -307,10 +307,10 @@ kbd{font:700 12px system-ui;background:#f4efe2;color:#1b1d28;border-radius:5px;p
 .row2 small{display:block;font-size:11px;opacity:.7;font-weight:600}.row2.ziel{outline:1.5px solid var(--gold);border-radius:8px}
 .tbtn.sm{width:58px;height:58px;font-size:24px}.tbtn.on{background:rgba(233,207,148,.75)}#tdown{display:none;right:30px;bottom:130px}#touch.fly #tdown{display:block;bottom:40px}#touch.fly #tjump{bottom:130px}#trun{right:122px;bottom:36px}#tfly{right:36px;bottom:222px}#trev{right:36px;bottom:290px}#touch:not(.fly) #tfly{bottom:134px}#touch:not(.fly) #trev{bottom:202px}#tact{right:190px;bottom:34px}#touch.kampf .tbtn{display:none}
 #dPow,#dWarn,#dLearn,#dBtns{display:none}#battle.duel #dPow{display:block;position:absolute;left:16px;top:60px;width:190px;height:16px;border-radius:9px;background:#0009;border:1px solid #fff4;overflow:hidden}#dPow i{display:block;height:100%;width:0;background:linear-gradient(90deg,#3c7bd6,#9fd8ff);transition:width .3s}#dPow span{position:absolute;inset:0;font-size:11px;font-weight:800;line-height:15px;text-align:center;text-shadow:0 1px 2px #000}#dPow.full{box-shadow:0 0 16px #7fc8ff}
-#battle.duel #dWarn.y,#battle.duel #dWarn.r{display:block;position:absolute;left:50%;top:22%;transform:translateX(-50%);font-size:24px;font-weight:900;padding:6px 18px;border-radius:12px;background:#000a}#resList .nochmal{background:#ffffff14;border-radius:10px;padding:8px 12px;margin:4px 0}#dWarn small{display:block;font-size:14px;color:#fff;text-align:center}#dWarn.y{color:#ffd23a}#dWarn.r{color:#ff6b5e}
+#battle.duel #dWarn.y,#battle.duel #dWarn.r{display:block;position:absolute;left:50%;top:22%;transform:translateX(-50%);font-size:24px;font-weight:900;padding:6px 18px;border-radius:12px;background:#000a}#resList sup{font-size:.7em;line-height:0}#resList .nochmal{background:#ffffff14;border-radius:10px;padding:8px 12px;margin:4px 0}#dWarn small{display:block;font-size:14px;color:#fff;text-align:center}#dWarn.y{color:#ffd23a}#dWarn.r{color:#ff6b5e}
 #battle.duel #dLearn:not(.hidden){display:block;position:absolute;left:16px;top:88px;font-size:12.5px;line-height:2.05;text-shadow:0 1px 4px #000;opacity:.9}#dLearn i{display:inline-block;width:11px;height:11px;border-radius:50%;vertical-align:-1px}#dLearn i.y{background:#ffd23a}#dLearn i.r{background:#ff3b30}
 #qbox.duel{width:min(600px,64vw);padding:10px 14px;background:rgba(17,18,26,.8)}#qbox.duel #qtext{font-size:clamp(19px,2.7vw,30px);margin-bottom:8px}#qbox.duel #qtext.long{font-size:clamp(16px,2vw,20px)}#qbox.duel #qans{font-size:clamp(22px,2.6vw,30px);padding:4px 16px}#qbox.duel #qopts button{padding:10px 6px;font-size:clamp(17px,2.2vw,25px)}
-.tc #battle.duel #dBtns{display:block}#dBtns .tbtn{pointer-events:auto}#dRoll{right:18px;bottom:24px}#dShield{right:18px;bottom:112px}#dRun{right:28px;bottom:200px}#dUlt{right:18px;bottom:268px;opacity:.45}#dUlt.full{opacity:1;box-shadow:0 0 20px #7fc8ff}.tc #qbox.duel{width:min(600px,calc(100vw - 370px))}.tc #qbox.duel.pad{grid-template-columns:1fr minmax(210px,250px)}.tc #qbox.duel #qpad button{padding:9px 0;font-size:21px}
+.tc #battle.duel #dBtns{display:block}#battle.ruhig #dShield,#battle.ruhig #dRoll{display:none}#dBtns .tbtn{pointer-events:auto}#dRoll{right:18px;bottom:24px}#dShield{right:18px;bottom:112px}#dRun{right:28px;bottom:200px}#dUlt{right:18px;bottom:268px;opacity:.45}#dUlt.full{opacity:1;box-shadow:0 0 20px #7fc8ff}.tc #qbox.duel{width:min(600px,calc(100vw - 370px))}.tc #qbox.duel.pad{grid-template-columns:1fr minmax(210px,250px)}.tc #qbox.duel #qpad button{padding:9px 0;font-size:21px}
 </style>
 <script type="importmap">
 { "imports": { "three": "./lib/three/build/three.module.js", "three/addons/": "./lib/three/addons/" } }
@@ -421,7 +421,8 @@ kbd{font:700 12px system-ui;background:#f4efe2;color:#1b1d28;border-radius:5px;p
     <div class="setRow"><label>Lauftempo <span id="setSpeedVal"></span></label><input type="range" id="setSpeed" min="60" max="160" step="10"></div>
     <div class="setRow"><label>Kamera-Abstand <span id="setCamVal"></span></label><input type="range" id="setCam" min="4" max="20" step="1"></div>
     <div class="setRow"><label>Laufen mit</label><div class="opts" id="setPf"><button data-v="laufen">← ↑ ↓ → (WASD schaut)</button><button data-v="wasd">W A S D (Pfeile schauen)</button></div></div>
-    <p class="hint">Zeit und Schwierigkeit sind in allen Leveln gleich, damit Sterne vergleichbar sind. Auf dem 🎯 Übungsplatz wählst du die Stufe selbst und übst ohne Zeit.</p>
+    <div class="setRow"><label>Kampf</label><div class="opts" id="setKampf"><button data-v="normal">⚔️ Normal</button><button data-v="ruhig">🌿 Ruhig</button></div><p class="hint" style="margin-top:6px" id="setKampfTxt"></p></div>
+    <p class="hint">Die Aufgaben sind in beiden Kampfarten gleich schwierig. Auf dem 🎯 Übungsplatz wählst du die Stufe selbst und übst ohne Zeit.</p>
     <div class="setRow"><label>Ton</label><div class="opts" id="setSound"><button data-v="1">🔊 An</button><button data-v="0">🔇 Aus</button></div></div>
     <div class="setRow"><label>Hintergrundmusik</label><div class="opts" id="setMus"><button data-v="aus">Aus</button><button data-v="leise">🎵 Leise</button><button data-v="normal">🎶 Normal</button></div></div>
     <div class="setRow"><label>Grafik</label><div class="opts" id="setGfx"><button data-v="hoch">Schön</button><button data-v="tief">Schnell (ältere iPads)</button></div><p class="hint" style="margin-top:6px">«Schnell» gilt nach dem nächsten Neuladen.</p></div>
@@ -432,7 +433,7 @@ kbd{font:700 12px system-ui;background:#f4efe2;color:#1b1d28;border-radius:5px;p
 <div id="biblio" class="gm hidden"></div>
 <div id="teach" class="rep hidden"></div>
 <div id="scan" class="hidden"><div class="bx"><video id="scanV" playsinline muted></video><div id="scanMsg"></div><button class="btn" id="scanX">Fertig</button></div></div>
-<div id="ver">Prototyp <span id="appVersionLabel">v2026-12-29.5</span> · Figuren &amp; Natur: Quaternius, Ausrüstung: KayKit (CC0)</div>
+<div id="ver">Prototyp <span id="appVersionLabel">v2026-12-29.6</span> · Figuren &amp; Natur: Quaternius, Ausrüstung: KayKit (CC0)</div>
 
 <script type="module">
 import * as THREE from 'three';
@@ -557,7 +558,7 @@ const xpNeed = lv => 60 + lv*15;
 const newUid = () => Array.from({ length:6 }, () => 'abcdefghijkmnpqrstuvwxyz23456789'[Math.floor(Math.random()*32)]).join('');   // Zufallskennung, damit gleiche Spielnamen nicht verwechselt werden
 function defaultSave(){
   return { uid:newUid(), kl:'', name:'', look:defaultLook(), level:1, xp:0, coins:0, items:{ tipp:2, herz:0 }, owned:[], orte:{}, titles:[], title:'Neuling', stats:{ answers:0, correct:0 },
-    v:3, settings:{ speed:100, cam:8, sound:true, musik:'leise', gfx:'hoch', jahr:'3', uebung:'leicht' } };
+    v:3, settings:{ speed:100, cam:8, sound:true, musik:'leise', gfx:'hoch', jahr:'3', uebung:'leicht', kampf:'normal' } };
 }
 function defaultLook(){
   return { body:'m', skin:0, hair:'Hair_SimpleParted', hairCol:'#3e2617', beard:false, wear:defaultWear(),
@@ -7520,7 +7521,7 @@ function openLevels(o){
   $('#lvTitle').textContent = o.name;
   $('#lvSub').innerHTML = o.special && !o.spot ? o.desc : `${CASTLES[o.castle].icon} ${CASTLES[o.castle].name} · <b>${pr.done}/${pr.total}</b> Level geschafft · <b style="color:#ffcf5a">${pr.stars}/${pr.total*5} ★</b>`;
   const stg = save.settings.uebung || 'leicht';
-  let h = o !== TRAINING ? '' : `<div id="lvStufe">${Object.entries(STUFEN).map(([k, q]) => `<button data-st="${k}" class="${stg === k ? 'on' : ''}">${q.icon} ${q.name}<small>${q.txt}</small></button>`).join('')}</div>`, lastJ = -1;
+  let h = o !== TRAINING ? (hereLevels(o).every(l => l.kind === 'escape') ? '' : `<div id="lvStufe" class="zwei">${[['normal', '⚔️ Normal'], ['ruhig', '🌿 Ruhig']].map(([k, n]) => `<button data-km="${k}" class="${save.settings.kampf === k ? 'on' : ''}">${n}<small>${KAMPF_TXT[k]}</small></button>`).join('')}</div>`) : `<div id="lvStufe">${Object.entries(STUFEN).map(([k, q]) => `<button data-st="${k}" class="${stg === k ? 'on' : ''}">${q.icon} ${q.name}<small>${q.txt}</small></button>`).join('')}</div>`, lastJ = -1;
   hereLevels(o).forEach((l, i) => {
     const st = lvlState(l), unl = levelUnlocked(l), kind = l.kind || 'golem', j = l.jahr || 0;
     if(l.boss) h += '<div class="lvh">Endgegner</div>'; else if(i > 0 && j !== lastJ && !o.special) h += `<div class="lvh">${JAHR_TXT[j]}</div>`; lastJ = i === 0 ? -1 : j;
@@ -8738,7 +8739,7 @@ function updateDefend(M0, dt, t){
   const v = defendSpeed()*(b?.q?.slow ? 0.42 : 1);   // bei Rechenaufgaben mit Papier laufen die Gegner langsamer
   M0.foes.slice().forEach((F, i) => {
     if(F.rise < 1){ F.rise = Math.min(1, F.rise + dt*1.3); F.g.position.y = -2.6*(1 - sstep(0, 1, F.rise)); }
-    else if(live && !F.action) F.baseX -= v*dt;
+    else if(live && !F.action && !(b.ruhig && F.baseX <= 3.6 + i*1.9)) F.baseX -= v*(b.ruhig ? 3 : 1)*dt;   // ruhiger Modus: die Gegner warten vor dem Tor
     if(live && F.push > 0){ const q = Math.min(F.push, 7*dt); F.push -= q; F.baseX -= q; }
     if(F.wisp) updateWisp(F, dt); else { updateGolem(F, dt, t + i*1.3); F.g.position.z = F.z; }
     if(live && F.baseX < M0.gateX){   // Gegner erreicht das Tor
@@ -8783,7 +8784,7 @@ async function defendLoop(b){
     if(ok){ const d1 = 1; queueAction(b, () => shootFoes(b, d1));
       if(b.streak >= 3){ b.streak = 0; const sp = await runQTE(b, 'special'); if(gone()) return; if(sp){ b.specials++; queueAction(b, () => shootFoes(b, 1)); } } }
     else { const M0 = arena.mode, F = M0?.foes.filter(x => !x.dead).sort((a, c) => a.baseX - c.baseX)[0];   // Fehler: der vorderste Gegner springt vor, blindes Raten verliert
-      if(F){ F.push = (F.push || 0) + 2.8; floatText(arena.scene, new THREE.Vector3(F.g.position.x, 3, F.z), 'Kommt näher!', '#ffb199', 28); } }
+      if(F){ F.push = (F.push || 0) + (b.ruhig ? 3.3 : 2.8); floatText(arena.scene, new THREE.Vector3(F.g.position.x, 3, F.z), 'Kommt näher!', '#ffb199', 28); } }
   }
 }
 async function modeWin(b){
@@ -8829,7 +8830,7 @@ function tippHtml(t){ const e = MD_EX[t.id], own = t.opts ? plain(String(t.opts[
   let h = '<b>💡 Tipp</b>'; if(help) h += `<div>${mdHtml(help)}</div>`; if(bsp) h += `<div class="tbsp"><b>So geht eine ähnliche Aufgabe</b><div>${bsp.q}</div><div>${bsp.sol}</div></div>`;
   if(!help && !bsp){ const th = THEORIE()[(B.o.parent || B.o).gen] || THEORIE().rechen; h += th.slice(0, 2).map(([a, x]) => `<div><b>${a}</b>${x}</div>`).join(''); } return h; }
 function nutzeTipp(){ const b = B; if(state !== 'battle' || !b?.input || b.answered || b.waitNext || b.paused || b.tippBei === b.q || !(save.items.tipp > 0)) return;
-  save.items.tipp--; persist(); b.tippBei = b.q; b.paused = b.tippAuf = true; const t0 = now(), q = b.q; $('#qexpText').innerHTML = tippHtml(q); $('#qexpText').style.display = ''; $('#qexpText').scrollTop = 0; $('#qexpRetry').textContent = 'Die Zeit steht still.'; $('#qnext').textContent = 'Alles klar – weiter ▶'; $('#qexp').classList.remove('hidden'); sfx.special(); updateItems();
+  save.items.tipp--; persist(); b.tippBei = b.q; b.paused = b.tippAuf = true; const t0 = now(), q = b.q; $('#qexpText').innerHTML = tippHtml(q); $('#qexpText').style.display = ''; $('#qexpText').scrollTop = 0; $('#qexpRetry').textContent = b.qLimit ? 'Die Zeit steht still.' : ''; $('#qnext').textContent = 'Alles klar – weiter ▶'; $('#qexp').classList.remove('hidden'); sfx.special(); updateItems();
   b.waitNext = () => { if(now() - t0 < 400) return; b.waitNext = null; b.paused = b.tippAuf = false; b.qStart += now() - t0; $('#qexp').classList.add('hidden'); $('#qnext').textContent = 'Verstanden – weiter ▶'; updateItems(); }; }
 $('#iTipp').addEventListener('pointerdown', e => { e.preventDefault(); nutzeTipp(); }); $('#iHerz').addEventListener('pointerdown', e => { e.preventDefault(); nutzeHerz(); });
 function updateBattleUI(){ updateItems(); $('#hearts').innerHTML = heartsHTML(); $('#hpfill').style.width = (Math.max(0, B.hp)/B.maxHp*100) + '%'; }
@@ -8855,7 +8856,7 @@ async function startBattle(o){
   if(o.kind === 'bridge'){ arena.mode = buildBridge(o); arena.scene.add(arena.mode.g); arena.chX = BR.x0 - 1.2; }
   else if(o.kind === 'defend'){ arena.mode = buildDefend(o); arena.scene.add(arena.mode.g); arena.chX = -3.6; }
   themeArena(o.castle); if(arena.mode) setArenaDeco(o.kind === 'defend'), o.kind === 'defend' && (arena.ruins.visible = false, arena.crystals.forEach(c => c.visible = false));
-  B = { o, stage, ST, level:0, hp:ghp, maxHp:ghp, hearts:ST.hearts, maxHearts:ST.hearts, pendHp:ghp, pendHearts:ST.hearts, queue:Promise.resolve(), qLen:0,
+  B = { o, stage, ST, ruhig:!o.practice && save.settings.kampf === 'ruhig', level:0, hp:ghp, maxHp:ghp, hearts:ST.hearts, maxHearts:ST.hearts, pendHp:ghp, pendHearts:ST.hearts, queue:Promise.resolve(), qLen:0,
     asked:0, answered:false, tries:0, correct:0, streak:0, lostHearts:0, aborted:false, startT:now(), camShake:0, xp:0, coins:0, specials:0, dodges:0, fast:0, timeouts:0, hits:0 }; if(frei) startDuel(B);
   state = 'battle';
   $('#hud').classList.add('hidden'); $('#touch').classList.toggle('hidden', !(frei && IS_TOUCH)); $('#touch').classList.toggle('kampf', frei); $('#battle').classList.remove('hidden');
@@ -8936,7 +8937,7 @@ function askQuestion(b){
     if(b.duel && !IS_TOUCH && mode !== 'choice') $('#qhint').textContent = 'Zahl eintippen, dann Enter';
     // Zeitlimit: kurze Aufgaben wenig Zeit, Textaufgaben mehr
     const len = plain(t.q).length;
-    b.qLimit = !b.o.practice && !b.duel?.lern ? clamp((8 + len*0.22)*(t.knobel ? 3.2 : t.calc ? 2.6 : t.slow || isHeavy(t) ? 2.4 : 1), 10, 150)*1000*b.ST.time*(Object.values(save.orte).some(x => x.stars > 0) ? 1 : 1.7) : 0;   // bis zum ersten Sieg mehr Zeit
+    b.qLimit = !b.o.practice && !b.ruhig && !b.duel?.lern ? clamp((8 + len*0.22)*(t.knobel ? 3.2 : t.calc ? 2.6 : t.slow || isHeavy(t) ? 2.4 : 1), 10, 150)*1000*b.ST.time*(Object.values(save.orte).some(x => x.stars > 0) ? 1 : 1.7) : 0;   // bis zum ersten Sieg mehr Zeit
     if(t.calc || t.knobel) $('#qhint').textContent = t.calc ? '🧮 Taschenrechner erlaubt' : '✏️ Papier und Stift helfen';
     b.qStart = now();
     $('#qtimer').style.visibility = b.qLimit ? '' : 'hidden';
@@ -8962,7 +8963,7 @@ function askQuestion(b){
         if((mode !== 'choice' || t.opts.length > 2) && used < (b.qLimit ? b.qLimit*0.35 : 4000)){ b.fast++; floatText(arena.scene, new THREE.Vector3(b.duel ? b.duel.x : -1.2, 3.2, b.duel ? b.duel.z : 0), 'Blitzschnell!', '#7cf7ff', 30); }
         if(t.revenge) regainHeart(b);
       } else {
-        b.streak = 0; b.level = Math.min(0, b.level) - 1; { const f = plain(mdHtml(String(t.q))).replace(/\s*=?\s*\?\s*$/, '').trim(); if(f.length < 80) (b.falsch ??= []).push([f, plain(mode === 'choice' ? mdHtml(String(t.opts[t.ans])) : String(t.solShown || (mode === 'frac' ? mdHtml(t.val) : t.shown))), t.pics]); } sfx.wrong(); if(given == null) b.timeouts++;
+        b.streak = 0; b.level = Math.min(0, b.level) - 1; { const f = String(t.q).replace(/\s*=?\s*\?\s*$/, '').replace(/\s*=\s*$/, ''); if(plain(f).length < 90 && !/<(svg|img|table|canvas)/.test(f)) (b.falsch ??= []).push([f, mode === 'choice' ? String(t.opts[t.ans]) : String(t.solShown || (mode === 'frac' ? mdHtml(t.val) : t.shown)), t.pics]); } sfx.wrong(); if(given == null) b.timeouts++;
         if(t.id){ save.miss = save.miss || {}; save.miss[t.id] = Math.min(3, (save.miss[t.id] || 0) + 1); }
         if(t.again && !t.revenge && !b.retry) b.retry = { fn:t.again, at:b.asked + 1 };
       }
@@ -9109,13 +9110,14 @@ function showResult(b, won, ex){
   if(ex){ stars = won ? ex.stars : 0; lines = ex.lines.slice(); legend = ex.legend; tip = ex.tip; }
   else {
     const acc = b.correct/Math.max(1, b.tries);
-    const fehler = b.tries - b.correct; stars = won ? starsFor(fehler, b.hits) : 0;
+    const fehler = b.tries - b.correct; stars = won ? starsFor(fehler, b.ruhig ? 0 : b.hits) : 0;
     lines.push(`Richtig: <b>${b.correct} / ${b.tries}</b> (${Math.round(acc*100)} %)`);
-    { const F = (b.falsch || []).filter(f => !f[2]).slice(-3); if(F.length) lines.push(`<div class="nochmal"><b>Schau nochmals hin</b>${F.map(f => `<div>${esc(f[0])} → <b>${esc(f[1])}</b></div>`).join('')}</div>`); }
+    { const F = (b.falsch || []).filter(f => !f[2]).slice(-3); if(F.length) lines.push(`<div class="nochmal"><b>Schau nochmals hin</b>${F.map(f => `<div>${f[0]} → <b>${f[1]}</b></div>`).join('')}</div>`); }
     if(b.fast) lines.push(`Blitzschnell gelöst: <b>${b.fast}×</b>`); if(b.timeouts) lines.push(`Zeit abgelaufen: <b>${b.timeouts}×</b>`);
     if(b.hits) lines.push(`${o.kind === 'defend' ? 'Durchgebrochen' : 'Getroffen worden'}: <b>${b.hits}×</b>`); if(b.dodges) lines.push(`Ausgewichen oder abgewehrt: <b>${b.dodges}×</b>`); if(b.specials) lines.push(`${b.duel ? 'Urzauber' : 'Spezialangriffe'}: <b>${b.specials}×</b>`);
-    legend = 'Jeder Rechenfehler und jeder Treffer kostet einen Stern.';
+    legend = b.ruhig ? '🌿 Ruhiger Modus: Jeder Rechenfehler kostet einen Stern.' : 'Jeder Rechenfehler und jeder Treffer kostet einen Stern.';
     tip = b.tries > 3 && acc < 0.5 ? 'Tipp: Theorie und Beispiele dazu stehen in der 📖 Bibliothek im Dorf (auch über die Karte).' : b.duel && b.hits > fehler ? (IS_TOUCH ? 'Tipp: Achte auf das Zeichen über dir. Gelb: Schild 🛡️. Rot: ausweichen 💨.' : 'Tipp: Achte auf das Zeichen über dir. Gelb: Schild (Q). Rot: ausweichen (Leertaste).') : b.timeouts ? 'Tipp: Auf dem 🎯 Übungsplatz kannst du das Thema ohne Zeit üben.' : 'Tipp: Lies die Aufgabe genau und rechne in Ruhe nach.';
+    if(!b.ruhig && !o.practice && b.hits + b.timeouts > fehler - b.timeouts) tip += '<br>Zu hektisch? Im 🌿 ruhigen Modus greifen Gegner nur nach falschen Antworten an. Du findest ihn unter ⚙️.';
   }
   if(o.practice) legend = 'Auf dem Übungsplatz gibt es keine Sterne, aber Erfahrung für dein nächstes Level.';
   const newStars = Math.max(0, stars - st.stars), first = won && !o.practice && st.stars === 0;
@@ -9145,7 +9147,7 @@ function showResult(b, won, ex){
 $('#resBack').addEventListener('click', () => { sfx.click(); endBattle(); });
 $('#resNext').addEventListener('click', () => { sfx.click(); const l = resultNext; $('#result').classList.add('hidden'); if(l) startLevel(l); });
 $('#lvClose').addEventListener('click', () => { sfx.click(); closeLevels(); });
-$('#lvList').addEventListener('click', e => { const sb = e.target.closest('[data-st]'); if(sb){ save.settings.uebung = sb.dataset.st; persist(); sfx.click(); openLevels(lvOrt); return; }
+$('#lvList').addEventListener('click', e => { const km = e.target.closest('[data-km]'); if(km){ save.settings.kampf = km.dataset.km; persist(); sfx.click(); openLevels(lvOrt); return; } const sb = e.target.closest('[data-st]'); if(sb){ save.settings.uebung = sb.dataset.st; persist(); sfx.click(); openLevels(lvOrt); return; }
   const bt = e.target.closest('.lv'); if(!bt || bt.classList.contains('lock') || !lvOrt) return; const l = lvOrt.levels.find(x => x.id === bt.dataset.l); if(l){ sfx.click(); startLevel(l); } });
 $('#resAgain').addEventListener('click', () => { sfx.click(); const o = resultOrt; $('#result').classList.add('hidden'); if(o) (o.kind === 'escape' ? startEscape(o) : startBattle(o)); });
 function endBattle(){
@@ -9175,13 +9177,14 @@ function clearDuel(){ const d = arena.duel; if(!d) return; for(const F of [...d.
 function duelFoe(d, o, x, z, small){
   const col = small ? new THREE.Color(o.guard.col).offsetHSL(rand(-0.04, 0.04), 0, rand(-0.06, 0.06)).getHex() : o.guard.col, wisp = small && d.n % 3 === 1, F = wisp ? makeWisp(col) : makeGolem(small ? { col, scale:rand(0.5, 0.6) } : o.guard, o.castle, small); d.n++;
   F.pv = new THREE.Group(); F.pv.add(F.g); F.baseX = 0; F.z = 0; F.g.position.set(0, 0, 0); F.x = x; F.pz = z; F.rise = 0; F.sc = small ? 0.55 : o.guard.scale || 1; F.ph = rand(0, 6); arena.scene.add(F.pv); F.pv.position.set(x, 0, z); d.foes.push(F); return F; }
+const DLERN = $('#dLearn').innerHTML, DLERN_RUHIG = '🌿 <b>Ruhiger Modus</b><br>Der Gegner greift nur nach<br>einer falschen Antwort an.<br><kbd>R</kbd> Urzauber, wenn der Balken voll ist';
 function startDuel(b){
-  const o = b.o, small = o.kind === 'horde', d = arena.duel = b.duel = { x:0, z:7, vx:0, vz:0, yaw:Math.PI, cam:0, roll:0, rx:0, rz:0, rollCd:0, inv:0, sh:0, shT:0, shCd:0, foes:[], dying:[], marks:[], shots:[], atk:null, next:o.practice ? 1e9 : 4.5, pow:0, on:false, lern:!o.practice && !save.dw && save.level < 3 ? { wurf:2, schlag:2 } : null, n:0, left:0, end:0, stun:0, g:duelGround(o.castle) };
+  const o = b.o, small = o.kind === 'horde', d = arena.duel = b.duel = { x:0, z:7, vx:0, vz:0, yaw:Math.PI, cam:0, roll:0, rx:0, rz:0, rollCd:0, inv:0, sh:0, shT:0, shCd:0, foes:[], dying:[], marks:[], shots:[], atk:null, next:o.practice ? 1e9 : 4.5, pow:0, on:false, lern:!o.practice && !b.ruhig && !save.dw && save.level < 3 ? { wurf:2, schlag:2 } : null, n:0, left:0, end:0, stun:0, g:duelGround(o.castle) };
   arena.scene.add(d.g); setArenaDeco(false); arena.motes.forEach(m => m.visible = false); const L = arena.lights; L.hemi.intensity = 0.95; L.hemi.color.set(0xc6dcf5); L.hemi.groundColor.set(0x6a6040); L.key.intensity = 3.2; L.key.color.set(0xffdcab); L.key.position.copy(SUN_DIR).multiplyScalar(40); Object.assign(L.key.shadow.camera, { left:-20, right:20, top:20, bottom:-20, far:90 }); L.key.shadow.camera.updateProjectionMatrix(); L.rim.intensity = 0; arena.scene.fog.color.set(HORIZON); arena.scene.fog.near = 40; arena.scene.fog.far = 330; arena.scene.background = null; arena.scene.environmentIntensity = 0.28;
   d.sign = new THREE.Sprite(new THREE.SpriteMaterial({ transparent:true, depthTest:false, depthWrite:false })); d.sign.renderOrder = 20; d.sign.visible = false; arena.scene.add(d.sign);
   d.bub = new THREE.Mesh(new THREE.SphereGeometry(1.25, 32, 20), new THREE.ShaderMaterial({ transparent:true, depthWrite:false, blending:THREE.AdditiveBlending, uniforms:{ k:{ value:0 } }, vertexShader:'varying vec3 vN, vV; void main(){ vec4 w = modelViewMatrix*vec4(position, 1.0); vN = normalMatrix*normal; vV = -w.xyz; gl_Position = projectionMatrix*w; }', fragmentShader:'varying vec3 vN, vV; uniform float k; void main(){ float f = pow(1.0 - abs(dot(normalize(vN), normalize(vV))), 2.0); gl_FragColor = vec4(mix(vec3(0.35, 0.7, 1.0), vec3(1.0, 0.85, 0.4), k)*(f*1.3 + 0.08), 1.0); }' })); d.bub.visible = false; arena.scene.add(d.bub);
   if(small){ const n = Math.min(3, b.maxHp); d.left = b.maxHp - n; for(let i=0;i<n;i++) duelFoe(d, o, (i - (n - 1)/2)*4.5, -3.5 - (i % 2)*2, true); } else duelFoe(d, o, 0, -3, false);
-  arena.ch.root.rotation.y = Math.PI; $('#battle').classList.add('duel'); $('#qbox').classList.add('duel'); $('#dLearn').classList.toggle('hidden', IS_TOUCH || !!o.practice); duelUI(d); camera.position.set(6, 3, -9); arena.look = new THREE.Vector3(0, 2, -3); }
+  arena.ch.root.rotation.y = Math.PI; $('#battle').classList.add('duel'); $('#battle').classList.toggle('ruhig', b.ruhig); $('#dLearn').innerHTML = b.ruhig ? DLERN_RUHIG : DLERN; $('#qbox').classList.add('duel'); $('#dLearn').classList.toggle('hidden', IS_TOUCH || !!o.practice); duelUI(d); camera.position.set(6, 3, -9); arena.look = new THREE.Vector3(0, 2, -3); }
 const duelLive = () => { const b = B, d = arena.duel; return b && d && d.on && !b.paused && !b.ended && !b.done && !b.aborted; };
 const duelTarget = d => { let t = null, m = 1e9; for(const F of d.foes){ if(F.rise < 0.4) continue; const q = Math.hypot(F.x - d.x, F.pz - d.z); if(q < m){ m = q; t = F; } } return t || d.foes[0]; };
 function duelUI(d){ $('#dPowFill').style.width = d.pow + '%'; $('#dPow').classList.toggle('full', d.pow >= 100); $('#dUlt').classList.toggle('full', d.pow >= 100); }
@@ -9211,6 +9214,7 @@ function duelAttack(d, b){   // Gegner holt aus
   d.sign.material.map = signTex(k === 'wurf' ? 'y' : 'r'); d.sign.material.needsUpdate = true; tone(k === 'wurf' ? 700 : 330, .22, 'triangle', .1, k === 'wurf' ? 980 : 240);
   if(k === 'schlag' || k === 'sturm'){ const m = new THREE.Mesh(k === 'schlag' ? new THREE.CircleGeometry(2.7, 48) : new THREE.PlaneGeometry(2.3, 15).translate(0, -7.5, 0), new THREE.MeshBasicMaterial({ color:0xff3a20, transparent:true, opacity:0.25, depthWrite:false, side:THREE.DoubleSide })); m.rotation.order = 'YXZ'; m.rotation.x = -Math.PI/2; m.position.y = 0.05; arena.scene.add(m); d.marks.push(A.mark = { m }); A.x = d.x; A.z = d.z; }
   $('#dWarn').textContent = k === 'wurf' ? (IS_TOUCH ? '🛡️ Schild!' : 'Q  Schild!') : (IS_TOUCH ? '💨 Ausweichen!' : 'Leertaste  Ausweichen!'); $('#dWarn').className = k === 'wurf' ? 'y' : 'r'; }
+function duelRock(d, b, F){ const g = new THREE.Mesh(rockGeo(F.wisp ? 0.22 : 0.42*Math.max(0.7, F.sc), 3, 0.3), M({ color:0x6a625a, emissive:b.o.guard.col, emissiveIntensity:1.1, roughness:0.9 })); g.castShadow = true; g.position.set(F.x, 2.2*F.sc + 0.5, F.pz); arena.scene.add(g); const s = { m:g, back:false, F }; d.shots.push(s); sfx.swing(); return s; }
 function updateDuel(dt, t){
   const b = B, d = arena.duel, ch = arena.ch; if(!d) return; const live = duelLive(), L = arena.lights.rim; if(d.flashL > 0) d.flashL -= dt; else L.intensity = lerp(L.intensity, 0, damp(9, dt));
   for(const k of ['roll', 'rollCd', 'inv', 'sh', 'shCd', 'stun', 'cast', 'stag']) d[k] = Math.max(0, (d[k] || 0) - dt); d.shT += dt;
@@ -9232,17 +9236,18 @@ function updateDuel(dt, t){
   for(const F of d.dying) updateGolem(F, dt, t);
   $('#dWarn').style.visibility = live ? '' : 'hidden'; if(!live){ d.sign.visible = false; return; }
   // Angriffe: mal schneller, mal langsamer; bei langen Rechnungen seltener
-  if(!A){ if(d.stun <= 0 && (d.next -= dt) <= 0){ duelAttack(d, b); d.next = rand(4.5, 7)*(slow ? 1.9 : 1)*(b.o.guard.crown ? 0.85 : 1)*((save.duels || 0) < 3 ? 1.3 : 1); } }
+  if(!A){ if(!b.ruhig && d.stun <= 0 && (d.next -= dt) <= 0){ duelAttack(d, b); d.next = rand(4.5, 7)*(slow ? 1.9 : 1)*(b.o.guard.crown ? 0.85 : 1)*((save.duels || 0) < 3 ? 1.3 : 1); } }
   else { A.t += dt; const lk = A.k === 'wurf' ? 'wurf' : 'schlag';
     if(d.lern?.[lk] && !A.frei){ if(lk === 'wurf' ? d.sh > 0 : d.roll > 0){ d.lern[lk]--; A.t = A.T; A.frei = true; } else if(A.t > A.T*0.7){ A.t = A.T*0.7; if(!A.halt){ A.halt = true; $('#dWarn').innerHTML = (lk === 'wurf' ? (IS_TOUCH ? '🛡️ Tippe auf den Schild!' : 'Drücke Q für den Schild!') : (IS_TOUCH ? '💨 Tippe auf 💨 zum Ausweichen!' : 'Drücke die Leertaste zum Ausweichen!')) + '<small>Der Gegner wartet auf dich.</small>'; } } }
     const F = A.F, p = A.t/A.T; d.sign.visible = p < 1; d.sign.position.set(d.x, 2.45, d.z); d.sign.scale.setScalar(1.15 - 0.45*Math.min(1, p));
-    if(A.k === 'wurf'){ if(p >= 1 && !A.shot){ A.shot = true; if(!F.wisp) F.action = { type:'attack', t:0.3, dist:0.4, onHit:null, done:null }; const g = new THREE.Mesh(rockGeo(F.wisp ? 0.22 : 0.42*Math.max(0.7, F.sc), 3, 0.3), M({ color:0x6a625a, emissive:b.o.guard.col, emissiveIntensity:1.1, roughness:0.9 })); g.castShadow = true; g.position.set(F.x, 2.2*F.sc + 0.5, F.pz); arena.scene.add(g); d.shots.push({ m:g, back:false, F }); sfx.swing(); } if(p >= 1 && !d.shots.length) duelStop(d); }
+    if(A.k === 'wurf'){ if(p >= 1 && !A.shot){ A.shot = true; if(!F.wisp) F.action = { type:'attack', t:0.3, dist:0.4, onHit:null, done:null }; duelRock(d, b, F); } if(p >= 1 && !d.shots.length) duelStop(d); }
     else if(A.k === 'schlag'){ if(p < 0.45){ A.x = lerp(A.x, d.x, damp(6, dt)); A.z = lerp(A.z, d.z, damp(6, dt)); } A.mark.m.position.x = A.x; A.mark.m.position.z = A.z; A.mark.m.material.opacity = 0.16 + 0.4*p + Math.sin(t*22)*0.05; if(p > 0.72 && !A.anim){ A.anim = true; F.action = { type:'heavy', t:0.3, dist:1.6, onHit:null, done:null }; }
       if(p >= 1){ arena.shake = 0.6; noise(.5, .25, 160, .6); for(let i=0;i<26;i++){ const a = rand(0, 6.28), r = rand(0.4, 2.6); puff(arena.scene, { p:new THREE.Vector3(A.x + Math.cos(a)*r, 0.2, A.z + Math.sin(a)*r), v:new THREE.Vector3(Math.cos(a)*2, rand(1.5, 5), Math.sin(a)*2), g:9, size:rand(0.15, 0.5), life:rand(0.5, 0.9), col:pick([0x8d8172, 0x6e655a]), op:0.8 }); } const near = Math.hypot(d.x - A.x, d.z - A.z); if(near < 2.7){ if(d.inv > 0) DODGED(d); else duelHurt(b, 'Getroffen!'); } else if(near < 5.5) DODGED(d); duelStop(d); } }
     else { if(!A.dash){ if(p < 0.6){ A.a = Math.atan2(d.x - F.x, d.z - F.pz); } A.mark.m.position.set(F.x, 0.05, F.pz); A.mark.m.rotation.y = A.a + Math.PI; A.mark.m.material.opacity = 0.16 + 0.4*p; if(p >= 1){ A.dash = 0.001; A.hit = false; sfx.roar(); } }
       else { A.dash += dt; const v = 19*dt; F.x += Math.sin(A.a)*v; F.pz += Math.cos(A.a)*v; const q = Math.hypot(F.x - d.x, F.pz - d.z); if(q < 1.5 + F.sc*0.4 && !A.hit){ A.hit = true; if(d.inv > 0) DODGED(d); else duelHurt(b, 'Umgerannt!'); } if(Math.random() < 0.7) puff(arena.scene, { p:new THREE.Vector3(F.x, 0.3, F.pz), v:new THREE.Vector3(rand(-1, 1), rand(0.5, 1.5), rand(-1, 1)), size:0.6, grow:1, life:0.7, col:0x8d8172, op:0.5 }); if(A.dash > 0.72 || Math.hypot(F.x, F.pz) > DUEL_R){ if(!A.hit) DODGED(d); duelStop(d); } } } }
   for(const s of d.shots.slice()){ const tx = s.back ? s.F.x : d.x, tz = s.back ? s.F.pz : d.z, ty = s.back ? 2*s.F.sc : 1.1, P = s.m.position, dx = tx - P.x, dy = ty - P.y, dz = tz - P.z, q = Math.hypot(dx, dy, dz) || 1, st = Math.min(q, (s.back ? 20 : 11.5)*dt); P.x += dx/q*st; P.y += dy/q*st; P.z += dz/q*st; s.m.rotation.x += dt*9; s.m.rotation.z += dt*6; puff(arena.scene, { p:P.clone(), size:0.35, grow:-0.4, life:0.3, col:b.o.guard.col, add:true, op:0.6 }); const drop = () => { arena.scene.remove(s.m); d.shots = d.shots.filter(x => x !== s); };
     if(s.back){ if(q < 0.6 || !d.foes.includes(s.F)){ drop(); s.F.flash = 1; s.F.knock = 0.8; sfx.hit(); d.stun = 5; floatText(arena.scene, new THREE.Vector3(s.F.x, 3.2*s.F.sc + 0.6, s.F.pz), 'Benommen!', '#ffd76a', 28); } }
+    else if(s.treffer){ if(q < 0.6){ drop(); s.treffer(); } }   // nach falscher Antwort im ruhigen Modus
     else if(q < 1.35 && d.sh > 0){ if(d.shT < 0.5){ s.back = true; addPow(d, 26); tone(1200, .4, 'triangle', .1, 1800); arena.shake = 0.25; floatText(arena.scene, new THREE.Vector3(d.x, 2.6, d.z), 'Perfekt abgewehrt!', '#ffd76a', 28); } else { drop(); addPow(d, 10); sfx.dodge(); floatText(arena.scene, new THREE.Vector3(d.x, 2.6, d.z), 'Abgewehrt', '#8fe3ff', 24); } b.dodges++; }
     else if(q < 0.6){ drop(); if(d.inv > 0) DODGED(d); else duelHurt(b, 'Getroffen!'); } }
 }
@@ -9258,9 +9263,10 @@ async function duelLoop(b){
   while(!gone()){
     const ok = await askQuestion(b); if(gone()) return;
     if(ok){ b.pendHp--; addPow(d, 34); queueAction(b, () => duelCast(b, false)); if(b.pendHp <= 0){ b.closing = true; return finishDuel(b); } }
-    else { floatText(arena.scene, new THREE.Vector3(d.x, 2.9, d.z), 'Zauber verpufft', '#cfd3e6', 24); for(let i=0;i<14;i++) puff(arena.scene, { p:new THREE.Vector3(d.x + Math.sin(d.yaw)*0.6, 1.4, d.z + Math.cos(d.yaw)*0.6), v:new THREE.Vector3(rand(-1, 1), rand(0, 1.6), rand(-1, 1)), size:rand(0.2, 0.5), grow:0.6, life:0.7, col:0x77747f, op:0.5 }); duelHurt(b, '−❤️', true); if(gone()) return; }
+    else { floatText(arena.scene, new THREE.Vector3(d.x, 2.9, d.z), 'Zauber verpufft', '#cfd3e6', 24); for(let i=0;i<14;i++) puff(arena.scene, { p:new THREE.Vector3(d.x + Math.sin(d.yaw)*0.6, 1.4, d.z + Math.cos(d.yaw)*0.6), v:new THREE.Vector3(rand(-1, 1), rand(0, 1.6), rand(-1, 1)), size:rand(0.2, 0.5), grow:0.6, life:0.7, col:0x77747f, op:0.5 }); if(b.ruhig){ const F = duelTarget(d); if(F) await new Promise(r => { if(!F.wisp) F.action = { type:'attack', t:0.3, dist:0.4, onHit:null, done:null }; duelRock(d, b, F).treffer = r; setTimeout(r, 2500); }); if(b !== B || gone()) return; }   // ruhiger Modus: jetzt schlägt der Gegner zu
+      duelHurt(b, '−❤️', true); if(gone()) return; }
     if(await sleepB(550)) return; } }
-async function finishDuel(b){ if(b.fin) return; b.fin = true; if(b.hearts > 0) await b.queue; if(b !== B || b.aborted) return; b.ended = true; duelStop(b.duel); b.duel.shots.forEach(s => arena.scene.remove(s.m)); b.duel.shots = []; if(b.o.kind !== 'practice') save.duels = (save.duels || 0) + 1; if(b.hearts > 0 && !b.o.practice) save.dw = 1; b.hearts > 0 ? win(b) : lose(b); }
+async function finishDuel(b){ if(b.fin) return; b.fin = true; if(b.hearts > 0) await b.queue; if(b !== B || b.aborted) return; b.ended = true; duelStop(b.duel); b.duel.shots.forEach(s => arena.scene.remove(s.m)); b.duel.shots = []; if(b.o.kind !== 'practice' && !b.ruhig) save.duels = (save.duels || 0) + 1; if(b.hearts > 0 && !b.o.practice && !b.ruhig) save.dw = 1; b.hearts > 0 ? win(b) : lose(b); }
 for(const [id, f] of [['#dRoll', duelRoll], ['#dShield', duelShield], ['#dUlt', duelUlt]]) $(id).addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); f(); });
 $('#dRun').addEventListener('pointerdown', e => { e.preventDefault(); setRun(!touchRun); });
 
@@ -9638,12 +9644,14 @@ $('#bNew').addEventListener('click', () => {
   save = defaultSave(); persist(); audio(); $('#title').classList.add('hidden'); openEditor(false);
 });
 $('#bEdit').addEventListener('click', () => { sfx.click(); openEditor(false); });
+const KAMPF_TXT = { normal:'Gegner greifen laufend an, die Zeit läuft.', ruhig:'Gegner greifen nur nach falschen Antworten an, ohne Zeitlimit.' };
 function renderSettings(){
   const st = save.settings;
   $('#setSpeed').value = st.speed; $('#setSpeedVal').textContent = st.speed + ' %';
   $('#setCam').value = st.cam; $('#setCamVal').textContent = st.cam + ' m';
   [...$('#setSound').children].forEach(b => b.classList.toggle('on', (b.dataset.v === '1') === st.sound));
   [...$('#setPf').children].forEach(b => b.classList.toggle('on', b.dataset.v === (st.pfeil === 'wasd' ? 'wasd' : 'laufen')));
+  [...$('#setKampf').children].forEach(b => b.classList.toggle('on', b.dataset.v === st.kampf)); $('#setKampfTxt').textContent = KAMPF_TXT[st.kampf];
   [...$('#setMus').children].forEach(b => b.classList.toggle('on', b.dataset.v === st.musik));
   [...$('#setGfx').children].forEach(b => b.classList.toggle('on', b.dataset.v === st.gfx));
 }
@@ -9662,6 +9670,7 @@ $('#setClose').addEventListener('click', () => { sfx.click(); closeSettings(); }
 $('#setSpeed').addEventListener('input', e => { save.settings.speed = +e.target.value; renderSettings(); });
 $('#setCam').addEventListener('input', e => { save.settings.cam = +e.target.value; applySettings(); renderSettings(); });
 $('#setPf').addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return; save.settings.pfeil = b.dataset.v; persist(); tastenTxt(); renderSettings(); sfx.click(); });
+$('#setKampf').addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return; save.settings.kampf = b.dataset.v; persist(); renderSettings(); sfx.click(); });
 $('#setMus').addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return; save.settings.musik = b.dataset.v; persist(); renderSettings(); sfx.click(); musicTick(); });
 $('#setSound').addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return; save.settings.sound = b.dataset.v === '1'; applySettings(); renderSettings(); sfx.click(); });
 $('#setGfx').addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return; save.settings.gfx = b.dataset.v; renderSettings(); });
