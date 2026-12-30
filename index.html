@@ -313,7 +313,8 @@ kbd{font:700 12px system-ui;background:#f4efe2;color:#1b1d28;border-radius:5px;p
 .tc #battle.duel #dBtns{display:block}#battle.ruhig #dShield,#battle.ruhig #dRoll{display:none}#dBtns .tbtn{pointer-events:auto}#dRoll{right:18px;bottom:24px}#dShield{right:18px;bottom:112px}#dRun{right:28px;bottom:200px}#dUlt{right:18px;bottom:268px;opacity:.45}#dUlt.full{opacity:1;box-shadow:0 0 20px #7fc8ff}.tc #qbox.duel{width:min(600px,calc(100vw - 370px))}.tc #qbox.duel.pad{grid-template-columns:1fr minmax(210px,250px)}.tc #qbox.duel #qpad button{padding:9px 0;font-size:21px}
 /* Halle des Verständnisses */
 #bShare{margin-top:20px;min-height:44px;background:#0005;border:1px solid #ffffff55;color:#fff;border-radius:12px;padding:10px 18px;font-size:16px;font-weight:700;cursor:pointer}
-#share{position:fixed;inset:0;z-index:65;display:grid;place-items:center;background:rgba(5,8,20,.72);padding:12px}#share.hidden{display:none}.shC{width:min(560px,100%);max-height:100%;overflow:auto;padding:20px;text-align:center}.shC h2{color:var(--gold);font-size:26px}.shC p{margin:6px 0 12px;font-size:17px}#shQr svg{width:min(100%,62dvh,440px);display:block;margin:0 auto 12px;border-radius:12px}#shUrl{display:block;font-size:20px;word-break:break-all;user-select:text;-webkit-user-select:text}.shC .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+#pause{background:#070a18}.ohneTasten #keys,.ohneTasten #miniHint,.ohneTasten #dLearn{display:none!important}#coach button{pointer-events:auto;margin-left:12px;min-width:44px;min-height:44px;border:0;border-radius:10px;background:#0000001a;color:inherit;font:inherit;font-size:16px;cursor:pointer}#ePause{position:absolute;right:14px;top:70px;pointer-events:auto}#figL{display:grid;gap:10px;margin-top:10px}#figL>div{display:flex;gap:8px}#figL button{min-height:52px;border:1px solid #ffffff40;border-radius:12px;background:#ffffff14;color:#fff;font:inherit;font-weight:800;cursor:pointer}#figL [data-i]{flex:1;text-align:left;padding:8px 14px}#figL small{display:block;font-weight:600;opacity:.8;font-size:14px}#figL [data-w]{width:52px}
+.shO{position:fixed;inset:0;z-index:65;display:grid;place-items:center;background:rgba(5,8,20,.72);padding:12px}.shO.hidden{display:none}.shC{width:min(560px,100%);max-height:100%;overflow:auto;padding:20px;text-align:center}.shC h2{color:var(--gold);font-size:26px}.shC p{margin:6px 0 12px;font-size:17px}#shQr svg{width:min(100%,62dvh,440px);display:block;margin:0 auto 12px;border-radius:12px}#shUrl{display:block;font-size:20px;word-break:break-all;user-select:text;-webkit-user-select:text}.shC .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
 #title .btn.hal{margin-top:14px;background:linear-gradient(#d9ccff,#9a86ff);box-shadow:0 5px 0 #5a48b0,0 8px 18px rgba(0,0,0,.3)}#title .btn.hal:active{box-shadow:0 1px 0 #5a48b0}#title .btn:disabled{opacity:.55}
 @media (max-height:500px){.shC{padding:10px 14px}.shC p{display:none}#shQr svg{width:min(100%,50dvh)}#title #bShare{margin-top:8px}.shC h2{font-size:20px}#title h1{font-size:min(12vw,64px)}#title p{font-size:16px;margin:2px 0 12px}#title .btn.hal{margin-top:8px}#ver{max-width:32vw}}
 body.halle #mini,body.halle #miniHint,body.halle #bAtlas,body.halle #coach,body.halle #petHud{display:none!important}
@@ -348,12 +349,12 @@ body.halle #keys{max-width:20vw}body.halle #prompt{bottom:auto;top:62%}
   <div id="coins" class="panel" title="Was kann ich damit kaufen?" style="cursor:pointer;pointer-events:auto">🪙 <span id="coinNum">0</span></div>
   <div id="petHud" class="panel hidden"><span id="petTx"></span><b id="petPf">↑</b></div>
   <div id="quest" class="panel"><div id="compass">➤</div><div id="questTxt"></div><b id="questGo">Hinreisen ▶</b></div>
-  <div id="coach" class="hidden"></div>
+  <div id="coach" class="hidden"><span></span><button id="coachX" title="Tipps ausblenden" aria-label="Tipps ausblenden">✕</button></div>
   <div id="topbtns"><button id="bHome" title="Zur Startseite" aria-label="Zur Startseite">🏠</button><button id="bMap" title="Karte (M)">🗺️</button><button id="bProg" title="Mein Abenteuer">🏆</button><button id="bEdit" title="Figur & Ausrüstung">🧙</button><button id="bSet" title="Einstellungen">⚙️</button></div>
   <div id="prompt" class="panel hidden"></div>
   <canvas id="mini" width="300" height="300" title="Karte öffnen"></canvas><div id="miniHint">Karte: M / antippen</div>
   <div id="sideBtns"><button id="bView" title="Ansicht wechseln (V)" aria-label="Ansicht wechseln">🎥</button><button id="bAtlas" title="Atlas der Mathematik (T)" aria-label="Atlas der Mathematik">🌌</button></div>
-  <div id="keys"><kbd id="kLook">W A S D</kbd> umsehen <kbd>V</kbd> Ansicht <kbd>Mausrad</kbd> Zoom <kbd>M</kbd> Karte <kbd>T</kbd> Atlas<br><kbd id="kLauf">← ↑ ↓ →</kbd> laufen <kbd>Shift</kbd> rennen <kbd>Leertaste</kbd> springen <kbd>F</kbd> Besen <kbd>R</kbd> Enthüllen <kbd>E</kbd> Aktion</div>
+  <div id="keys"><kbd id="kLook">W A S D</kbd> umsehen <kbd>V</kbd> Ansicht <kbd>Mausrad</kbd> Zoom <kbd>M</kbd> Karte <kbd>T</kbd> Atlas <kbd>H</kbd> Hilfe ausblenden<br><kbd id="kLauf">← ↑ ↓ →</kbd> laufen <kbd>Shift</kbd> rennen <kbd>Leertaste</kbd> springen <kbd>F</kbd> Besen <kbd>R</kbd> Enthüllen <kbd>E</kbd> Aktion</div>
 </div>
 <div id="gegend"></div>
 <div id="flyHud" class="panel hidden"><b>🧹 Fliegen</b><span id="flyT"></span><button data-f="1">▲ höher <kbd id="fkU">W</kbd></button><div id="flyM"></div><button data-f="-1">▼ tiefer <kbd id="fkD">S</kbd></button><button data-f="0">Landen <kbd>F</kbd></button></div>
@@ -370,14 +371,15 @@ body.halle #keys{max-width:20vw}body.halle #prompt{bottom:auto;top:62%}
   <div>
     <h1>Mathoria</h1>
     <p>Entdecke eine Insel voller Burgen, Rätsel und verborgener Orte</p>
-    <div class="row"><button class="btn" id="bPlay" disabled>Lade Welt …</button><button class="btn sec hidden" id="bNew">Neue Figur</button></div>
+    <div class="row"><button class="btn" id="bPlay" disabled>Lade Welt …</button><button class="btn sec hidden" id="bNew">Neue Figur</button><button class="btn sec hidden" id="bFig">Andere Figur</button></div>
     <div class="row"><button class="btn hal" id="bHalle" disabled>🏛️ Halle des Verständnisses</button></div>
     <div class="row"><button id="bShare">📱 Mathoria teilen</button></div>
     <div id="loadTxt"></div>
   </div>
   <button id="bTeach" disabled>Für Lehrpersonen</button>
 </div>
-<div id="share" class="hidden" role="dialog" aria-modal="true" aria-labelledby="shT">
+<div id="figs" class="shO hidden" role="dialog" aria-modal="true" aria-labelledby="fiT"><div class="panel shC"><h2 id="fiT">🧙 Andere Figur</h2><p>Mit welcher Figur willst du weiterspielen? Die jetzige bleibt aufgehoben.</p><div id="figL"></div><div class="row"><button class="btn" id="fiX">Schliessen</button></div></div></div>
+<div id="share" class="shO hidden" role="dialog" aria-modal="true" aria-labelledby="shT">
   <div class="panel shC"><h2 id="shT">📱 Mathoria teilen</h2><p>Mit der Kamera scannen, dann öffnet sich Mathoria im Browser.</p><div id="shQr"></div><b id="shUrl"></b>
     <div class="row"><button class="btn sec" id="shCopy">Link kopieren</button><button class="btn sec hidden" id="shNat">Senden …</button><button class="btn" id="shX">Schliessen</button></div></div>
 </div>
@@ -395,7 +397,7 @@ body.halle #keys{max-width:20vw}body.halle #prompt{bottom:auto;top:62%}
   <div id="hearts"></div>
   <div id="bTop" class="panel"><div id="bName"></div><div id="bPlace"></div><div id="hpbar"><div id="hpfill"></div></div></div>
   <button class="btn sec" id="flee">Fliehen</button>
-  <div id="bItems"><button id="iTipp" title="Tipp"></button><button id="iHerz" title="Zusatzherz"></button></div>
+  <div id="bItems"><button id="iPause" title="Pause (Esc)">⏸ Pause</button><button id="iTipp" title="Tipp"></button><button id="iHerz" title="Zusatzherz"></button></div>
   <div id="dPow"><i id="dPowFill"></i><span>Urzauber</span></div><div id="dWarn"></div>
   <div id="dLearn"><kbd>← ↑ ↓ →</kbd> bewegen · <kbd>Shift</kbd> rennen<br><i class="y"></i> gelb: <kbd>Q</kbd> Schild<br><i class="r"></i> rot: <kbd>Leertaste</kbd> ausweichen<br><kbd>R</kbd> Urzauber, wenn der Balken voll ist</div>
   <div id="dBtns"><button class="tbtn" id="dUlt">⚡</button><button class="tbtn sm" id="dRun">🏃</button><button class="tbtn" id="dShield">🛡️</button><button class="tbtn" id="dRoll">💨</button></div>
@@ -405,7 +407,7 @@ body.halle #keys{max-width:20vw}body.halle #prompt{bottom:auto;top:62%}
 <div id="escape" class="hidden">
   <div id="eTop" class="panel"><div id="eName"></div><div id="eSub"></div></div>
   <div id="eClock" class="panel">⏳ <span id="eTime">0:00</span></div>
-  <button class="btn sec" id="eFlee">Aufgeben</button>
+  <button class="btn sec" id="eFlee">Aufgeben</button><button class="btn sec" id="ePause" title="Pause (Esc)">⏸ Pause</button>
   <div id="eMain" class="panel">
     <div id="eStations"></div>
     <div id="eLock"><div style="font-weight:900">🔒 Schloss am Tor</div><div id="eOrder"></div><button class="btn" id="eOpenLock">Code eingeben</button></div>
@@ -417,6 +419,7 @@ body.halle #keys{max-width:20vw}body.halle #prompt{bottom:auto;top:62%}
     <div id="ePad"></div>
   </div>
 </div>
+<div id="pause" class="shO hidden" role="dialog" aria-modal="true" aria-labelledby="paT"><div class="panel shC"><h2 id="paT">⏸ Pause</h2><p>Die Zeit steht still. Die Aufgabe siehst du wieder, sobald du weiterspielst.</p><div class="row"><button class="btn" id="paX">Weiterspielen ▶</button><button class="btn sec" id="paFl">Fliehen</button></div></div></div>
 <div id="banner"><div class="b1"></div><div class="b2"></div></div>
 
 <div id="result" class="hidden">
@@ -456,6 +459,8 @@ body.halle #keys{max-width:20vw}body.halle #prompt{bottom:auto;top:62%}
     <div class="setRow"><label>Laufen mit</label><div class="opts" id="setPf"><button data-v="laufen">← ↑ ↓ → (WASD schaut)</button><button data-v="wasd">W A S D (Pfeile schauen)</button></div></div>
     <div class="setRow"><label>Kampf</label><div class="opts" id="setKampf"><button data-v="normal">⚔️ Normal</button><button data-v="ruhig">🌿 Ruhig</button></div><p class="hint" style="margin-top:6px" id="setKampfTxt"></p></div>
     <p class="hint">Die Aufgaben sind in beiden Kampfarten gleich schwierig. Auf dem 🎯 Übungsplatz wählst du die Stufe selbst und übst ohne Zeit.</p>
+    <div class="setRow"><label>Tipps im Spiel</label><div class="opts" id="setTipps"><button data-v="1">💡 An</button><button data-v="0">Aus</button><button data-v="neu">↺ Von vorne zeigen</button></div></div>
+    <div class="setRow" id="setTaRow"><label>Tastenhilfe einblenden <small>(Taste H)</small></label><div class="opts" id="setTasten"><button data-v="1">⌨️ An</button><button data-v="0">Aus</button></div></div>
     <div class="setRow"><label>Ton</label><div class="opts" id="setSound"><button data-v="1">🔊 An</button><button data-v="0">🔇 Aus</button></div></div>
     <div class="setRow"><label>Hintergrundmusik</label><div class="opts" id="setMus"><button data-v="aus">Aus</button><button data-v="leise">🎵 Leise</button><button data-v="normal">🎶 Normal</button></div></div>
     <div class="setRow"><label>Grafik</label><div class="opts" id="setGfx"><button data-v="hoch">Schön</button><button data-v="tief">Schnell (ältere iPads)</button></div><p class="hint" style="margin-top:6px">«Schnell» gilt nach dem nächsten Neuladen.</p></div>
@@ -466,7 +471,7 @@ body.halle #keys{max-width:20vw}body.halle #prompt{bottom:auto;top:62%}
 <div id="biblio" class="gm hidden"></div>
 <div id="teach" class="rep hidden"></div>
 <div id="scan" class="hidden"><div class="bx"><video id="scanV" playsinline muted></video><div id="scanMsg"></div><button class="btn" id="scanX">Fertig</button></div></div>
-<div id="ver">Prototyp <span id="appVersionLabel">v2026-12-30.3</span> · Figuren &amp; Natur: Quaternius, Ausrüstung: KayKit (CC0)</div>
+<div id="ver">Prototyp <span id="appVersionLabel">v2026-12-30.4</span> · Figuren &amp; Natur: Quaternius, Ausrüstung: KayKit (CC0)</div>
 
 <script type="module">
 import * as THREE from 'three';
@@ -487,8 +492,11 @@ const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const damp = (k, dt) => 1 - Math.exp(-k*dt);
 const sstep = (e0, e1, x) => { const t = clamp((x - e0)/(e1 - e0), 0, 1); return t*t*(3 - 2*t); };
 const lerp = (a, b, t) => a + (b - a)*t;
-const now = () => performance.now();
-const sleep = ms => new Promise(r => setTimeout(r, ms));
+// Spieluhr: steht während einer Pause still, damit Antwortzeit, Rätselzeit und Abläufe im Kampf nicht weiterlaufen
+let pauseT = null, zeitWeg = 0;
+const now = () => pauseT ?? performance.now() - zeitWeg;
+const spaeter = (fn, ms) => { const end = now() + ms, t = () => { const rest = end - now(); if(rest > 1) setTimeout(t, pauseT == null ? rest : 120); else fn(); }; setTimeout(t, ms); };
+const sleep = ms => new Promise(r => spaeter(r, ms));
 const angLerp = (a, b, t) => { let d = ((b - a + Math.PI) % (2*Math.PI) + 2*Math.PI) % (2*Math.PI) - Math.PI; return a + d*t; };
 const IS_TOUCH = matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window || /[?&]touch=1/.test(location.search);   // ?touch=1: Tablet-Bedienung am Computer testen
 if(IS_TOUCH) document.documentElement.classList.add('tc');
@@ -591,7 +599,7 @@ const xpNeed = lv => 60 + lv*15;
 const newUid = () => Array.from({ length:6 }, () => 'abcdefghijkmnpqrstuvwxyz23456789'[Math.floor(Math.random()*32)]).join('');   // Zufallskennung, damit gleiche Spielnamen nicht verwechselt werden
 function defaultSave(){
   return { uid:newUid(), kl:'', name:'', look:defaultLook(), level:1, xp:0, coins:0, items:{ tipp:2, herz:0 }, owned:[], orte:{}, titles:[], title:'Neuling', stats:{ answers:0, correct:0 },
-    v:3, settings:{ speed:100, cam:8, sound:true, musik:'leise', gfx:'hoch', jahr:'3', uebung:'leicht', kampf:'normal' } };
+    v:3, settings:{ speed:100, cam:8, sound:true, musik:'leise', gfx:'hoch', jahr:'3', uebung:'leicht', kampf:'normal', tipps:true, tasten:true } };
 }
 function defaultLook(){
   return { body:'m', skin:0, hair:'Hair_SimpleParted', hairCol:'#3e2617', beard:false, wear:defaultWear(),
@@ -7631,6 +7639,7 @@ addEventListener('keydown', e => {
     if(k === 'e' || k === 'enter') interact();
     if(k === 'c') openEditor(false);
     if(k === 'm') openMap();
+    if(k === 'h' && !e.repeat && !e.metaKey && !e.ctrlKey){ tastenHilfe(!save.settings.tasten); toast('', save.settings.tasten ? 'Tastenhilfe eingeblendet' : 'Tastenhilfe ausgeblendet. Mit H kommt sie zurück.'); }
     if(k === 'v' && !e.repeat && !e.metaKey && !e.ctrlKey) cycleView();
     if(k === 't' && !e.repeat && !e.metaKey && !e.ctrlKey) openAtlas();
     if(k === '+' || k === '-') zoomCam(k === '+' ? -1 : 1);
@@ -7645,7 +7654,15 @@ addEventListener('keydown', e => {
 });
 addEventListener('keyup', e => { keys[e.key.toLowerCase()] = false; keys.shift = e.shiftKey; });
 addEventListener('blur', () => { for(const k in keys) keys[k] = false; });   // sonst läuft die Figur nach einem Fensterwechsel weiter
-document.addEventListener('visibilitychange', () => { if(document.hidden) for(const k in keys) keys[k] = false; });
+document.addEventListener('visibilitychange', () => { if(document.hidden){ for(const k in keys) keys[k] = false; pausieren(); } });
+/* ----- Pause im Kampf und im Rätselraum: Uhr anhalten, Aufgabe verdecken ----- */
+const kannPause = () => pauseT == null && (state === 'battle' ? !!B && !B.ended && !B.aborted : state === 'escape' && !!E && !E.done);
+function pausieren(){ if(!kannPause()) return; for(const k in keys) keys[k] = false; stick.active = false; stick.x = stick.y = 0; pauseT = now(); const f = $('#qteFill'); if(Q && !Q.done){ f.style.width = getComputedStyle(f).width; f.style.transition = 'none'; }
+  $('#paFl').textContent = state === 'escape' ? 'Aufgeben' : 'Fliehen'; $('#pause').classList.remove('hidden'); $('#paX').focus(); }
+function weiter(){ if(pauseT == null) return; zeitWeg = performance.now() - pauseT; pauseT = null; $('#pause').classList.add('hidden'); document.activeElement?.blur(); if(Q && !Q.done){ const f = $('#qteFill'), rest = Math.max(0, Q.bis - now()); void f.offsetWidth; f.style.transition = `width ${rest}ms linear`; f.style.width = '0%'; } }
+$('#paX').addEventListener('click', () => { sfx.click(); weiter(); }); $('#paFl').addEventListener('click', () => { const q = state === 'escape' ? '#eFlee' : '#flee'; weiter(); $(q).click(); });
+for(const q of ['#iPause', '#ePause']) $(q).addEventListener('click', pausieren);
+addEventListener('keydown', e => { if(pauseT != null){ if(e.key === 'Escape'){ e.preventDefault(); if(!e.repeat) weiter(); } else if(!['Tab', 'Enter', ' '].includes(e.key)) e.preventDefault(); e.stopImmediatePropagation(); } else if(e.key === 'Escape' && !e.repeat && !(state === 'escape' && E?.active !== null) && kannPause()){ e.preventDefault(); e.stopImmediatePropagation(); pausieren(); } }, true);
 function duelKey(e, k){   // Tasten im freien Kampf; true = erledigt
   if(B.waitNext) return false; if(k === ' '){ e.preventDefault(); if(!e.repeat) duelRoll(); return true; } if(e.metaKey || e.ctrlKey) return false;
   if(k === 'q'){ if(!e.repeat) duelShield(); return true; } if(k === 'r'){ if(!e.repeat) duelUlt(); return true; }
@@ -7867,12 +7884,14 @@ const COACH = [['move', IS_TOUCH ? '👆 Tippe auf den Boden, um dorthin zu lauf
   ['run', IS_TOUCH ? '🏃 Tippe auf 🏃, um zu rennen' : '🏃 Halte Shift gedrückt, um zu rennen'], ['reveal', IS_TOUCH ? '✨ Tippe auf ✨: So findest du Verborgenes und Schatztruhen' : '✨ Drücke R: So findest du Verborgenes und Schatztruhen'], ['fly', IS_TOUCH ? '🧹 Tippe auf 🧹, um auf dem Besen zu fliegen' : '🧹 Drücke F für den Besen. Beim Fliegen: W = höher, S = tiefer'],
   ['view', IS_TOUCH ? '🎥 Etwas im Weg? Tippe auf 🎥 für eine andere Ansicht. Mit zwei Fingern zoomst du' : '🎥 Etwas im Weg? Drücke V für eine andere Ansicht. Mausrad = Zoom'], ['atlas', IS_TOUCH ? '🌌 Tippe auf 🌌: der Atlas der Mathematik zeigt dir alle Wunder der Insel' : '🌌 Drücke T: der Atlas der Mathematik zeigt dir alle Wunder der Insel']];
 function tastenTxt(){ const w = arrowsLook(); $('#kLook').textContent = w ? '← ↑ ↓ →' : 'W A S D'; $('#kLauf').textContent = w ? 'W A S D' : '← ↑ ↓ →'; $('#fkU').textContent = w ? '↑' : 'W'; $('#fkD').textContent = w ? '↓' : 'S'; const [a, b, c, d] = w ? ['A', 'D', 'W', 'S'] : ['←', '→', '↑', '↓']; $('#flyT').innerHTML = `<kbd>${a}</kbd><kbd>${d === 'S' ? 'D' : b}</kbd> lenken<br><kbd>${c}</kbd> los <kbd>${d}</kbd> bremsen<br><kbd>Shift</kbd> schneller`; if(!IS_TOUCH){ COACH[0][1] = `⌨️ Lauf mit ${w ? 'W A S D' : 'den Pfeiltasten'}`; COACH[1][1] = `🎥 Sieh dich um: ${w ? 'Pfeiltasten' : 'W A S D'} oder mit der Maus ziehen`; } }
+const tastenHilfe = an => { if(an != null){ save.settings.tasten = an; persist(); } document.body.classList.toggle('ohneTasten', !save.settings.tasten); };
+$('#coachX').addEventListener('click', () => { save.settings.tipps = false; persist(); sfx.click(); coach(); toast('', 'Tipps ausgeblendet. Wieder einschalten: ⚙️ Einstellungen'); });
 let coachMove = 0;
 const tutPos = () => save?.tut ?? (save?.level > 2 ? 3 : 0);   // alte Spielstände: keine Einstiegshinweise
 function coach(done){ const i = tutPos(); if(!save || i >= COACH.length){ $('#coach').classList.add('hidden'); return; }
-  if((done === 'go' && i < 3) || done === COACH[i][0]){ save.tut = done === 'go' ? 3 : i + 1; persist(); if(done !== 'go') sfx.coin(); }
-  const n = COACH[tutPos()];
-  $('#coach').classList.toggle('hidden', !n || state !== 'world' || (n[0] === 'fly' && !hatBesen())); if(n) $('#coach').textContent = n[1]; $('#quest').classList.toggle('pulse', !!n && n[0] === 'go'); }
+  if((done === 'go' && i < 3) || done === COACH[i][0]){ save.tut = done === 'go' ? 3 : i + 1; persist(); if(done !== 'go' && save.settings.tipps) sfx.coin(); }
+  const n = save.settings.tipps && COACH[tutPos()];
+  $('#coach').classList.toggle('hidden', !n || state !== 'world' || (n[0] === 'fly' && !hatBesen())); if(n && $('#coach span').textContent !== n[1]) $('#coach span').textContent = n[1]; $('#quest').classList.toggle('pulse', !!n && n[0] === 'go'); }
 function currentGoal(){
   const nearest = list => list.map(o => { const p = ortPos(o); return { o, d:Math.hypot(p.x - player.x, p.z - player.z) }; }).sort((a, b) => a.d - b.d)[0]?.o;
   // zuerst die Burg, bei der man gerade steht, sonst der Reihe nach M.1 → M.2 → M.3 (die Burgen sind Lehrplanbereiche, keine Klassen)
@@ -8788,7 +8807,7 @@ function updateDefend(M0, dt, t){
   if(live && b.hearts <= 0){ b.ended = true; endQuestion(b); modeLose(b); }
   else if(live && M0.spawned >= M0.N && M0.foes.length === 0){ b.ended = true; endQuestion(b); modeWin(b); }
 }
-function endQuestion(b){ b.input = null; $('#qbox').classList.add('hidden'); $('#qte').classList.add('hidden'); if(Q && !Q.done){ Q.done = true; clearTimeout(Q.timer); } }
+function endQuestion(b){ b.input = null; $('#qbox').classList.add('hidden'); $('#qte').classList.add('hidden'); if(Q && !Q.done){ Q.done = true; } }
 async function shootFoes(b, n){
   const M0 = arena.mode; if(!M0) return;
   const ch = arena.ch, w = ch.weapon;
@@ -9089,7 +9108,7 @@ function runQTE(b, kind){
     fill.style.transition = `width ${time}ms linear`; fill.style.width = '0%';
     const me = Q = { seq, idx:0, combo, done:false, kind };
     const finish = (ok) => {
-      if(me.done) return; me.done = true; clearTimeout(me.timer); if(Q !== me) return;   // geflohen
+      if(me.done) return; me.done = true; if(Q !== me) return;   // geflohen
       if(ok){ sfx.correct(); b.xp += 5; } else sfx.wrong();
       $('#qteTitle').textContent = ok ? (kind === 'dodge' ? 'Perfekt!' : 'KOMBO!') : 'Zu langsam!';
       setTimeout(() => { if(Q !== me) return; $('#qte').classList.add('hidden'); Q = null; res(ok); }, ok ? 280 : 600);
@@ -9100,7 +9119,7 @@ function runQTE(b, kind){
       if(k === Q.seq[Q.idx]){ keysEl.children[Q.combo ? 2 : Q.idx]?.classList.add('done'); Q.idx++; sfx.click(); if(Q.idx >= Q.seq.length) finish(true); }
       else finish(false);
     };
-    Q.timer = setTimeout(() => finish(false), time);
+    Q.bis = now() + time; spaeter(() => finish(false), time);
     touchEl.onpointerdown = (e) => { const bt = e.target.closest('[data-k]'); if(bt) Q?.press(bt.dataset.k); };
   });
 }
@@ -9665,7 +9684,7 @@ function rebuildPlayer(){
 }
 function enterWorld(){
   state = 'world'; applySettings();
-  $('#hud').classList.remove('hidden'); $('#touch').classList.toggle('hidden', !IS_TOUCH); $('#touch').classList.remove('kampf'); $('#keys').classList.toggle('hidden', IS_TOUCH); tastenTxt();
+  $('#hud').classList.remove('hidden'); $('#touch').classList.toggle('hidden', !IS_TOUCH); $('#touch').classList.remove('kampf'); $('#keys').classList.toggle('hidden', IS_TOUCH); tastenTxt(); tastenHilfe();
   updateHUD(); coach(); GRASS.cx = 1e9; $('#ver').classList.add('hidden'); camera.clearViewOffset(); $('#miniHint').textContent = IS_TOUCH ? 'Karte antippen' : 'Karte: M / antippen';
   camera.fov = 52; camera.updateProjectionMatrix(); if(hZiel){ const z = hZiel; hZiel = null; geheRaum(z); }
 }
@@ -9676,10 +9695,24 @@ $('#bPlay').addEventListener('click', () => {
   if(!save.name){ openEditor(false); return; }
   rebuildPlayer(); enterWorld();
 });
+/* ----- Mehrere Figuren: Die bisherige wird beim Wechsel aufgehoben, höchstens 5 ----- */
+const FIG_KEY = 'mathoria-figuren', FIG_MAX = 5;
+function figuren(){ try{ const a = JSON.parse(localStorage.getItem(FIG_KEY)); return Array.isArray(a) ? a.filter(f => f?.name && f.look) : []; }catch(e){ return []; } }
+function setFiguren(a){ try{ localStorage.setItem(FIG_KEY, JSON.stringify(a)); return true; }catch(e){ return false; } }
+function figKnopf(){ $('#bFig').classList.toggle('hidden', !figuren().length); }
+function zeigFiguren(){ const a = figuren(); figKnopf(); if(!a.length) return $('#figs').classList.add('hidden'); $('#figL').innerHTML = a.map((f, i) => `<div><button data-i="${i}">${esc(f.name)}<small>Level ${+f.level || 1} · ${+f.coins || 0} Münzen</small></button><button data-w="${i}" title="Löschen" aria-label="${esc(f.name)} löschen">🗑</button></div>`).join(''); $('#figs').classList.remove('hidden'); }
 $('#bNew').addEventListener('click', () => {
-  if(!confirm('Neue Figur beginnen? Dein bisheriger Fortschritt auf diesem Gerät wird gelöscht.')) return;
+  const a = figuren().filter(f => f.uid !== save.uid), weg = a[FIG_MAX - 1];
+  if(!confirm(`Neue Figur beginnen? «${save.name}» bleibt auf diesem Gerät aufgehoben. Du findest sie unter «Andere Figur».` + (weg ? ` Es haben nur ${FIG_MAX} Figuren Platz: «${weg.name}» wird dafür gelöscht.` : ''))) return;
+  if(!setFiguren([save, ...a].slice(0, FIG_MAX))) return alert('Die Figur konnte nicht gesichert werden. Es wurde nichts verändert.');
   save = defaultSave(); persist(); audio(); $('#title').classList.add('hidden'); openEditor(false);
 });
+$('#bFig').addEventListener('click', () => { sfx.click(); zeigFiguren(); $('#fiX').focus(); }); $('#fiX').addEventListener('click', () => $('#figs').classList.add('hidden'));
+$('#figL').addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return; const a = figuren();
+  if(b.dataset.w){ const f = a[b.dataset.w]; if(f && confirm(`«${f.name}» endgültig löschen?`)){ a.splice(b.dataset.w, 1); setFiguren(a); zeigFiguren(); } return; }
+  const f = a.splice(b.dataset.i, 1)[0]; if(!f) return; if(!setFiguren(save?.name ? [save, ...a] : a)) return alert('Der Wechsel hat nicht geklappt. Es wurde nichts verändert.'); save = f; persist(); location.reload(); });
+addEventListener('keydown', e => { if(e.key === 'Escape') $('#figs').classList.add('hidden'); });
+figKnopf();
 $('#bEdit').addEventListener('click', () => { sfx.click(); openEditor(false); });
 const KAMPF_TXT = { normal:'Gegner greifen laufend an, die Zeit läuft.', ruhig:'Gegner greifen nur nach falschen Antworten an, ohne Zeitlimit.' };
 function renderSettings(){
@@ -9689,6 +9722,7 @@ function renderSettings(){
   [...$('#setSound').children].forEach(b => b.classList.toggle('on', (b.dataset.v === '1') === st.sound));
   [...$('#setPf').children].forEach(b => b.classList.toggle('on', b.dataset.v === (st.pfeil === 'wasd' ? 'wasd' : 'laufen')));
   [...$('#setKampf').children].forEach(b => b.classList.toggle('on', b.dataset.v === st.kampf)); $('#setKampfTxt').textContent = KAMPF_TXT[st.kampf];
+  [...$('#setTipps').children].forEach(b => b.classList.toggle('on', b.dataset.v === (st.tipps ? '1' : '0'))); [...$('#setTasten').children].forEach(b => b.classList.toggle('on', b.dataset.v === (st.tasten ? '1' : '0'))); $('#setTaRow').classList.toggle('hidden', IS_TOUCH);
   [...$('#setMus').children].forEach(b => b.classList.toggle('on', b.dataset.v === st.musik));
   [...$('#setGfx').children].forEach(b => b.classList.toggle('on', b.dataset.v === st.gfx));
 }
@@ -9696,12 +9730,12 @@ function renderSettings(){
 function goHome(){
   if(state !== 'world') return; stopWalk(); if(player.fly) dismount(); hRaus(); sfx.click(); persist(); state = 'title'; nearIt = null;
   for(const q of ['#hud', '#touch', '#prompt', '#tact']) $(q).classList.add('hidden'); $('#title').classList.remove('hidden'); $('#ver').classList.remove('hidden');
-  $('#bPlay').textContent = 'Weiterspielen'; $('#bNew').classList.remove('hidden');
+  $('#bPlay').textContent = 'Weiterspielen'; $('#bNew').classList.remove('hidden'); figKnopf();
 }
 $('#bHome').addEventListener('click', goHome);
 function applySettings(){ const st = save.settings; muted = !st.sound; camDist = st.cam; }
 function openSettings(){ if(state !== 'world') return; state = 'settings'; renderSettings(); $('#settings').classList.remove('hidden'); sfx.click(); }
-function closeSettings(){ $('#settings').classList.add('hidden'); if(state === 'settings') state = 'world'; persist(); }
+function closeSettings(){ $('#settings').classList.add('hidden'); if(state === 'settings') state = 'world'; persist(); coach(); }
 $('#bSet').addEventListener('click', openSettings);
 $('#setClose').addEventListener('click', () => { sfx.click(); closeSettings(); });
 $('#setSpeed').addEventListener('input', e => { save.settings.speed = +e.target.value; renderSettings(); });
@@ -9709,6 +9743,8 @@ $('#setCam').addEventListener('input', e => { save.settings.cam = +e.target.valu
 $('#setPf').addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return; save.settings.pfeil = b.dataset.v; persist(); tastenTxt(); renderSettings(); sfx.click(); });
 $('#setKampf').addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return; save.settings.kampf = b.dataset.v; persist(); renderSettings(); sfx.click(); });
 $('#setMus').addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return; save.settings.musik = b.dataset.v; persist(); renderSettings(); sfx.click(); musicTick(); });
+$('#setTipps').addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return; const v = b.dataset.v; save.settings.tipps = v !== '0'; if(v === 'neu'){ save.tut = 0; coachMove = 0; closeSettings(); toast('', 'Die Tipps beginnen von vorne'); } persist(); renderSettings(); sfx.click(); });
+$('#setTasten').addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return; tastenHilfe(b.dataset.v === '1'); renderSettings(); sfx.click(); });
 $('#setSound').addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return; save.settings.sound = b.dataset.v === '1'; applySettings(); renderSettings(); sfx.click(); });
 $('#setGfx').addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return; save.settings.gfx = b.dataset.v; renderSettings(); });
 
@@ -10231,19 +10267,21 @@ function updateWunder(dt){
     if(w.lab) w.lab.visible = state === 'world';
     if(w.up && d < 45){ if(wCur !== w && w.reg && T - w.hand > 6){ const [, a, b, st] = w.reg, k = 0.5 - 0.5*Math.cos(T*0.35 + w.x), v = a + Math.round((b - a)*k/st)*st; w.v = w.id === 'platon' ? 1 + Math.floor(T/4) % 5 : v; } w.up(w.v, T); } } }
 /* ----- Tafel zum Wunder ----- */
-function openWunder(w){ if(state !== 'world') return; stopWalk(); player.vx = player.vz = 0; if(player.fly) dismount(); state = 'wunder'; wCur = w; const neu = !wSeen(w); if(neu){ (save.wunder ??= {})[w.id] = 1; save.coins += w.halle ? 2 : 5; addXP(w.halle ? 8 : 20); updateHUD(); sfx.levelup(); if(save.ziel === 'w_' + w.id) save.ziel = null; persist(); } else sfx.click();
+// Halle: Merksatz erst nach der Vermutung. Ist der Satz selbst eine Frage, darf er von Anfang an dastehen
+let wOffen = false, wBesp = false; const hFrage = w => /\?$/.test(w.gesetz), wZu = w => !!w.halle && !wOffen && !hFrage(w) && (wBesp || !(wSeen(w) > 1));
+function openWunder(w, besp){ if(state !== 'world') return; wOffen = false; wBesp = besp === true; stopWalk(); player.vx = player.vz = 0; if(player.fly) dismount(); state = 'wunder'; wCur = w; const neu = !wSeen(w); if(neu){ (save.wunder ??= {})[w.id] = 1; save.coins += w.halle ? 2 : 5; addXP(w.halle ? 8 : 20); updateHUD(); sfx.levelup(); if(save.ziel === 'w_' + w.id) save.ziel = null; persist(); } else sfx.click();
   if(w.reg) w.v = w.reg[4]; wAsk = shuffle([1, 2, 3]); for(const q of ['#prompt', '#tact', '#hud', '#touch']) $(q).classList.add('hidden'); renderWunder(neu); $('#wunder').classList.remove('hidden'); }
-function renderWunder(neu){ const w = wCur, r = w.reg, done = wSeen(w) > 1, nb = w.halle ? [] : FAEDEN.filter(f => f[0] === w.id || f[1] === w.id);
-  $('#wunder').innerHTML = `<div class="panel wCard"><div class="wHd"><h2>${w.icon} ${w.name}</h2><button class="btn sec" data-x="1">Schliessen</button></div>${neu ? `<div class="wNeu">Neu entdeckt! +${w.halle ? 2 : w.koerper ? 10 : 20} 🪙</div>` : ''}<div class="wLaw">${w.gesetz}</div>
-    <div class="wLive" id="wLive">${w.text(w.v)}</div>${r ? `<label class="wReg">${r[0]}<input type="range" id="wR" min="${r[1]}" max="${r[2]}" step="${r[3]}" value="${w.v}"></label>` : ''}<p>${w.txt}</p>
-    <div class="wQ"><b>${w.frage[0]}</b><div class="wO">${wAsk.map(i => `<button data-a="${i}" class="${done && i === 1 ? 'ok' : ''}" ${done ? 'disabled' : ''}>${w.frage[i]}</button>`).join('')}</div><div id="wMsg">${done ? '✓ Gelöst' : ''}</div></div>
+function renderWunder(neu){ const w = wCur, zu = wZu(w), r = w.reg, done = wSeen(w) > 1, nb = w.halle ? [] : FAEDEN.filter(f => f[0] === w.id || f[1] === w.id);
+  $('#wunder').innerHTML = `<div class="panel wCard"><div class="wHd"><h2>${w.icon} ${w.name}</h2><button class="btn sec" data-x="1">Schliessen</button></div>${neu ? `<div class="wNeu">Neu entdeckt! +${w.halle ? 2 : 5} 🪙</div>` : ''}${zu ? '<div class="wLaw">🤔 Zuerst vermuten, dann ausprobieren.</div>' : `<div class="wLaw">${w.gesetz}</div>`}
+    <div class="wLive" id="wLive">${w.text(w.v)}</div>${r ? `<label class="wReg">${r[0]}<input type="range" id="wR" min="${r[1]}" max="${r[2]}" step="${r[3]}" value="${w.v}"></label>` : ''}${zu ? '<button class="btn sec" data-of="1">💡 Merksatz zeigen</button>' : `<p>${w.txt}</p>`}
+    <div class="wQ${zu && wBesp ? ' hidden' : ''}"><b>${w.frage[0]}</b><div class="wO">${wAsk.map(i => `<button data-a="${i}" class="${done && i === 1 ? 'ok' : ''}" ${done ? 'disabled' : ''}>${w.frage[i]}</button>`).join('')}</div><div id="wMsg">${done ? '✓ Gelöst' : ''}</div></div>
     ${nb.length ? `<div class="wNb"><b>Hängt zusammen mit</b>${nb.map(f => { const o = W_ID[f[0] === w.id ? f[1] : f[0]]; return `<span>${o.icon} ${o.name} <i>(${f[2]})</i></span>`; }).join('')}</div>` : ''}
     <div class="wFt"><span class="hint">${w.lp}</span><button class="btn sec" data-t="1">📖 Theorie</button>${w.halle ? `${LP[w.halle.kap.id]?.ort === w.id.slice(2) ? '<button class="btn sec" data-be="1">💬 Besprechen</button>' : ''}<button class="btn" data-u="1">✏️ Üben</button>` : '<button class="btn" data-m="1">🌌 Atlas</button>'}</div></div>`; }
 function closeWunder(){ $('#wunder').classList.add('hidden'); if(wCur) wCur.hand = T; wCur = null; camera.clearViewOffset(); if(player.ch) player.ch.root.visible = true; if(state === 'wunder') state = 'world'; $('#hud').classList.remove('hidden'); $('#touch').classList.toggle('hidden', !IS_TOUCH); coach(); }
 $('#wunder').addEventListener('input', e => { if(e.target.id !== 'wR') return; wCur.v = +e.target.value; $('#wLive').innerHTML = wCur.text(wCur.v); });
 $('#wunder').addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return; const w = wCur, q = b.dataset;
-  if(q.x){ sfx.click(); closeWunder(); } else if(q.be){ closeWunder(); openBesprechen(w.halle.kap, 3); } else if(w.halle && (q.t || q.u)){ closeWunder(); q.t ? openKapTheorie(w.halle.kap) : openUebung(w.halle.kap); } else if(q.t){ closeWunder(); bOrt = w.id === 'kegel' ? 'm2d' : w.ort; openTheorie(); } else if(q.m){ closeWunder(); openAtlas(w); }
-  else if(q.a){ if(q.a === '1'){ const mz = w.halle ? 3 : 10; save.wunder[w.id] = 2; save.coins += mz; addXP(w.halle ? 12 : 30); updateHUD(); persist(); sfx.win(); renderWunder(); $('#wMsg').textContent = `✓ Richtig! +${mz} 🪙`; } else { b.disabled = true; b.classList.add('no'); sfx.wrong(); $('#wMsg').textContent = w.reg ? 'Noch nicht. Probier den Regler aus oder lies das Gesetz noch einmal.' : 'Noch nicht. Schau dir den Körper genau an.'; } } });
+  if(q.of){ wOffen = true; sfx.click(); renderWunder(); } else if(q.x){ sfx.click(); closeWunder(); } else if(q.be){ closeWunder(); openBesprechen(w.halle.kap, 3); } else if(w.halle && (q.t || q.u)){ closeWunder(); q.t ? openKapTheorie(w.halle.kap) : openUebung(w.halle.kap); } else if(q.t){ closeWunder(); bOrt = w.id === 'kegel' ? 'm2d' : w.ort; openTheorie(); } else if(q.m){ closeWunder(); openAtlas(w); }
+  else if(q.a){ if(q.a === '1'){ wOffen = true; const mz = w.halle ? 3 : 10; save.wunder[w.id] = 2; save.coins += mz; addXP(w.halle ? 12 : 30); updateHUD(); persist(); sfx.win(); renderWunder(); $('#wMsg').textContent = `✓ Richtig! +${mz} 🪙`; } else { b.disabled = true; b.classList.add('no'); sfx.wrong(); $('#wMsg').textContent = wZu(w) ? 'Noch nicht. Probier es mit dem Regler aus.' : w.reg ? 'Noch nicht. Probier den Regler aus oder lies das Gesetz noch einmal.' : 'Noch nicht. Schau dir den Körper genau an.'; } } });
 function wunderCam(dt){ const w = wCur, a = w.ry + Math.sin(T*0.25)*0.16, d = w.koerper ? 6.5 : 12.5, x = w.x + Math.sin(a)*d, z = w.z + Math.cos(a)*d, ty = w.y + (w.koerper ? 1.1 : 3.4), k = damp(3.5, dt), pw = Math.min(430, innerWidth*0.46);
   camera.position.x = lerp(camera.position.x, x, k); camera.position.z = lerp(camera.position.z, z, k); camera.position.y = lerp(camera.position.y, Math.max(w.y + (w.koerper ? 2.6 : 4.6), terrainH(x, z) + 1), k); if(Math.abs(camera.fov - 50) > 0.05){ camera.fov = lerp(camera.fov, 50, k); }
   camera.setViewOffset(innerWidth, innerHeight, pw/2, 0, innerWidth, innerHeight); camera.lookAt(w.x, ty, w.z); sun.position.set(w.x, w.y, w.z).addScaledVector(SUN_DIR, 80); sun.target.position.set(w.x, w.y, w.z); camera.updateMatrixWorld(); const v = new THREE.Vector3(w.x, ty, w.z).applyMatrix4(camera.matrixWorldInverse); SEE.value.set(v.x, v.y, v.z, w.koerper ? 1.6 : 3.6); if(player.ch) player.ch.root.visible = false; }
@@ -10332,6 +10370,7 @@ function autoQuality(raw){
   if(PERF.step === 5 && GRASS.m) GRASS.m.count = Math.round(GRASS.n*0.5); else renderer.setPixelRatio(Math.max(0.75, renderer.getPixelRatio()*0.82));
 }
 function frame(){
+  if(pauseT != null) return;
   const raw = (now() - last)/1000, dt = Math.min(0.05, raw); last = now(); T += dt; countTime(raw); if(state === 'prog' && thumbJobs.length) runThumb(); if(state === 'prog' || state === 'teach' || state === 'theorie') return; if(state === 'world') autoQuality(raw);
   SEE.value.w = 0; updateSprites(dt);
   $('#gegend').style.visibility = state === 'world' ? '' : 'hidden'; if(state !== 'world') $('#flyHud').classList.add('hidden');
@@ -10465,7 +10504,7 @@ function hStation(r, def, x, z){
   const w = Object.assign(Object.create(Object.getPrototypeOf(def)), def, { id:'h_' + def.id, x, z, y:BY, ry:hVorne({ x, z }), v:def.reg?.[4], hand:-99, halle:r, lp:def.lp || r.name }); r.st.push(w);
   addMesh(r.stat, new THREE.CylinderGeometry(5.6, 5.8, 0.24, 48), r.stein, x, BY - 0.06, z, { cast:false });
   const c = Math.cos(w.ry), s = Math.sin(w.ry); for(const k of [-2.6, 0, 2.6]) r.col.push({ x:x + c*k, z:z - s*k, r:0.95 });
-  const l = makeLabel(w.icon + ' ' + w.name, wSeen(w) > 1 ? '✓ gelöst' : w.gesetz.length < 40 ? w.gesetz : 'Ausprobieren', { scale:4.6, subSize:48 }); l.position.set(x, BY + 8.3, z); r.g.add(l); w.lab = l;
+  const l = makeLabel(w.icon + ' ' + w.name, wSeen(w) > 1 ? '✓ gelöst' : w.gesetz.length < 40 && hFrage(w) ? w.gesetz : 'Ausprobieren', { scale:4.6, subSize:48 }); l.position.set(x, BY + 8.3, z); r.g.add(l); w.lab = l;
   r.inter.push({ x, z, y:BY, r:6.2, icon:w.icon, label:'Ausprobieren: ' + w.name, enabled:() => true, action:() => openWunder(w) }); return w; }
 function hStationen(dt){ let gebaut = false; for(const w of HW.st){ const d = Math.hypot(w.x - player.x, w.z - player.z);
   if(!w.g){ if(gebaut) continue; gebaut = true; const g = w.g = new THREE.Group(); g.position.set(w.x, BY + 0.06, w.z); g.rotation.y = w.ry; HW.g.add(g); w.up = w.bau(g); w.up?.(w.v, T); g.traverse(o => { if(o.material?.map?.isCanvasTexture) o.material.map.userData.h = 1; }); continue; }
@@ -10586,7 +10625,7 @@ function zeigBesprechen(){ const { k, n, loes } = hBe, L = LP[k.id], o = lpOrt(k
   const T4 = [['🤔 Vermutung', `<p class="hFr">${L.frage}</p>`], ['🔬 Experiment', `<p>${o.icon} <b>${o.name}</b></p>${li(L.zeig)}<button class="btn" data-ex="1">Zum Experiment ▶</button>`], ['💬 Besprechen', li(L.red)], ['🧮 Proberechnung', `<p class="hFr">${L.re[0]}</p>${loes ? `<div class="wLaw">${L.re[1]}</div>` : '<button class="btn sec" data-lo="1">Lösung zeigen</button>'}`]];
   $('#hPan').innerHTML = `<div class="gHd"><h1>💬 ${k.nr}. ${k.name}</h1><button class="btn sec" data-th2="1">📖 Theorie</button><button class="btn sec" data-ue="1">✏️ Üben</button><button class="btn" data-x="1">Schliessen</button></div><div class="bbox hTh hBes"><main>${T4.slice(0, n).map(([t, h], i) => `<section${i === n - 1 ? ' data-neu="1"' : ''}><h2>${i + 1}. ${t}</h2>${h}</section>`).join('')}${n < 4 ? `<button class="btn" data-we="1">Weiter: ${T4[n][0]}</button>` : ''}</main></div>`; }
 // direkt vor das Experiment stellen: Station öffnen oder aufs Feld stehen
-function zumExperiment(k){ const o = LP[k.id].ort; hBe.n = Math.max(hBe.n, 3); hZu(); if(o === 'feld'){ Object.assign(player, { x:0, z:FH - 1, yaw:Math.PI, vx:0, vz:0 }); camYaw = 0; return; } const w = HW?.st.find(x => x.id === 'h_' + o); if(!w) return; if(!w.g) hStationen(0); Object.assign(player, { x:w.x + Math.sin(w.ry)*6, z:w.z + Math.cos(w.ry)*6, yaw:w.ry + Math.PI, vx:0, vz:0 }); camYaw = w.ry; openWunder(w); }
+function zumExperiment(k){ const o = LP[k.id].ort; hBe.n = Math.max(hBe.n, 3); hZu(); if(o === 'feld'){ Object.assign(player, { x:0, z:FH - 1, yaw:Math.PI, vx:0, vz:0 }); camYaw = 0; return; } const w = HW?.st.find(x => x.id === 'h_' + o); if(!w) return; if(!w.g) hStationen(0); Object.assign(player, { x:w.x + Math.sin(w.ry)*6, z:w.z + Math.cos(w.ry)*6, yaw:w.ry + Math.PI, vx:0, vz:0 }); camYaw = w.ry; openWunder(w, true); }
 
 /* ----- Theorie zum Kapitel ----- */
 let hKap = null;
@@ -10974,7 +11013,7 @@ loadAll((d, n) => { $('#loadTxt').textContent = `Lade Figuren … ${Math.round(d
   console.error(err);
   $('#loadTxt').textContent = location.protocol === 'file:' ? 'Bitte über den lokalen Server öffnen (nicht per Doppelklick).' : 'Fehler beim Laden: ' + err.message;
 });
-window.__m = { LP, lpOrt, openBesprechen, zumExperiment, get hBe(){ return hBe; }, get HW(){ return HW; }, geheRaum, hSetze, KAPITEL, KAP_ID, loslassen, fallZeit, flugHoehe, openKapTheorie, openUebung, openWegweiser, hZu, MD_IDS, get hUe(){ return hUe; }, get FALL(){ return FALL; }, world, camera, THREE, nutzeTipp, nutzeHerz, tippHtml, petSuche, get pet(){ return pet; }, ORTE, levelTask, GEGEND, gegendAt, beute, OP, BIG, PATHS, terrainH, colliders, platforms, WUNDER, KOERPER, WALL, HOPS, nextHop, cycleView, openWunder, closeWunder, openAtlas, closeAtlas, reiseWunder, updateWunder, SEE, get camDist(){ return camDist; }, get camPitch(){ return camPitch; }, FX, SPOTS, PLACES, ZP, MUS, musicTick, get ac(){ return ac; }, toggleFly, reveal, openSpot, isFound, hereLevels, placeOf, duelRoll, duelShield, duelUlt, FIRES, RUNES3, WISPS, TRUHEN, RINGS, keys, sfx, goPlace, get camYaw(){ return camYaw; }, get nearIt(){ return nearIt; }, helpTo, renderFx, WEAR, WEAR_COLORS, EXTRAS, wearGeo, wearOf, migrateLook, thumbs, get draftLook(){ return draftLook; }, set draftLook(v){ draftLook = v; }, rebuildStudio, play, THEORIE, bspFor, bOrte, openTheorie, renderQr, goHome, faceGeo, FACE_KEYS, FACE_PRESETS, BIB, OWN, frame, sun, studio, SKINS, encodeProg, decodeProg, takeScan, catalog, QR, reviewPool, entryTask, levelTask, starsFor, tapWalk, findPath, get walk(){ return walk; }, get TD(){ return TD; }, openTeach, KNOBEL, knobel, tierTask, nextTask, needsCalc, isHeavy, plain, diffOf, TRAINING, SHADOW, PERF, GRASS, renderer, set camPitch(v){ camPitch = v; }, set camYaw(v){ camYaw = v; }, ORT_ID, openLevels, levelProgress, visLevels, nextLevel, startLevel, MD_EX, MD_MAP, fromMD, mdUsable, mdTask, FLORA, natGltf, upgradeFlora, makeGolem, buildCharacter, world, colliders, polarC, get rinfo(){ return FX.on ? FX.info : renderer.info.render; }, shot(px, py, pz, lx, ly, lz){ state = 'shot'; camera.position.set(px, py, pz); camera.lookAt(lx, ly, lz); sun.position.set(lx, 5, lz).addScaledVector(SUN_DIR, 90); sun.target.position.set(lx, 5, lz); }, startEscape, ESC_GEN, get Eq(){ return E; }, checkAnswer, answerMode, get Bq(){ return B; }, studio, itemGltf, arena, travelTo, openMap, closeMap, CASTLES, ortPos, currentGoal, get save(){ return save; }, player, ORTE, startBattle, get B(){ return B; }, get state(){ return state; }, GEN, platforms, terrainH, parcoursStart, SITE, M1_TOP, polar1, phiV, interact, openEditor, closeEditor, camera };
+window.__m = { pausieren, weiter, now, figuren, LP, lpOrt, openBesprechen, zumExperiment, get hBe(){ return hBe; }, get HW(){ return HW; }, geheRaum, hSetze, KAPITEL, KAP_ID, loslassen, fallZeit, flugHoehe, openKapTheorie, openUebung, openWegweiser, hZu, MD_IDS, get hUe(){ return hUe; }, get FALL(){ return FALL; }, world, camera, THREE, nutzeTipp, nutzeHerz, tippHtml, petSuche, get pet(){ return pet; }, ORTE, levelTask, GEGEND, gegendAt, beute, OP, BIG, PATHS, terrainH, colliders, platforms, WUNDER, KOERPER, WALL, HOPS, nextHop, cycleView, openWunder, closeWunder, openAtlas, closeAtlas, reiseWunder, updateWunder, SEE, get camDist(){ return camDist; }, get camPitch(){ return camPitch; }, FX, SPOTS, PLACES, ZP, MUS, musicTick, get ac(){ return ac; }, toggleFly, reveal, openSpot, isFound, hereLevels, placeOf, duelRoll, duelShield, duelUlt, FIRES, RUNES3, WISPS, TRUHEN, RINGS, keys, sfx, goPlace, get camYaw(){ return camYaw; }, get nearIt(){ return nearIt; }, helpTo, renderFx, WEAR, WEAR_COLORS, EXTRAS, wearGeo, wearOf, migrateLook, thumbs, get draftLook(){ return draftLook; }, set draftLook(v){ draftLook = v; }, rebuildStudio, play, THEORIE, bspFor, bOrte, openTheorie, renderQr, goHome, faceGeo, FACE_KEYS, FACE_PRESETS, BIB, OWN, frame, sun, studio, SKINS, encodeProg, decodeProg, takeScan, catalog, QR, reviewPool, entryTask, levelTask, starsFor, tapWalk, findPath, get walk(){ return walk; }, get TD(){ return TD; }, openTeach, KNOBEL, knobel, tierTask, nextTask, needsCalc, isHeavy, plain, diffOf, TRAINING, SHADOW, PERF, GRASS, renderer, set camPitch(v){ camPitch = v; }, set camYaw(v){ camYaw = v; }, ORT_ID, openLevels, levelProgress, visLevels, nextLevel, startLevel, MD_EX, MD_MAP, fromMD, mdUsable, mdTask, FLORA, natGltf, upgradeFlora, makeGolem, buildCharacter, world, colliders, polarC, get rinfo(){ return FX.on ? FX.info : renderer.info.render; }, shot(px, py, pz, lx, ly, lz){ state = 'shot'; camera.position.set(px, py, pz); camera.lookAt(lx, ly, lz); sun.position.set(lx, 5, lz).addScaledVector(SUN_DIR, 90); sun.target.position.set(lx, 5, lz); }, startEscape, ESC_GEN, get Eq(){ return E; }, checkAnswer, answerMode, get Bq(){ return B; }, studio, itemGltf, arena, travelTo, openMap, closeMap, CASTLES, ortPos, currentGoal, get save(){ return save; }, player, ORTE, startBattle, get B(){ return B; }, get state(){ return state; }, GEN, platforms, terrainH, parcoursStart, SITE, M1_TOP, polar1, phiV, interact, openEditor, closeEditor, camera };
 </script>
 </body>
 </html>
