@@ -312,7 +312,10 @@ kbd{font:700 12px system-ui;background:#f4efe2;color:#1b1d28;border-radius:5px;p
 #qbox.duel{width:min(600px,64vw);padding:10px 14px;background:rgba(17,18,26,.8)}#qbox.duel #qtext{font-size:clamp(19px,2.7vw,30px);margin-bottom:8px}#qbox.duel #qtext.long{font-size:clamp(16px,2vw,20px)}#qbox.duel #qans{font-size:clamp(22px,2.6vw,30px);padding:4px 16px}#qbox.duel #qopts button{padding:10px 6px;font-size:clamp(17px,2.2vw,25px)}
 .tc #battle.duel #dBtns{display:block}#battle.ruhig #dShield,#battle.ruhig #dRoll{display:none}#dBtns .tbtn{pointer-events:auto}#dRoll{right:18px;bottom:24px}#dShield{right:18px;bottom:112px}#dRun{right:28px;bottom:200px}#dUlt{right:18px;bottom:268px;opacity:.45}#dUlt.full{opacity:1;box-shadow:0 0 20px #7fc8ff}.tc #qbox.duel{width:min(600px,calc(100vw - 370px))}.tc #qbox.duel.pad{grid-template-columns:1fr minmax(210px,250px)}.tc #qbox.duel #qpad button{padding:9px 0;font-size:21px}
 /* Halle des Verständnisses */
+#bShare{margin-top:20px;min-height:44px;background:#0005;border:1px solid #ffffff55;color:#fff;border-radius:12px;padding:10px 18px;font-size:16px;font-weight:700;cursor:pointer}
+#share{position:fixed;inset:0;z-index:65;display:grid;place-items:center;background:rgba(5,8,20,.72);padding:12px}#share.hidden{display:none}.shC{width:min(560px,100%);max-height:100%;overflow:auto;padding:20px;text-align:center}.shC h2{color:var(--gold);font-size:26px}.shC p{margin:6px 0 12px;font-size:17px}#shQr svg{width:min(100%,62dvh,440px);display:block;margin:0 auto 12px;border-radius:12px}#shUrl{display:block;font-size:20px;word-break:break-all;user-select:text;-webkit-user-select:text}.shC .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
 #title .btn.hal{margin-top:14px;background:linear-gradient(#d9ccff,#9a86ff);box-shadow:0 5px 0 #5a48b0,0 8px 18px rgba(0,0,0,.3)}#title .btn.hal:active{box-shadow:0 1px 0 #5a48b0}#title .btn:disabled{opacity:.55}
+@media (max-height:500px){.shC{padding:10px 14px}.shC p{display:none}#shQr svg{width:min(100%,50dvh)}#title #bShare{margin-top:8px}.shC h2{font-size:20px}#title h1{font-size:min(12vw,64px)}#title p{font-size:16px;margin:2px 0 12px}#title .btn.hal{margin-top:8px}#ver{max-width:32vw}}
 body.halle #mini,body.halle #miniHint,body.halle #bAtlas,body.halle #coach,body.halle #petHud{display:none!important}
 #hFade{position:fixed;inset:0;z-index:50;background:radial-gradient(circle,#fff8e4,#c9b8ff);opacity:0;pointer-events:none;transition:opacity .28s}#hFade.an{opacity:1}
 #hLive{position:fixed;z-index:9;left:50%;bottom:14px;transform:translateX(-50%);padding:12px 20px;font-size:19px;line-height:1.5;font-weight:600;text-align:center;width:max-content;max-width:min(720px,60vw);pointer-events:none;background:rgba(17,18,26,.88)}#hLive b{font-weight:800}#hLive small{display:block;opacity:.75;font-size:14px}#hLive i{font-style:normal;color:#ffe9b8;font-size:16px}
@@ -369,9 +372,14 @@ body.halle #keys{max-width:20vw}body.halle #prompt{bottom:auto;top:62%}
     <p>Entdecke eine Insel voller Burgen, Rätsel und verborgener Orte</p>
     <div class="row"><button class="btn" id="bPlay" disabled>Lade Welt …</button><button class="btn sec hidden" id="bNew">Neue Figur</button></div>
     <div class="row"><button class="btn hal" id="bHalle" disabled>🏛️ Halle des Verständnisses</button></div>
+    <div class="row"><button id="bShare">📱 Mathoria teilen</button></div>
     <div id="loadTxt"></div>
   </div>
   <button id="bTeach" disabled>Für Lehrpersonen</button>
+</div>
+<div id="share" class="hidden" role="dialog" aria-modal="true" aria-labelledby="shT">
+  <div class="panel shC"><h2 id="shT">📱 Mathoria teilen</h2><p>Mit der Kamera scannen, dann öffnet sich Mathoria im Browser.</p><div id="shQr"></div><b id="shUrl"></b>
+    <div class="row"><button class="btn sec" id="shCopy">Link kopieren</button><button class="btn sec hidden" id="shNat">Senden …</button><button class="btn" id="shX">Schliessen</button></div></div>
 </div>
 
 <div id="editor" class="hidden">
@@ -458,7 +466,7 @@ body.halle #keys{max-width:20vw}body.halle #prompt{bottom:auto;top:62%}
 <div id="biblio" class="gm hidden"></div>
 <div id="teach" class="rep hidden"></div>
 <div id="scan" class="hidden"><div class="bx"><video id="scanV" playsinline muted></video><div id="scanMsg"></div><button class="btn" id="scanX">Fertig</button></div></div>
-<div id="ver">Prototyp <span id="appVersionLabel">v2026-12-30.2</span> · Figuren &amp; Natur: Quaternius, Ausrüstung: KayKit (CC0)</div>
+<div id="ver">Prototyp <span id="appVersionLabel">v2026-12-30.3</span> · Figuren &amp; Natur: Quaternius, Ausrüstung: KayKit (CC0)</div>
 
 <script type="module">
 import * as THREE from 'three';
@@ -9984,6 +9992,14 @@ function scanFrame(){
   }catch(e){} finally{ scBusy = false; }
 }
 function closeScan(){ clearInterval(scTimer); scStream?.getTracks().forEach(t => t.stop()); scStream = null; $('#scanV').srcObject = null; $('#scan').classList.add('hidden'); if(state === 'teach') renderTeach(); }
+// Link zur App als QR-Code: online die eigene Adresse, beim lokalen Testen die öffentliche
+const APP_URL = location.protocol === 'https:' && location.hostname !== 'localhost' ? location.origin + location.pathname.replace(/index\.html$/, '') : 'https://guc-13.github.io/Mathoria/';
+const shareZu = () => { $('#share').classList.add('hidden'); $('#bShare').focus(); };
+$('#bShare').addEventListener('click', () => { $('#shQr').innerHTML = QR.svg(APP_URL); $('#shUrl').textContent = APP_URL.replace(/^https:\/\//, ''); $('#shCopy').textContent = 'Link kopieren'; $('#shNat').classList.toggle('hidden', !navigator.share); $('#share').classList.remove('hidden'); $('#shX').focus(); });
+$('#shX').addEventListener('click', shareZu); $('#share').addEventListener('click', e => { if(e.target.id === 'share') shareZu(); });
+$('#shNat').addEventListener('click', () => navigator.share({ title:'Mathoria', url:APP_URL }).catch(() => {}));
+$('#shCopy').addEventListener('click', async () => { try{ await navigator.clipboard.writeText(APP_URL); $('#shCopy').textContent = '✓ Kopiert'; }catch(e){ getSelection().selectAllChildren($('#shUrl')); $('#shCopy').textContent = 'Bitte von Hand kopieren'; } });
+addEventListener('keydown', e => { if(e.key === 'Escape' && !$('#share').classList.contains('hidden')) shareZu(); });
 $('#scanX').addEventListener('click', closeScan); $('#bTeach').addEventListener('click', openTeach);
 $('#teach').addEventListener('click', e => { const t = e.target.closest('[data-a],[data-t],[data-nr],[data-ij],[data-ik],[data-raum]'); if(!t) return; const a = t.dataset.a, q = t.dataset;
   if(q.ij){ tIJ = +q.ij; renderTeach(); } else if(q.ik !== undefined){ tIK = q.ik; renderTeach(); } else if(a === 'ideen'){ tTab = 'ideen'; tIK = ''; renderTeach(); } else if(a === 'ideenX'){ tTab = 'uebersicht'; renderTeach(); }
